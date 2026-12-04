@@ -1,11 +1,12 @@
 {
-  "updatedAt": "2026-11-26",
+  "updatedAt": "2026-12-03",
   "spend": 0,
   "sharedAccountPolicy": "Preserve WEB IQ branding and other client content. Publish only BACwater-labeled content to BACwater categories.",
   "pinterest": {
     "boardId": "1120129807261632904",
     "username": "webiqco",
     "verifiedPins": [
+      "1120129738634104558",
       "1120129738633724078",
       "1120129738633341488",
       "1120129738632974012",
@@ -22,15 +23,15 @@
       "1120129738630484240",
       "1120129738630484217"
     ],
-    "verification": "All 15 pins read back from the dedicated BACwater board, with no pagination cursor. Comment read support is unavailable; no comment-monitoring claim.",
-    "lastVerifiedAt": "2026-11-26",
+    "verification": "All 16 pins read back from the dedicated BACwater board, with no pagination cursor. Comment read support is unavailable; no comment-monitoring claim.",
+    "lastVerifiedAt": "2026-12-03",
     "latestPublication": {
-      "id": "1120129738633724078",
-      "url": "https://www.pinterest.com/pin/1120129738633724078/",
-      "publishedAt": "2026-11-27T01:08:09Z",
-      "verifiedAt": "2026-11-27T01:08:32Z",
-      "title": "Why 3 mg has no single mL answer",
-      "destination": "https://bacwater.ai/methodology?utm_source=pinterest&utm_medium=organic_social&utm_campaign=mg_to_ml_missing_concentration&utm_content=3mg_example"
+      "id": "1120129738634104558",
+      "url": "https://www.pinterest.com/pin/1120129738634104558/",
+      "publishedAt": "2026-12-04T01:04:45Z",
+      "verifiedAt": "2026-12-04T01:05:42Z",
+      "title": "50 mcg equals 0.05 mg",
+      "destination": "https://bacwater.ai/tools/mg-to-mcg?utm_source=pinterest&utm_medium=organic_social&utm_campaign=microgram_decimal_check&utm_content=50mcg_005mg"
     }
   },
   "reddit": {
