@@ -1,5 +1,5 @@
 # Backlink verification
-Generated 2026-12-09T21:36:32.830Z from `backlinks/ledger.json`. Destination site: https://bacwater.ai.
+Generated 2026-12-10T23:26:19.993Z from `backlinks/ledger.json`. Destination site: https://bacwater.ai.
 Rows distinguish fetched anchors, pending placement URLs and verification gaps. The dofollow label describes observed anchor attributes only, not indexing or ranking credit. Submission receipts remain authoritative for submission history. Unverified observations must not trigger resubmission.
 Ledger statuses: opportunity 8, submitted 12, discovered 0, live 0, live-nofollow 0, rejected 1.
 
