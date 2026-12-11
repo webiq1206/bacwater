@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-10",
   "repository": "webiq1206/bacwater",
   "productionDeployment": "This run did not deploy. Repository main identity verified; fresh production revision read was blocked by the browser environment. Historical release observations are not a fresh whole-site verification.",
   "trafficBaseline": "Equal-window baseline remains in the private October 1 report. Receiving-side completion events are now observed for the production host; treat the acceptance-test window as synthetic and exclude it from growth/customer claims.",
-  "externalPostsPublished": 19,
+  "externalPostsPublished": 20,
   "newAccountsCreated": 0,
   "partnerPlacements": 0,
   "spend": 0,
@@ -171,14 +171,14 @@
     }
   },
   "lastGrowthExecution": {
-    "checkedAt": "2026-12-03",
-    "localDate": "2026-12-03",
+    "checkedAt": "2026-12-10",
+    "localDate": "2026-12-10",
     "completed": [
-      "Published one distinct microgram-to-milligram decimal-check guide to the dedicated BACwater Pinterest board.",
-      "Read the Pin back by ID and in the complete 16-item board inventory with no pagination cursor.",
-      "Reverified account standing and preserved pending directory submissions without resubmission."
+      "Published one final-volume input guide to the dedicated BACwater Pinterest board.",
+      "Read the Pin back by ID and in the complete 17-item board inventory with no pagination cursor.",
+      "Verified Pinterest account standing and preserved pending directory submissions without resubmission."
     ],
-    "publishedUrl": "https://www.pinterest.com/pin/1120129738634104558/",
+    "publishedUrl": "https://www.pinterest.com/pin/1120129738634481411/",
     "spend": 0
   },
   "directorySummary": {
@@ -221,12 +221,12 @@
     "replacedDeletedVideo": "wIHXYAaqOEg"
   },
   "weeklyContentExecution": {
-    "startedAt": "2026-12-04T01:01:22Z",
-    "finishedAt": "2026-12-04T01:08:00Z",
+    "startedAt": "2026-12-11T00:57:27Z",
+    "finishedAt": "2026-12-11T01:04:58Z",
     "status": "completed",
-    "publishedUrl": "https://www.pinterest.com/pin/1120129738634104558/",
-    "publicationId": "1120129738634104558",
-    "verification": "Pinterest GET_PIN and complete 16-item board inventory matched the authorized board, owner, title, destination, alt text and image.",
+    "publishedUrl": "https://www.pinterest.com/pin/1120129738634481411/",
+    "publicationId": "1120129738634481411",
+    "verification": "Pinterest GET_PIN and complete 17-item board inventory matched the authorized board, owner, title, destination, alt text and image.",
     "spend": 0
   },
   "completionTrackingRepair": {
