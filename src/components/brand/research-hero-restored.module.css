@@ -50,7 +50,7 @@
   .more{margin-top:0}
 }
 @media(max-width:780px){
-  .hero{min-height:calc(100svh - 67px);padding:16px clamp(16px,4.1vw,32px) 12px;scroll-margin-top:68px}
+  .hero{min-height:calc(100svh - 67px);padding:16px clamp(20px,4.1vw,32px) 12px;scroll-margin-top:68px}
   .column{width:100%;--hero-card-height:clamp(406px,calc(100svh - 340px),568px)}
   .art{inset:0 0 auto auto;width:62%;height:clamp(216px,34svh,400px);mask-image:linear-gradient(90deg,transparent 2%,#000 34%),linear-gradient(0deg,transparent,#000 28%);mask-composite:intersect}
   .art img{object-position:40% 34%}
@@ -69,5 +69,36 @@
   .art{height:clamp(158px,28svh,206px);width:57%}
   .column{--hero-card-height:clamp(304px,calc(78svh - 139px),432px)}
 }
-@media(max-width:359px){.hero{padding-inline:12px}.copy h1{font-size:32px}}
+@media(max-width:359px){.hero{padding-inline:16px}.copy h1{font-size:32px}}
 @media(min-width:781px) and (max-height:535px){.hero{align-items:start}.copy p{display:none}.art{max-height:620px}}
+@media(max-width:780px), (max-width:980px) and (orientation:portrait){
+  .hero{--intro:clamp(156px,22svh,252px)}
+  .art{inset:0 0 auto auto;width:min(62%,calc(var(--intro) * 1.45));height:calc(var(--intro) + 24px);mask-image:linear-gradient(90deg,transparent,#000 34%),linear-gradient(0deg,transparent,#000 12%);mask-composite:intersect}
+  .art img{object-position:36% center}
+  .copy{min-height:var(--intro)}
+}
+@media(min-width:781px) and (max-width:980px) and (orientation:portrait){
+  .hero{--hero-card-height:clamp(460px,calc(100svh - 400px),618px);padding-block:24px;min-height:calc(100svh - 79px)}
+  .column{width:100%;--hero-card-height:clamp(460px,calc(100svh - 400px),618px)}
+  .copy{width:56%;display:flex;flex-direction:column;justify-content:center}
+  .copy h1{font-size:clamp(40px,7vw,66px)}
+  .copy em{display:block}
+  .more{justify-content:center}
+  .art{top:calc((100% - var(--intro) - var(--hero-card-height,618px) - 72px) / 2)}
+}
+@media(max-width:780px) and (max-height:740px){
+  .hero{--intro:clamp(108px,20svh,140px)}
+  .art{height:calc(var(--intro) + 14px)}
+}
+/* A short landscape display gets the title and image beside the controls. */
+@media(min-width:600px) and (max-height:535px){
+  .hero{display:block;padding:6px 12px;min-height:calc(100svh - 79px)}
+  .column{width:56%;--hero-card-height:clamp(300px,calc(100svh - 91px),432px)}
+  .copy{position:absolute;top:12px;left:59%;width:40%;min-height:0;margin:0}
+  .copy h1{font-size:clamp(21px,3.6vw,36px)}
+  .copy em{display:inline}
+  .copy p,.more span{display:none}
+  .more{position:absolute;top:50px;left:59%;margin:0;max-width:40%;font-size:.75rem}
+  .art{inset:92px 0 0 auto;height:auto;width:45%;mask-image:linear-gradient(90deg,transparent,#000 28%),linear-gradient(180deg,transparent,#000 15%);mask-composite:intersect}
+  .art img{object-position:center 40%}
+}

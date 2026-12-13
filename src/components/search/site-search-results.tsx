@@ -58,7 +58,8 @@ export function SiteSearchResults({ onNavigate, standalone = false, activeProduc
     }} className={styles.searchBox}>
       <label htmlFor={standalone ? "page-site-search" : "dialog-site-search"}>What are you looking for?</label>
       <div><Search size={20} aria-hidden="true" />
-        <input ref={input} id={standalone ? "page-site-search" : "dialog-site-search"} type="search" maxLength={160} value={query} onChange={event => search(event.target.value)} placeholder="Search products, calculators or guides" autoComplete="off" spellCheck={false} data-clarity-mask="true" enterKeyHint="search"
+        {/* The explicit Clear button owns clearing. Escape in a nested dialog must not also clear a native WebKit search input. */}
+        <input ref={input} id={standalone ? "page-site-search" : "dialog-site-search"} type="text" role="searchbox" inputMode="search" maxLength={160} value={query} onChange={event => search(event.target.value)} placeholder="Search products, calculators or guides" autoComplete="off" spellCheck={false} data-clarity-mask="true" enterKeyHint="search"
           onKeyDown={event => { if (event.key === "ArrowDown" && firstResult()) { event.preventDefault(); firstResult()?.focus(); } }} />
         {query && <button type="button" onClick={() => { search(""); input.current?.focus(); }} aria-label="Clear search"><X size={18} aria-hidden="true" /></button>}
       </div>

@@ -104,3 +104,48 @@
 @media(min-width:781px) and (max-width:1040px) and (max-height:815px){
   .calculator .startGuide{display:none}
 }
+
+/* The first question shares the frame with an optional explanation. Use
+   the space left in this particular card, including on split-screen tablets. */
+.calculator{container:question / size}
+.calculator .startGuide small{display:none}
+.calculator .startGuide>p{margin-bottom:12px}
+.calculator .startOutputs span{font-size:.6875rem}
+@container question (max-height:564px) {
+ .startGuide{padding:12px 16px;margin-block:8px}
+ .calculator .startGuide>p{font-size:1.0625rem;margin-bottom:8px}
+}
+@container question (max-height:535px), question (max-width:475px) and (max-height:560px) {
+ .calculator .startGuide>p{display:none}
+ .calculator .startGuide{margin-block:6px;padding:12px}
+ .startOutputs span{margin-top:2px}
+}
+@container question (max-height:474px), question (max-width:475px) and (max-height:496px) {
+ .calculator .startGuide{display:none}
+}
+@container question (max-width:495px) {
+ .calculator .startOutputs{gap:8px}
+ .calculator .startOutputs>div+div{padding-left:8px}
+ .calculator .startOutputs strong{font-size:1rem}
+ .calculator .startOutputs span{font-size:.6875rem}
+ .calculator .startGuide>p{font-size:1rem}
+ .calculator .startGuide{padding:12px}
+}
+@container question (max-height:365px) {
+ .calculator .top{min-height:44px}
+ .calculator .panel{padding:8px 12px 0}
+ .calculator .progress{margin-bottom:8px}
+ .calculator .progress p{display:none}
+ .calculator .stepTitle{font-size:1rem;margin-bottom:6px}
+ .calculator [data-product-picker]{min-height:48px;padding:8px 12px}
+ .calculator .stepNavigation{padding-top:4px}
+ .calculator .stepNavigation button{min-height:44px;padding-block:8px}
+ .calculator .stepSafety{margin-block:4px 6px;font-size:.6875rem}
+ .calculator .skipButton{margin:0}
+}
+.calculator .stepSafety,.calculator .progress p{font-size:.75rem}
+.calculator .startOutputs span{font-size:.75rem}
+@container question (max-width:440px) {
+ .calculator .startGuide{padding:10px}
+ .calculator .startOutputs span{font-size:.75rem;line-height:1.35}
+}
