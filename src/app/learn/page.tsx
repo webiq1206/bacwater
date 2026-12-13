@@ -164,7 +164,7 @@ export default async function LearnPage({
         ["Check units", "/learn/what-syringe-units-mean", "Separate mg, mcg, mL and U-100 markings."],
         ["Understand storage", "/learn/bac-water-shelf-life", "Find the instructions for the exact container."],
         ["Compare water products", "/learn?type=comparison", "Understand ingredients and label terminology."],
-      ].map(([label,href,copy]) => <Link key={href} href={href} className="rounded-xl border bg-card p-5"><strong>{label}</strong><p className="mt-2 text-sm text-muted-foreground">{copy}</p></Link>)}</nav>}
+      ].map(([label,href,copy],i) => <Link key={href} href={href} className="bac-reading-tile"><img src={`/studio/a${[2,1,0,3][i]}.webp`} width={112} height={112} alt=""/><div><strong>{label}</strong><p className="mt-2 text-sm text-muted-foreground">{copy}</p></div></Link>)}</nav>}
       {activeCount === 0 && (
         <div className="mt-8 callout-panel">
           <div className="flex items-start gap-3">

@@ -85,3 +85,114 @@
 
 .remember{display:flex;align-items:center;gap:9px;min-height:44px;margin-top:8px;font-size:.875rem;color:#3e5436;cursor:pointer}.remember input{width:18px;height:18px;accent-color:#18382d}
 @media(max-width:780px){.skipButton{margin-top:0;font-size:.8125rem}.startGuide{margin-block:8px 6px;padding:12px 14px}.startGuide>p{font-size:1.0625rem;margin-bottom:10px}.startOutputs strong{font-size:1rem}}
+
+/* Keep the active question and navigation together on short screens. */
+.calculator{background:#fffefb;border-color:#bdcdbb;box-shadow:0 16px 48px #173c2a10,0 2px 4px #13342906}
+.calculator .startGuide{background:#edf3db;border-color:#d7e3c4}
+.calculator .stepSafety{color:#405644}
+@media(min-width:781px) and (max-height:858px){
+  .calculator .top{min-height:46px}
+  .calculator .panel{padding:12px 20px 0}
+  .calculator .progress{margin-bottom:8px}
+  .calculator .stepTitle{font-size:1.125rem;margin-bottom:8px}
+  .calculator [data-product-picker]{min-height:56px;padding-block:8px}
+  .calculator .startGuide{padding:12px 16px;margin:8px 0}
+  .calculator .startGuide>p,.calculator .startGuide small{display:none}
+  .calculator .stepNavigation{padding-top:8px}
+  .calculator .stepSafety{margin:6px 0 8px}
+}
+@media(min-width:781px) and (max-width:1040px) and (max-height:815px){
+  .calculator .startGuide{display:none}
+}
+
+/* The first question shares the frame with an optional explanation. Use
+   the space left in this particular card, including on split-screen tablets. */
+.calculator{container:question / size}
+.calculator .startGuide small{display:none}
+.calculator .startGuide>p{margin-bottom:12px}
+.calculator .startOutputs span{font-size:.6875rem}
+@container question (max-height:564px) {
+ .startGuide{padding:12px 16px;margin-block:8px}
+ .calculator .startGuide>p{font-size:1.0625rem;margin-bottom:8px}
+}
+@container question (max-height:535px), question (max-width:475px) and (max-height:560px) {
+ .calculator .startGuide>p{display:none}
+ .calculator .startGuide{margin-block:6px;padding:12px}
+ .startOutputs span{margin-top:2px}
+}
+@container question (max-height:474px), question (max-width:475px) and (max-height:496px) {
+ .calculator .startGuide{display:none}
+}
+@container question (max-width:495px) {
+ .calculator .startOutputs{gap:8px}
+ .calculator .startOutputs>div+div{padding-left:8px}
+ .calculator .startOutputs strong{font-size:1rem}
+ .calculator .startOutputs span{font-size:.6875rem}
+ .calculator .startGuide>p{font-size:1rem}
+ .calculator .startGuide{padding:12px}
+}
+@container question (max-height:365px) {
+ .calculator .top{min-height:44px}
+ .calculator .panel{padding:8px 12px 0}
+ .calculator .progress{margin-bottom:8px}
+ .calculator .progress p{display:none}
+ .calculator .stepTitle{font-size:1rem;margin-bottom:6px}
+ .calculator [data-product-picker]{min-height:48px;padding:8px 12px}
+ .calculator .stepNavigation{padding-top:4px}
+ .calculator .stepNavigation button{min-height:44px;padding-block:8px}
+ .calculator .stepSafety{margin-block:4px 6px;font-size:.6875rem}
+ .calculator .skipButton{margin:0}
+}
+.calculator .stepSafety,.calculator .progress p{font-size:.75rem}
+.calculator .startOutputs span{font-size:.75rem}
+@container question (max-width:440px) {
+ .calculator .startGuide{padding:10px}
+ .calculator .startOutputs span{font-size:.75rem;line-height:1.35}
+}
+
+/* Leave the calculated value, alerts and save action in view during optional
+   name/date editing. Closing the editor restores the full illustration. */
+@media(max-width:780px){
+  .focusBody .stepFields:has([data-plan-field][open]) :is(.todo,[data-syringe-visual],.syringeChange,.remember){display:none}
+  .focusBody .stepFields:has([data-plan-field][open]) .result{margin:0 0 8px;padding:10px 14px}
+  .focusBody .stepFields:has([data-plan-field][open]) .value{font-size:1.625rem;line-height:1.2;margin-block:4px}
+  .focusBody [data-plan-options] summary{overflow-wrap:anywhere}
+  .focusBody [data-plan-options]:has([data-plan-field][open]){margin:0}
+  .focusBody [data-plan-options]:has([data-plan-field][open]) .optional{margin:0}
+  .focusBody [data-plan-options]:has([data-plan-field][open])>.stepHint{display:none}
+  .focusBody [data-plan-field] input{font-size:1rem;scroll-margin-block:12px}
+}
+.calculator .stepSafety,.focusBody .stepSafety,.calculator .startOutputs span{font-size:.9375rem;line-height:1.4}
+.calculator .stepSafety{margin-block:6px 8px}
+.calculator .startGuide>p{font-size:1.125rem}
+@media(max-width:780px){
+ .calculator .stepSafety,.focusBody .stepSafety,.calculator .startOutputs span{font-size:.875rem}
+}
+@container question (max-height:550px){
+ .calculator .startGuide>p{display:none}
+ .calculator .startGuide{padding-block:8px;margin-block:4px}
+}
+@container question (max-height:498px), question (max-width:510px) and (max-height:540px){
+ .calculator .startGuide{display:none}
+}
+@container question (max-height:365px){
+ .calculator .stepSafety{font-size:.875rem;line-height:1.25;margin-block:3px 4px}
+ .calculator .stepTitle{margin-bottom:4px}
+ .calculator .progress{margin-bottom:4px}
+}
+
+/* With larger text or a keyboard, keep the question, fields and actions
+   in one scrolling area so the controls never obscure each other. */
+@media (max-width:780px) {
+  .focus {container: focus-frame / size}
+  @container focus-frame (max-height:31rem), focus-frame (max-width:17.5rem) {
+    .focusBar p {display:none}
+    .focusBody {display:block;overflow-y:auto;overscroll-behavior:contain}
+    .focusBody .panel {display:block;overflow:visible}
+    .focusBody .guided {height:auto}
+    .focusBody .stepScroll {flex:none;overflow:visible}
+    .focusBody .stepTitle {font-size:1.25rem;overflow-wrap:anywhere}
+    .focusBody .progress p {flex-wrap:wrap;gap:4px 10px}
+    .focusBody .stepNavigation {padding-bottom:8px}
+  }
+}

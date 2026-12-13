@@ -465,3 +465,41 @@ body{line-height:1.65}h1,h2,h3,h4{line-height:1.2;letter-spacing:-.035em}.font-s
 }
 /* The short answer box at the top of every guide, FAQ and reference page. */
 .bac-short-answer{margin-top:1.25rem;padding:1rem 1.25rem;border:1px solid #bdcf9d;border-left:5px solid #18382d;border-radius:14px;background:#edf3df;color:#18382d;font-size:1.0625rem;line-height:1.6}.bac-short-answer-title{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#46613d;margin:0 0 .35rem}.bac-short-answer p{margin:0}
+
+/* Shared editorial surfaces, including compact account and staff workspaces. */
+.bac-site-frame[data-bac-page="account"] .bac-page-content > .max-w-md .border.p-8 {
+  border-radius:22px;
+  background:#fffefb;
+  padding:clamp(20px,4vw,32px);
+  box-shadow:0 14px 40px #18382d0d;
+}
+.bac-admin{background:#f5f7ee}
+.bac-admin aside:first-child{border-color:#d4dfce}
+.bac-admin nav a[aria-current="page"]{background:#18382d;color:#fffefb;border-radius:12px}
+.bac-admin nav a[aria-current="page"] span:last-child:not(:nth-child(2)){background:#dfedaf;color:#18382d}
+.bac-admin :is(a,button):focus-visible,.bac-reading-tile:focus-visible{outline:3px solid #527044;outline-offset:3px}
+.bac-reading-tile{display:flex;align-items:center;gap:20px;overflow:hidden;border-radius:16px;background:#fffefb;border:1px solid #d4dfce}
+.bac-reading-tile>img{width:clamp(90px,24%,132px);height:auto;min-height:120px;align-self:stretch;object-fit:cover}
+.bac-reading-tile>div{padding:16px 16px 16px 0;min-width:0}
+.bac-reading-tile:hover,.bac-site-frame .bac-tool-tile:hover{border-color:#96af81;box-shadow:0 10px 24px #18382d0c}
+.bac-tool-tile .bac-tile-top img{width:72px;height:72px;object-fit:contain;mix-blend-mode:multiply}
+@media(max-width:780px){.bac-reading-tile{gap:12px}.bac-reading-tile>img{width:26%}.bac-reading-tile>div{padding-block:14px}}
+
+/* Dock the assistant in a reserved slot. Product pages keep their own purchase bar. */
+@media screen and (max-width:1023px){
+  body:has([data-research-launcher][data-raised=true]) .bac-bottom-nav>div{
+    padding-right:min(16vw,64px);
+  }
+  body:has(.bac-bottom-nav) [data-research-launcher][data-raised=true]{
+    right:max(calc((100% - 28rem) / 2 + 8px),4px);
+    bottom:calc(9px + env(safe-area-inset-bottom));
+    padding:0;
+    justify-content:center;
+    width:46px;
+    height:46px;
+    box-shadow:none;
+  }
+  body:has(.bac-bottom-nav) [data-research-launcher][data-raised=true] span{display:none}
+  body[data-bac-input-active=true]:has(.bac-bottom-nav) [data-research-launcher][data-raised=true]{display:none}
+  body:has([data-research-launcher][data-raised=true]) .bac-bottom-nav a{min-width:0;overflow-wrap:anywhere}
+}

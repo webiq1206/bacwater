@@ -30,7 +30,7 @@ export default function PlanPage() {
           { name: "Build My Plan", url: "/plan" },
         ]}
       />
-      <CalculatorWorkspace title="Build your calculation" description="Four quick questions. We tell you how much BAC water to add and where to fill your syringe. Then save or print it." backHref="/">
+      <CalculatorWorkspace title="Build your calculation" description="Enter your numbers, review the calculation and save or print a copy." backHref="/">
         <PlanForm mode="beginner" />
       </CalculatorWorkspace>
     </div>

@@ -36,7 +36,7 @@ export default function ProductDetailContent({product}:{product:DisplaySupplierP
   <footer className={styles.quickFooter}>
    <PurchaseDisclosure product={product}/>
    <div className={styles.footerActions}>
-    <DialogClose asChild><Link className={styles.detailsAction} href={`/products/${product.id}`}>View Full Details <ArrowRight size={16} aria-hidden="true"/></Link></DialogClose>
+    <DialogClose asChild><Link prefetch={false} className={styles.detailsAction} href={`/products/${product.id}`}>View Full Details <ArrowRight size={16} aria-hidden="true"/></Link></DialogClose>
     <ProductBuyLink product={product}/>
    </div>
    <span className={styles.externalNote}>Purchase on our partner’s website. Opens in a new tab.</span>

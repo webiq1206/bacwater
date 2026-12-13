@@ -18,6 +18,7 @@ export function QuestionSteps({ questions, current, onStep, onClear, finalAction
     const changed = previous.current !== question.id;
     previous.current = question.id;
     if (!changed && !focusNext.current) return;
+    const navigation = focusNext.current;
     focusNext.current = false;
     const rootElement = root.current;
     if (!rootElement) return;
@@ -32,7 +33,12 @@ export function QuestionSteps({ questions, current, onStep, onClear, finalAction
     const inlineCard = rootElement.closest<HTMLElement>("[data-hero-calculator]");
     if (inlineCard) inlineCard.scrollIntoView({ block: "nearest", behavior: "instant" });
     else rootElement.scrollIntoView({ block: "start", behavior: "instant" });
-    heading?.focus({ preventScroll: true });
+    // Keep the question as the announcement target on review, direct edits
+    // and touch screens. Forward keyboard focus on desktop step changes.
+    const firstField = navigation && !last && window.matchMedia("(pointer: fine)").matches
+      ? rootElement.querySelector<HTMLElement>('[data-step-scroll] :is(input:not([type="hidden"]),button,select,textarea):not([disabled])')
+      : null;
+    (firstField || heading)?.focus({ preventScroll: true });
   }, [question.id]);
   function move(id: string) { focusNext.current = true; onStep(id); }
   return <div ref={root} className={styles.guided} data-hero-guided data-guided-step={question.id}>

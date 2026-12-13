@@ -110,15 +110,11 @@ export default async function PlansPage() {
 
 function EmptyState() {
   return (
-    <div className="mt-6 border border-border p-8 sm:p-12">
+    <div className="mt-6 rounded-3xl border border-border bg-card px-5 py-8 sm:p-12">
       <div className="mx-auto max-w-md text-center">
-        <div className="font-serif text-xl font-medium tracking-tight">
-          You&apos;re just 3 questions away from your first plan
-        </div>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          Pick your peptide, vial strength, and dose. We&apos;ll calculate
-          everything else (BAC water, syringe units, step-by-step instructions,
-          and a printable vial label).
+        <h2 className="font-serif text-2xl font-medium tracking-tight">Save your first calculation</h2>
+        <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+          Enter your numbers and review the result. Choose Save my plan to keep a copy here for later.
         </p>
         <div className="mt-6">
           <Button asChild variant="brand" size="lg">
@@ -128,37 +124,16 @@ function EmptyState() {
           </Button>
         </div>
       </div>
-      <div className="mt-8 grid gap-4 border-t border-border pt-6 text-center sm:grid-cols-3">
-        <div className="text-sm">
-          <div className="font-medium text-foreground">Want the background?</div>
-          <p className="mt-1 text-xs text-muted-foreground">
-            <Link href="/learn" className="underline">
-              Read the guides
-            </Link>{" "}
-            first. They take about 5 minutes.
-          </p>
-        </div>
-        <div className="text-sm">
-          <div className="font-medium text-foreground">Know your numbers?</div>
-          <p className="mt-1 text-xs text-muted-foreground">
-            Use the{" "}
-            <Link href="/tools" className="underline">
-              calculators
-            </Link>{" "}
-            directly for a quick one-off answer.
-          </p>
-        </div>
-        <div className="text-sm">
-          <div className="font-medium text-foreground">Just need the math?</div>
-          <p className="mt-1 text-xs text-muted-foreground">
-            Use our{" "}
-            <Link href="/tools" className="underline">
-              standalone calculators
-            </Link>{" "}
-            for quick one-off answers.
-          </p>
-        </div>
-      </div>
+      <nav aria-label="More ways to get started" className="mt-8 grid gap-3 border-t border-border pt-6 sm:grid-cols-3">
+        {[
+          ["/learn","Read the guides"],
+          ["/tools","Quick conversions"],
+          ["/methodology","Check the formulas"],
+        ].map(([href,title]) => <Link key={href} href={href}
+          className="flex min-h-12 items-center justify-between gap-2 rounded-xl bg-muted px-4 py-3 text-sm font-medium hover:underline">
+          {title}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true"/>
+        </Link>)}
+      </nav>
     </div>
   );
 }

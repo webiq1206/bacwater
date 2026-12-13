@@ -28,16 +28,16 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   ];
 
   return (
-    <div className="min-h-screen bg-muted/40">
-      <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr]">
+    <div className="bac-admin min-h-screen bg-muted/40">
+      <div className="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)]">
         <aside className="border-b border-border bg-card lg:min-h-screen lg:border-b-0 lg:border-r">
-          <div className="p-4">
+          <div className="p-4 lg:py-6">
             <Link href="/" aria-label="BACwater.ai home"><Wordmark/></Link><p className="mt-3 text-xs font-medium">Site admin</p>
           </div>
           <AdminNav items={nav} />
           <div className="mt-6 hidden px-4 pb-4 text-xs text-muted-foreground lg:block">
-            <div className="truncate">{admin.email}</div>
-            <Link href="/" className="mt-1 inline-block hover:underline">
+            <div className="break-all">{admin.email}</div>
+            <Link href="/" className="mt-1 inline-flex min-h-11 items-center hover:underline">
               ← Back to site
             </Link>
           </div>

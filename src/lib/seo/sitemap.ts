@@ -14,7 +14,7 @@ export const STATIC_PAGES:SitemapUrl[]=[
  {path:"/recommendations",changeFrequency:"weekly",priority:0.7},
  {path:"/embed",changeFrequency:"monthly",priority:0.6},
  {path:"/methodology",priority:0.6},{path:"/compare-calculators",priority:0.6},
- {path:"",lastModified:new Date("2026-10-22T00:00:00Z"),changeFrequency:"weekly",priority:1},{path:"/peptide-calculator",changeFrequency:"weekly",priority:1},
+ {path:"",lastModified:new Date("2026-12-13T00:00:00Z"),changeFrequency:"weekly",priority:1},{path:"/peptide-calculator",changeFrequency:"weekly",priority:1},
  {path:"/plan",changeFrequency:"weekly",priority:0.9},
  {path:"/peptides",changeFrequency:"weekly",priority:0.9},{path:"/peptides/compare",changeFrequency:"weekly",priority:0.7},
  {path:"/learn",changeFrequency:"weekly",priority:0.8},{path:"/faq",changeFrequency:"weekly",priority:0.7},{path:"/sitemap",changeFrequency:"weekly",priority:0.5},
