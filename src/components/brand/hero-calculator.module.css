@@ -149,3 +149,34 @@
  .calculator .startGuide{padding:10px}
  .calculator .startOutputs span{font-size:.75rem;line-height:1.35}
 }
+
+/* Leave the calculated value, alerts and save action in view during optional
+   name/date editing. Closing the editor restores the full illustration. */
+@media(max-width:780px){
+  .focusBody .stepFields:has([data-plan-field][open]) :is(.todo,[data-syringe-visual],.syringeChange,.remember){display:none}
+  .focusBody .stepFields:has([data-plan-field][open]) .result{margin:0 0 8px;padding:10px 14px}
+  .focusBody .stepFields:has([data-plan-field][open]) .value{font-size:1.625rem;line-height:1.2;margin-block:4px}
+  .focusBody [data-plan-options] summary{overflow-wrap:anywhere}
+  .focusBody [data-plan-options]:has([data-plan-field][open]){margin:0}
+  .focusBody [data-plan-options]:has([data-plan-field][open]) .optional{margin:0}
+  .focusBody [data-plan-options]:has([data-plan-field][open])>.stepHint{display:none}
+  .focusBody [data-plan-field] input{font-size:1rem;scroll-margin-block:12px}
+}
+.calculator .stepSafety,.focusBody .stepSafety,.calculator .startOutputs span{font-size:.9375rem;line-height:1.4}
+.calculator .stepSafety{margin-block:6px 8px}
+.calculator .startGuide>p{font-size:1.125rem}
+@media(max-width:780px){
+ .calculator .stepSafety,.focusBody .stepSafety,.calculator .startOutputs span{font-size:.875rem}
+}
+@container question (max-height:550px){
+ .calculator .startGuide>p{display:none}
+ .calculator .startGuide{padding-block:8px;margin-block:4px}
+}
+@container question (max-height:498px), question (max-width:510px) and (max-height:540px){
+ .calculator .startGuide{display:none}
+}
+@container question (max-height:365px){
+ .calculator .stepSafety{font-size:.875rem;line-height:1.25;margin-block:3px 4px}
+ .calculator .stepTitle{margin-bottom:4px}
+ .calculator .progress{margin-bottom:4px}
+}

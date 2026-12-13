@@ -21,7 +21,7 @@ import {
 
 const TITLE = "Peptide Calculator | BAC Water Reconstitution | BACwater.ai";
 const DESCRIPTION =
-  "Peptide calculator for reconstitution math. Turn vial mass, BAC water, and your target into mg/mL and syringe units. Free. No dose advice.";
+  "Peptide calculator for reconstitution math. Check concentration, volume and scale units from your own numbers. Free to use, with no dose recommendations.";
 const SUBHEAD =
   "Use this peptide calculator to check reconstitution math from your vial label and the final volume in your instructions. See concentration, mL, and U-100 units. Research arithmetic only. Not dosing advice.";
 
@@ -51,23 +51,23 @@ const POPULAR = [
 const FAQS = [
   {
     q: "What is a peptide calculator?",
-    a: "It turns three numbers into clear steps. You give it the amount on your vial, your dose, and the BAC water you add (or let it suggest the water). It tells you how strong each mL is, which line to fill the syringe to, and how many doses are in the vial. It does not choose your dose.",
+    a: "A peptide calculator checks concentration and volume from the numbers you enter. It does not choose a dose, diluent or preparation method.",
   },
   {
     q: "How do you calculate peptide reconstitution?",
-    a: "Vial amount divided by BAC water gives the strength in mg per mL. Your dose divided by that strength gives the mL to draw. mL times 100 gives the line on a U-100 insulin syringe. Example: 5 mg in 2 mL is 2.5 mg/mL, so a 250 mcg dose is 0.1 mL, the 10 line.",
+    a: "Concentration is the stated mass divided by the final liquid volume. The volume of liquid added and the final volume are not necessarily the same.",
   },
   {
     q: "How much bacteriostatic water should I add to a peptide vial?",
-    a: "Use the amount in your product instructions if they give one. If they do not, the calculator suggests an amount, usually 1 to 3 mL, that makes your dose land on an easy syringe line. Any amount works for the math. More water just means a longer draw for the same dose.",
+    a: "The calculator cannot determine that from a vial label. It requires an independently specified final volume and does not recommend how much liquid to add.",
   },
   {
     q: "How many syringe units is my measurement?",
-    a: "On a U-100 insulin syringe, 100 units is 1 mL. So 0.1 mL is the 10 line and 0.05 mL is the 5 line. The calculator shows your line from your vial amount, your dose and your BAC water. Check the lines on your real syringe.",
+    a: "The scale reading depends on the liquid volume and the scale you select. A scale reading alone does not tell you the mass or biological activity of a substance.",
   },
   {
     q: "Does this calculator tell me how much peptide to take?",
-    a: "No. Your dose comes from your own instructions. The calculator only turns that dose into a syringe line. It never recommends an amount, how often, or whether a product is safe for anyone.",
+    a: "No. This tool checks arithmetic only. It cannot establish a safe amount, frequency or intended use.",
   },
 ];
 
@@ -113,14 +113,14 @@ export default function PeptideCalculatorPage() {
           How the peptide calculator works
         </h2>
         <p className="mt-4 text-foreground/90 leading-relaxed">
-          You answer four quick questions. The calculator does these steps:
+          Use these checks to review the numbers in your calculation.
         </p>
         <ol className="mt-5 space-y-4">
           {[
-            ["How much BAC water", "If your instructions say an amount, use that. If not, we suggest one that puts your dose on an easy syringe line. Example: 2 mL for a 5 mg vial and a 250 mcg dose."],
-            ["How strong each mL is", "Vial amount divided by the water. 5 mg in 2 mL is 2.5 mg in every mL."],
-            ["Where to fill the syringe", "Your dose divided by the strength. 250 mcg at 2.5 mg/mL is 0.1 mL, which is the 10 line on an insulin syringe."],
-            ["How many doses in the vial", "Vial amount divided by your dose. 5 mg holds twenty 250 mcg doses. This is a count, not how long it stays good."],
+            ["Check the inputs", "The product name identifies your entry. It does not set a dose or a preparation volume."],
+            ["Check concentration", "Concentration uses total mass and final liquid volume. You can review both inputs in the result."],
+            ["Read the units", "Mass, liquid volume and a scale reading describe different quantities. Check the unit beside each number."],
+            ["Review the limits", "The portion count is a mathematical estimate. It cannot establish stability, storage time or suitability for use."],
           ].map(([t, b], i) => (
             <li key={i} className="flex gap-4">
               <span className="step-number step-number--filled text-[11px] shrink-0">{i + 1}</span>

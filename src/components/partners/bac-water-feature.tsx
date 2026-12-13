@@ -13,7 +13,7 @@ export function BacWaterFeature({product}:{product:DisplaySupplierProduct}) {
     </div>
     <div className={styles.actions}>
       <ProductBuyLink product={product} showProductName/>
-      <Link className={styles.details} href={`/products/${product.id}`}>View product details</Link>
+      <Link prefetch={false} className={styles.details} href={`/products/${product.id}`}>View product details</Link>
     </div>
     <div className={styles.notice}><PurchaseDisclosure product={product}/><p>Laboratory research only. Not for use in people or animals.</p></div>
   </section>;
