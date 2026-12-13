@@ -7,6 +7,7 @@ import { WebPageJsonLd } from "@/components/common/webpage-json-ld";
 import { STATIC_PAGES } from "@/lib/seo/sitemap";
 import { PEPTIDES } from "@/lib/calc/peptides";
 import { COMPARISONS } from "@/lib/comparisons/content";
+import { learnLanding } from "@/lib/learn/landing";
 import { getCatalog } from "@/lib/learn/catalog";
 import { CONTENT_TYPES, TOPICS } from "@/lib/learn/taxonomy";
 
@@ -142,11 +143,11 @@ export default async function HtmlSitemapPage() {
   // here gives each one a crawl path from a real page, not only the XML file.
   const filterLinks: SiteLink[] = [];
   for (const c of CONTENT_TYPES) {
-    if (catalog.filter((e) => e.contentType === c.key).length >= 3)
+    if (learnLanding({type:c.key}, catalog.filter((e) => e.contentType === c.key).length).indexable)
       filterLinks.push({ href: `/learn?type=${c.key}`, label: `${c.label} articles` });
   }
   for (const t of TOPICS) {
-    if (catalog.filter((e) => e.topicTags.includes(t.key)).length >= 3)
+    if (learnLanding({topic:t.key}, catalog.filter((e) => e.topicTags.includes(t.key)).length).indexable)
       filterLinks.push({ href: `/learn?topic=${t.key}`, label: t.label });
   }
 

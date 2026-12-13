@@ -35,8 +35,8 @@ export function AdminNav({ items }: { items: AdminNavItem[] }) {
             href={n.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-              active ? "bg-muted text-foreground" : "text-foreground/80 hover:bg-muted/60"
+              "flex min-h-11 shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+              active ? "bg-brand text-brand-foreground" : "text-foreground/80 hover:bg-muted/60"
             )}
           >
             <Icon className="h-4 w-4 shrink-0" />

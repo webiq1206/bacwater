@@ -1,20 +1,66 @@
-import { productDisplayName } from "@/lib/partners/supplier-catalog";
 import Link from "next/link";
-import { ArrowUpRight, Calculator, Scale, Ruler, FileText, LockKeyhole } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
+import { productDisplayName } from "@/lib/partners/supplier-catalog";
 import { ResearchHero } from "./research-hero";
 import styles from "./research-home.module.css";
-/* The home page is the calculator, then research products, three small tools and compound references. */
-const tools=[
- {id:"01",icon:Scale,title:"Change mg to mcg",example:<>mg <span>↔</span> mcg</>,text:"Two ways to write the same amount. 1 mg is 1,000 mcg.",href:"/tools/mg-to-mcg",label:"Open converter"},
- {id:"02",icon:Ruler,title:"Syringe units to mL",example:<>units <span>↔</span> mL</>,text:"On a U-100 scale, 100 units is 1 mL. Convert either way.",href:"/tools/syringe-units",label:"Open converter"},
- {id:"03",icon:FileText,title:"Print a vial label",example:<>save <span>→</span> print</>,text:"Save a reference label with your entered numbers and calculation limits.",href:"/tools/vial-labels",label:"Make a label"}
+
+const tools = [
+  { art:"mass", title:"Change mg to mcg", text:"Convert between milligrams and micrograms.", href:"/tools/mg-to-mcg" },
+  { art:"volume", title:"Syringe units to mL", text:"Check a U-100 scale reading in milliliters.", href:"/tools/syringe-units" },
+  { art:"label", title:"Print a vial label", text:"Make a reference label from your numbers.", href:"/tools/vial-labels" },
 ];
-export function ResearchHome({supplier}:{supplier?:ReactNode}){return <div className={styles.home}>
- <div className={styles.heroGround}><ResearchHero/><div className={styles.benefitRail}><p><Calculator size={16} aria-hidden="true"/>Four quick questions.</p><p><FileText size={16} aria-hidden="true"/>Save or print the answer.</p><p><LockKeyhole size={16} aria-hidden="true"/>No account needed.</p></div></div>
- {supplier}
- <section id="toolkit" className={styles.toolkit} aria-labelledby="toolkit-title"><div className={styles.sectionTop}><div><p className={styles.eyebrow}>THREE SMALL TOOLS</p><h2 id="toolkit-title">Need just one thing?</h2></div><Link href="/tools" className={styles.textLink}>All calculators <ArrowUpRight size={17} aria-hidden="true"/></Link></div>
- <div className={styles.toolGrid}>{tools.map(tool=><Link key={tool.id} href={tool.href} className={styles.toolCard}><div className={styles.toolTop}><tool.icon size={19} strokeWidth={1.4} aria-hidden="true"/><span>{tool.id}</span></div><div className={styles.toolExample} aria-hidden="true">{tool.example}</div><h3>{tool.title}</h3><p>{tool.text}</p><div className={styles.toolBottom}><span>{tool.label}</span><span className={styles.arrowCircle}><ArrowUpRight size={18} aria-hidden="true"/></span></div></Link>)}</div>
- </section>
- <section className={styles.references} aria-labelledby="reference-title"><div><p className={styles.eyebrow}>LOOK UP. DON'T GUESS.</p><h2 id="reference-title">Compound references</h2><p>Look up a name. This list is not advice about what to use.</p></div><div><div className={styles.compoundLinks}>{[["bpc-157","BPC-157"],["tb-500","TB-500"],["semaglutide","Semaglutide"],["tirzepatide","Tirzepatide"],["retatrutide","Retatrutide"],["ghk-cu","GHK-Cu"]].map(([slug,label])=><Link key={slug} href={`/peptides/${slug}`}>{productDisplayName(slug,label)}<ArrowUpRight size={13} aria-hidden="true"/></Link>)}</div><p className={styles.referenceLinks}><Link href="/peptides">All compounds</Link><Link href="/peptides/compare">Compare label context</Link><Link href="/learn/vs/sterile-water">BAC water vs sterile water</Link></p></div></section>
-</div>;}
+const guides = [
+  { art:"a0", title:"BAC water vs sterile water", href:"/learn/vs/sterile-water" },
+  { art:"a1", title:"What’s the difference between mg and mg/mL?", href:"/learn/mg-vs-mg-per-ml" },
+  { art:"a2", title:"How to read a vial label", href:"/learn/how-to-read-a-peptide-vial" },
+];
+const references = [
+  ["bpc-157","BPC-157"],["tb-500","TB-500"],["semaglutide","Semaglutide"],
+  ["tirzepatide","Tirzepatide"],["retatrutide","Retatrutide"],["ghk-cu","GHK-Cu"],
+];
+
+export function ResearchHome({supplier}:{supplier?:ReactNode}) {
+  return <div className={styles.home}>
+    <ResearchHero/>
+    <section id="toolkit" className={styles.row} aria-labelledby="toolkit-title">
+      <div className={styles.heading}>
+        <h2 id="toolkit-title">Quick <em>tools.</em></h2>
+        <Link href="/tools">All calculators <ArrowUpRight size={18} aria-hidden="true"/></Link>
+      </div>
+      <div className={styles.links}>
+        {tools.map(tool=><Link key={tool.href} href={tool.href} className={styles.tool}>
+          <Image src={`/studio/${tool.art}.webp`} alt="" width={92} height={92} unoptimized/>
+          <div><h3>{tool.title}</h3><p>{tool.text}</p></div>
+          <ArrowUpRight size={20} aria-hidden="true"/>
+        </Link>)}
+      </div>
+    </section>
+    {supplier}
+    <section className={styles.row} aria-labelledby="learn-title">
+      <div className={styles.heading}>
+        <h2 id="learn-title">Learning <em>center.</em></h2>
+        <Link href="/learn">All guides <ArrowUpRight size={18} aria-hidden="true"/></Link>
+      </div>
+      <div className={styles.links}>
+        {guides.map(guide=><Link key={guide.href} href={guide.href} className={styles.guide}>
+          <Image src={`/studio/${guide.art}.webp`} width={620} height={620} alt="" unoptimized/>
+          <div><h3>{guide.title}</h3><ArrowUpRight size={20} aria-hidden="true"/></div>
+        </Link>)}
+      </div>
+    </section>
+    <section className={styles.references} aria-labelledby="reference-title">
+      <div><h2 id="reference-title">Compound <em>references.</em></h2>
+        <p>Look up a name and review the available sources. Listings do not imply a recommendation.</p>
+        <div className={styles.index}>
+          <Link href="/peptides">All compounds</Link>
+          <Link href="/peptides/compare">Compare label context</Link>
+        </div>
+      </div>
+      <div className={styles.names}>{references.map(([slug,label])=>
+        <Link key={slug} href={`/peptides/${slug}`}>{productDisplayName(slug,label)}<ArrowUpRight size={17} aria-hidden="true"/></Link>
+      )}</div>
+    </section>
+  </div>;
+}

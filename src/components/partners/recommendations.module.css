@@ -4,3 +4,6 @@
 
 /* The carousel is its own scroll container; keep each purchase footer at its base. */
 .track [data-product-card-purchase]{bottom:0;margin-top:10px}
+.section[data-supplier-shelf]{padding-block:0 32px}
+@media(max-width:780px){.section[data-supplier-shelf]{padding-inline:20px}}
+@media(max-width:379px){.section[data-supplier-shelf]{padding-inline:16px}}

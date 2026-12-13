@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Droplets } from "lucide-react";
+
 import type { DisplaySupplierProduct } from "@/lib/partners/supplier-catalog";
 import { ProductBuyLink, PurchaseDisclosure } from "./product-purchase";
 import styles from "./bac-water-feature.module.css";
@@ -8,7 +8,7 @@ import styles from "./bac-water-feature.module.css";
 export function BacWaterFeature({product}:{product:DisplaySupplierProduct}) {
   return <section className={styles.feature} data-bac-water-feature aria-label="BAC Water from our partner">
     <div className={styles.identity}>
-      <span className={styles.icon}><Droplets size={32} aria-hidden="true"/></span>
+      <span>Research supplies</span>
       <div><h2>BAC Water</h2><p>View sizes, current prices and product details at our partner’s store.</p></div>
     </div>
     <div className={styles.actions}>
