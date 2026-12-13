@@ -180,3 +180,19 @@
  .calculator .stepTitle{margin-bottom:4px}
  .calculator .progress{margin-bottom:4px}
 }
+
+/* With larger text or a keyboard, keep the question, fields and actions
+   in one scrolling area so the controls never obscure each other. */
+@media (max-width:780px) {
+  .focus {container: focus-frame / size}
+  @container focus-frame (max-height:31rem), focus-frame (max-width:17.5rem) {
+    .focusBar p {display:none}
+    .focusBody {display:block;overflow-y:auto;overscroll-behavior:contain}
+    .focusBody .panel {display:block;overflow:visible}
+    .focusBody .guided {height:auto}
+    .focusBody .stepScroll {flex:none;overflow:visible}
+    .focusBody .stepTitle {font-size:1.25rem;overflow-wrap:anywhere}
+    .focusBody .progress p {flex-wrap:wrap;gap:4px 10px}
+    .focusBody .stepNavigation {padding-bottom:8px}
+  }
+}
