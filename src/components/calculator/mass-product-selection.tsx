@@ -22,5 +22,5 @@ export function MassProductSelection() {
 }
 export function MassProductGate({children}: {children: React.ReactNode}) {
  const s = useCalculationSession();
- return <><MassProductSelection/>{isSelectedMassProduct(s) ? children : <p className="rounded-xl border bg-muted p-5 text-base leading-relaxed">Step 1: pick your product above. Find its name on the vial label. Then we will ask for your numbers. Some products, like hCG or blends, open their own calculator.</p>}</>;
+ return <><MassProductSelection/>{isSelectedMassProduct(s) ? children : <p className="rounded-xl border bg-muted p-5 text-base leading-relaxed">Choose the name on your label to see the next question. Blends and products measured in IU have their own calculators.</p>}</>;
 }

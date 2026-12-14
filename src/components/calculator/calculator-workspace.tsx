@@ -1,4 +1,5 @@
 "use client";
+import { ExampleGuide } from "./example-guide";
 import { ShareToolButton } from "@/components/common/share-tool-button";
 import { UnitHelp } from "@/components/tools/unit-help";
 import { CalculationEvents } from "./calculation-events";
@@ -91,7 +92,7 @@ export function CalculatorWorkspace({ title, description, children, help, refere
       </header>
       <div className={styles.body} data-calculator-scroll tabIndex={0} role="region" aria-label="Calculation workspace">
         <div className={styles.content}>
-          <div className={styles.heading}><h1>{title}</h1>{typeof description === "string" ? <p>{description}</p> : description}<UnitHelp/></div>
+          <div className={styles.heading}><h1>{title}</h1>{typeof description === "string" ? <p>{description}</p> : description}<div className="flex flex-wrap items-start gap-x-5"><ExampleGuide key={pathname} kind={pathname==="/calculate/hcg"?"hcg":routeProduct?.kind || pathname?.split("/").pop()}/><UnitHelp/></div></div>
           {!hasOwnProductPicker && <CalculatorProductTools selectedId={routeProduct?.id||(session.kind==="single"?session.productId:null)}/>}
           <CalculationEvents/>{children}
           <WorkspaceResearchButton/>

@@ -7,8 +7,8 @@ export function positiveDecimal(text:string):number|null {
 /** Explain the failing field without replacing a valid result with stale math. */
 export function decimalError(text: string, label: string, required = false): string {
  if (!text.trim()) return required ? `Enter ${label.toLowerCase()}.` : "";
- if (/^-/.test(text.trim()) || Number(text) === 0) return `${label} must be greater than zero.`;
- if (!/^\+?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d{1,3})?$/i.test(text.trim())) return `${label}: type digits and a decimal point only, without commas or letters.`;
+ if (/^-/.test(text.trim()) || Number(text) === 0) return `${label} must be greater than zero. Check the number against your record.`;
+ if (!/^\+?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d{1,3})?$/i.test(text.trim())) return `${label}: type digits and a decimal point only, without commas or letters. Choose the unit separately.`;
  if (positiveDecimal(text) === null) return `${label} is outside the supported range. That number looks far too big or too small. Check it and the unit.`;
  return "";
 }

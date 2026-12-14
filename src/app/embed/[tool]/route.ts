@@ -89,7 +89,14 @@ th{color:#9fb1bd}th,td{border-color:#1e3341}
 p.sub,.note{color:#9fb1bd}.note a{color:#5ec4d2}}`;
 
 function document_(widget: EmbedWidget, params: URLSearchParams): string {
-  const rows = compute(widget, params);
+  const concentration=widget.kind==="concentration";
+  const supplied=FIELDS[widget.kind].filter(field=>params.get(field.name)?.trim());
+  const bad=supplied.find(field=>positiveInput(params.get(field.name))==null);
+  const issue=bad ? "Check "+bad.label+". Enter a number greater than zero without the unit." :
+    !concentration&&supplied.length>1 ? "Use only one box. Clear the other before calculating." :
+    FIELDS[widget.kind].some(field=>params.has(field.name))&&supplied.length<(concentration?2:1) ? (concentration?"Enter both the vial total and the final liquid volume.":"Enter a number in one box.") : "";
+  const rows = issue ? null : compute(widget, params);
+  const example=concentration?["Find the vial total in mg.","Find the final liquid volume in mL. It may differ from the water added.","12 mg in 6 mL means 2 mg in each mL."]:widget.kind==="mass-convert"?["Choose the box matching the unit on the label.","Enter one number and select Calculate.","0.4 mg equals 400 mcg."]:["Check that the scale says U-100.","Enter either mL or U-100 units. Product IU are different.","On this scale, 1 mL equals 100 units."];
   const fields = FIELDS[widget.kind]
     .map(field => {
       const parsed = positiveInput(params.get(field.name));
@@ -110,8 +117,9 @@ function document_(widget: EmbedWidget, params: URLSearchParams): string {
 <link rel="canonical" href="${canonical}">
 <style>${STYLE}</style></head><body>
 <h1>${esc(widget.title)}</h1><p class="sub">${esc(widget.description)}</p>
+<details><summary style="cursor:pointer;padding:12px 0">See a fictional example</summary><ol>${example.map(line=>`<li>${esc(line)}</li>`).join("")}</ol></details>
 <form method="get" action="/embed/${esc(widget.slug)}">${fields}<button type="submit">Calculate</button></form>
-${results}
+${issue?`<p role="alert">${esc(issue)}</p>`:results}
 <p class="note">Arithmetic on the numbers you enter. It does not choose an amount, a liquid, a device or a treatment, and it does not verify what a vial contains. Follow the instructions that came with the product. <a href="${canonical}" target="_blank" rel="noopener">Open the full calculator on BACwater.ai</a>.</p>
 </body></html>`;
 }

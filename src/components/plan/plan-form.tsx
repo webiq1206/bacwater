@@ -674,7 +674,7 @@ export function PlanForm({ mode: initialMode, initial, editing, presentation = "
   if (presentation === "hero" || mode === "beginner") return <div data-plan-builder="beginner" data-clarity-mask="true" className={presentation === "hero" ? "flex min-h-0 flex-1 flex-col" : "bac-calc-card mx-auto max-w-3xl p-5 sm:p-7"}>
     {presentation !== "hero" && <div className="mb-6"><ModeToggle mode={mode} onChange={setMode}/></div>}
     {!init && <SessionValuesNotice compact={presentation === "hero"}/>}
-    <HeroPlanSteps step={questionStep} onStep={setQuestionStep} preview={preview} result={result} productChosen={PEPTIDES.some(p => p.slug === peptideSlug)}
+    <HeroPlanSteps showExample={presentation==="hero"} step={questionStep} onStep={setQuestionStep} preview={preview} result={result} productChosen={PEPTIDES.some(p => p.slug === peptideSlug)}
       customName={peptideSlug === "custom" && customPeptideName !== SKIPPED_PRODUCT_NAME ? <Input aria-label="Custom peptide name" placeholder="Type the name on your label" maxLength={100} value={customPeptideName} onChange={e => setCustomPeptideName(e.target.value)}/> : undefined}
       onSkipProduct={init ? undefined : () => { selectPeptide("custom"); setCustomPeptideName(SKIPPED_PRODUCT_NAME); }}
       product={<ProductPicker compact value={peptideSlug} onChange={selectPeptide} label="Product"/>}
@@ -871,7 +871,7 @@ export function PlanForm({ mode: initialMode, initial, editing, presentation = "
               total={6}
               label="Final volume"
               title="What is the final liquid volume?"
-              hint="Enter the independently specified final liquid volume. Added water may differ from final volume; this calculator does not choose it."
+              hint="Check the total liquid in mL in your record. The amount of water added can be different."
             >
               <Label htmlFor="advanced-final-volume">Final liquid volume</Label>
               <div className="mt-2 flex items-center gap-2">
@@ -892,7 +892,7 @@ export function PlanForm({ mode: initialMode, initial, editing, presentation = "
               total={6}
               label="Syringe"
               title="Which syringe are you using?"
-              hint="Choose the scale printed on your actual syringe. These markings are not interchangeable."
+              hint="Match the scale on your label. U-100 and mL use different numbers for the same volume."
             >
               <Select
                 value={syringeType}

@@ -103,7 +103,7 @@ export default function BacWaterCalculatorPage() {
               <Input id="bac-vial-amount" type="text" inputMode="decimal" maxLength={64} value={vial.vialText} onChange={e => vial.setVialText(e.target.value)} placeholder="Example: 10" className="min-w-0 flex-1" aria-describedby="bac-vial-help bac-input-error" aria-invalid={Boolean(decimalError(vial.vialText, "Total amount in the vial"))} />
               <UnitChoice value={vial.vialUnit} onChange={vial.setVialUnit} label="Vial amount unit" />
             </div>
-            <p id="bac-vial-help" className="mt-2 text-sm text-muted-foreground">Look at the vial label. Type the number next to mg. If it says 10 mg, type 10.</p>
+            <p id="bac-vial-help" className="mt-2 text-sm text-muted-foreground">Find the total on the label. Match mg or mcg in the menu. A value ending in /mL is the amount per milliliter.</p>
           </div>
           <div>
             <div className="flex items-center"><span aria-hidden="true" className="mr-2 inline-grid h-6 w-6 place-items-center rounded-full bg-foreground text-xs font-semibold text-background">2</span><label htmlFor="bac-measured-amount" className="block text-sm font-medium">Amount to measure</label></div>
@@ -111,12 +111,12 @@ export default function BacWaterCalculatorPage() {
               <Input id="bac-measured-amount" type="text" inputMode="decimal" maxLength={64} value={vial.amountText} onChange={e => vial.setAmountText(e.target.value)} placeholder="Example: 250" className="min-w-0 flex-1" aria-describedby="bac-measurement-help bac-input-error" aria-invalid={Boolean(decimalError(vial.amountText, "Amount to measure"))} />
               <UnitChoice value={vial.doseUnit} onChange={vial.setDoseUnit} label="Measurement amount unit" />
             </div>
-            <p id="bac-measurement-help" className="mt-2 text-sm text-muted-foreground">Enter a mass for a research calculation, not a dose recommendation. Leave this blank to calculate concentration only.</p>
+            <p id="bac-measurement-help" className="mt-2 text-sm text-muted-foreground">Enter the amount in one sample. Leave blank to see only the amount in each mL.</p>
           </div>
           <div className="border-t border-border pt-5">
             <div className="flex items-center"><span aria-hidden="true" className="mr-2 inline-grid h-6 w-6 place-items-center rounded-full bg-foreground text-xs font-semibold text-background">3</span><label htmlFor="bac-final-volume" className="block text-sm font-medium">Final liquid volume (mL)</label></div>
             <Input id="bac-final-volume" type="text" inputMode="decimal" maxLength={64} value={volumeText} onChange={e => setVolume(e.target.value)} placeholder="Example: 2" className="mt-2" aria-describedby="bac-volume-help bac-input-error" aria-invalid={invalidVolume} />
-            <p id="bac-volume-help" className="mt-2 text-sm text-muted-foreground">Enter the stated final liquid volume, not an assumed amount of water to add. Recheck any restored value; an earlier version may have suggested it. This calculator cannot select a diluent or preparation volume.</p>
+            <p id="bac-volume-help" className="mt-2 text-sm text-muted-foreground">Find the total liquid in mL in your record. The bottle size and the water added may differ from this number. Recheck any saved value.</p>
           </div>
           <p id="bac-input-error" role={error ? "alert" : undefined} className="text-sm text-destructive">{error}</p>
           <Button type="button" variant="outline" onClick={clear}>Clear entered values</Button>
@@ -130,7 +130,7 @@ export default function BacWaterCalculatorPage() {
               <li className="flex gap-3"><span className="mt-0.5 inline-grid h-7 w-7 shrink-0 place-items-center rounded-full bg-background text-sm font-semibold text-foreground">1</span><div><p className="text-sm text-muted-foreground">Entered final liquid volume</p><p className="mt-1 break-words text-3xl font-semibold">{display(volume)} mL</p></div></li>
               <li className="flex gap-3"><span className="mt-0.5 inline-grid h-7 w-7 shrink-0 place-items-center rounded-full bg-background text-sm font-semibold text-foreground">2</span><div><p className="text-sm text-muted-foreground">Each 1 mL of liquid then holds</p><p className="mt-1 break-words text-2xl font-semibold">{display(concentration)} mg/mL</p></div></li>
               {valid && <li className="flex gap-3"><span className="mt-0.5 inline-grid h-7 w-7 shrink-0 place-items-center rounded-full bg-background text-sm font-semibold text-foreground">3</span><div><p className="text-sm text-muted-foreground">Equivalent on a U-100 scale</p><p className="mt-1 break-words text-3xl font-semibold">{display(units)} U-100 scale units</p><p className="mt-1 break-words text-sm">That is {display(measurementMl)} mL for the entered {display(measurementMg)} mg. The total mass contains {dosesPerVial} whole equal portions, ignoring losses.</p></div></li>}
-            </ol> : <p className="rounded-lg border border-border p-4 text-sm">{error || "Enter the total mass and final liquid volume. Add a measurement amount to see its volume equivalent."}</p>}
+            </ol> : <p className="rounded-lg border border-border p-4 text-sm">{error || "Enter the total in the vial and the final volume in mL. The amount for one sample is optional."}</p>}
           </div>
           {canShowResult && <CopyButton className="mt-3" value={`${precise(vialMg)} mg ÷ ${precise(volume)} mL = ${precise(concentration)} mg/mL`} label="Copy the strength" />}
           {canShowResult && valid && <>
