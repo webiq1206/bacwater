@@ -196,3 +196,8 @@
     .focusBody .stepNavigation {padding-bottom:8px}
   }
 }
+
+/* The inline calculator already has the example in its header. */
+.calculator .expandedExample{display:none}
+.top>button{align-self:center;white-space:nowrap}
+@media(max-width:360px){.top>button{padding-inline:0}.top>button svg{display:none}}

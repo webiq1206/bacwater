@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { ArrowUpRight, Calculator, Expand, X } from "lucide-react";
+import { ExampleGuide } from "@/components/calculator/example-guide";
+import { ArrowUpRight, Expand, X } from "lucide-react";
 import { SiteSearchButton } from "@/components/search/site-search";
 import { UnitHelp } from "@/components/tools/unit-help";
 import styles from "./hero-calculator.module.css";
@@ -34,13 +35,13 @@ export function HeroCalculator() {
       const button=(event.target as Element).closest("button");
       if(button?.hasAttribute("data-guided-next")&&!button.disabled&&window.matchMedia("(max-width:780px)").matches)setOpen(true);
     }}>
-      <div className={styles.top}><span><Calculator size={18} aria-hidden="true"/>CALCULATOR</span><div className={styles.topActions}><UnitHelp compact/><button type="button" ref={expandRef} onClick={() => setOpen(true)} aria-label="Open hero calculator full screen"><Expand size={15} aria-hidden="true"/><span className={styles.expandLabel}>Expand</span></button></div></div>
+      <div className={styles.top}><ExampleGuide/><div className={styles.topActions}><UnitHelp compact/><button type="button" ref={expandRef} onClick={() => setOpen(true)} aria-label="Open hero calculator full screen"><Expand size={15} aria-hidden="true"/><span className={styles.expandLabel}>Expand</span></button></div></div>
       {/* Only one form is mounted. Session-backed steps and fields survive this move. */}
       {!open ? content() : <p className={styles.stepHint}>Your calculator is open full screen.</p>}
       <noscript><p className={styles.stepHint}>Enable JavaScript to use this calculator. <Link href="/methodology">Read the formulas</Link>.</p></noscript>
     </div>
     <Dialog.Portal><Dialog.Overlay className={styles.overlay}/><Dialog.Content ref={dialogRef} className={styles.focus} data-hero-focus
-      onEscapeKeyDown={e => { if (e.target instanceof Element && e.target.closest('[data-unit-help]')) e.preventDefault(); }}
+      onEscapeKeyDown={e => { if (e.target instanceof Element && e.target.closest('[data-unit-help],[data-example-guide]')) e.preventDefault(); }}
       onOpenAutoFocus={e => { e.preventDefault(); requestAnimationFrame(() => { const target = dialogRef.current?.querySelector<HTMLElement>("[data-hero-title]"); target?.focus({preventScroll:true}); }); }}
       onCloseAutoFocus={e => { e.preventDefault(); expandRef.current?.focus({preventScroll:true}); }}>
       <div className={styles.focusBar}><div><Dialog.Title data-hero-title tabIndex={-1}>BAC water calculator</Dialog.Title><Dialog.Description>One step at a time. Your entries stay when you close this screen.</Dialog.Description></div><UnitHelp compact/><SiteSearchButton compact/><Dialog.Close aria-label="Return to homepage"><X size={22} aria-hidden="true"/></Dialog.Close></div>
