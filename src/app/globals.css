@@ -503,3 +503,25 @@ body{line-height:1.65}h1,h2,h3,h4{line-height:1.2;letter-spacing:-.035em}.font-s
   body[data-bac-input-active=true]:has(.bac-bottom-nav) [data-research-launcher][data-raised=true]{display:none}
   body:has([data-research-launcher][data-raised=true]) .bac-bottom-nav a{min-width:0;overflow-wrap:anywhere}
 }
+
+/* Give the number and unit their own track. Stack when either needs more room. */
+.bac-entry-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  margin-top: 8px;
+}
+.bac-entry-pair > input, .bac-entry-pair > select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  min-height: 48px;
+  padding-inline: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.bac-entry-pair > [role="group"] { min-width: 0; flex-wrap: wrap; }
+.bac-entry-pair > [role="group"] > button { flex: 1 1 auto; }

@@ -99,16 +99,16 @@ export default function BacWaterCalculatorPage() {
           <h2 id="volume-inputs-heading" className="text-xl font-semibold">Your numbers</h2>
           <div>
             <div className="flex items-center"><span aria-hidden="true" className="mr-2 inline-grid h-6 w-6 place-items-center rounded-full bg-foreground text-xs font-semibold text-background">1</span><label htmlFor="bac-vial-amount" className="block text-sm font-medium">Total amount in the vial</label></div>
-            <div className="mt-2 flex gap-2">
-              <Input id="bac-vial-amount" type="text" inputMode="decimal" maxLength={64} value={vial.vialText} onChange={e => vial.setVialText(e.target.value)} placeholder="Example: 10" className="min-w-0 flex-1" aria-describedby="bac-vial-help bac-input-error" aria-invalid={Boolean(decimalError(vial.vialText, "Total amount in the vial"))} />
+            <div className="bac-entry-pair">
+              <Input id="bac-vial-amount" type="text" inputMode="decimal" maxLength={64} value={vial.vialText} onChange={e => vial.setVialText(e.target.value)} placeholder="Example: 10" className="min-w-0 w-full" aria-describedby="bac-vial-help bac-input-error" aria-invalid={Boolean(decimalError(vial.vialText, "Total amount in the vial"))} />
               <UnitChoice value={vial.vialUnit} onChange={vial.setVialUnit} label="Vial amount unit" />
             </div>
             <p id="bac-vial-help" className="mt-2 text-sm text-muted-foreground">Find the total on the label. Match mg or mcg in the menu. A value ending in /mL is the amount per milliliter.</p>
           </div>
           <div>
             <div className="flex items-center"><span aria-hidden="true" className="mr-2 inline-grid h-6 w-6 place-items-center rounded-full bg-foreground text-xs font-semibold text-background">2</span><label htmlFor="bac-measured-amount" className="block text-sm font-medium">Amount to measure</label></div>
-            <div className="mt-2 flex gap-2">
-              <Input id="bac-measured-amount" type="text" inputMode="decimal" maxLength={64} value={vial.amountText} onChange={e => vial.setAmountText(e.target.value)} placeholder="Example: 250" className="min-w-0 flex-1" aria-describedby="bac-measurement-help bac-input-error" aria-invalid={Boolean(decimalError(vial.amountText, "Amount to measure"))} />
+            <div className="bac-entry-pair">
+              <Input id="bac-measured-amount" type="text" inputMode="decimal" maxLength={64} value={vial.amountText} onChange={e => vial.setAmountText(e.target.value)} placeholder="Example: 250" className="min-w-0 w-full" aria-describedby="bac-measurement-help bac-input-error" aria-invalid={Boolean(decimalError(vial.amountText, "Amount to measure"))} />
               <UnitChoice value={vial.doseUnit} onChange={vial.setDoseUnit} label="Measurement amount unit" />
             </div>
             <p id="bac-measurement-help" className="mt-2 text-sm text-muted-foreground">Enter the amount in one sample. Leave blank to see only the amount in each mL.</p>
