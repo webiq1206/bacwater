@@ -13,14 +13,15 @@ export function ProductBuyLink({ product, className = "", selected = false, show
   </a>;
 }
 
-export function PurchaseDisclosure({ product, className = "" }: { product: PurchaseProduct; className?: string }) {
+export function PurchaseDisclosure({ product, className = "", compact = false }: { product: PurchaseProduct; className?: string; compact?: boolean }) {
   return <p className={`${styles.disclosure} ${className}`} data-purchase-disclosure>
-    {product.paid ? AFFILIATE_DISCLOSURE : "Supplier link. No paid referral is active."}
+    {product.paid ? (compact ? "We may earn a commission. No markup." : AFFILIATE_DISCLOSURE) : "Supplier link. No paid referral is active."}
   </p>;
 }
 
 export function ProductCardPurchase({ product }: { product: PurchaseProduct }) {
   return <div className={styles.cardPurchase} data-product-card-purchase={product.id}>
-    <PurchaseDisclosure product={product}/><ProductBuyLink product={product} showProductName/>
+    <PurchaseDisclosure product={product} compact/>
+    <ProductBuyLink product={product}/>
   </div>;
 }

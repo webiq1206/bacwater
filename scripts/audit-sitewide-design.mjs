@@ -24,6 +24,33 @@ try{
    const ids=['amino-h2o',...cardIds];assert.equal(new Set(ids).size,50);assert.deepEqual([...ids].sort(),Object.keys(productNames).sort());assert.deepEqual(ids.slice(0,7),expected);
    for(const slug of ids){const a=slug==='amino-h2o'?water.locator('a[target="_blank"]'):shelf.locator(`[data-product="${slug}"] a[target="_blank"]`);await expect(a).toHaveAttribute('href',productUrl(slug));await expect(a).toHaveAttribute('referrerpolicy','no-referrer');await expect(a).toHaveAttribute('rel',/sponsored/);}
  });
+ await check('Compact cards preserve the product, artwork, research warning and affiliate action',async()=>{
+   await p.setViewportSize({width:430,height:932});
+   await p.goto(origin,{waitUntil:'networkidle'});
+   await p.evaluate(()=>document.fonts.ready);
+   const card=p.locator('[data-product="nad-plus"]');
+   await expect(card.locator('h3 a')).toHaveAttribute('href','/products/nad-plus');
+   await expect(card.locator('a[href="/calculate/product/nad-plus"]')).toBeVisible();
+   await expect(card.locator('[data-purchase-disclosure]')).toContainText('may earn a commission');
+   await expect(card).toContainText('Not for human consumption');
+   const layout=await card.evaluate(el=>{
+     const box=el.getBoundingClientRect(),buy=el.querySelector('[data-product-buy]').getBoundingClientRect();
+     const artwork=el.querySelector('[data-product-artwork] svg').getBoundingClientRect();
+     return {height:box.height,action:buy.height,contained:artwork.top>=box.top && artwork.bottom<=box.bottom && buy.bottom<=box.bottom};
+   });
+   assert.ok(layout.height<500 && layout.action>=44 && layout.contained,JSON.stringify(layout));
+   await p.setViewportSize({width:320,height:568});
+   await p.goto(origin+'/recommendations',{waitUntil:'networkidle'});
+   const first=p.locator('[data-product="5-amino-1mq"]');
+   await first.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+   const buy=first.locator('[data-product-buy]');
+   await buy.focus();
+   await expect.poll(()=>buy.evaluate(el=>{
+     const r=el.getBoundingClientRect();
+     return [r.top+8,r.bottom-8].every(y=>el.contains(document.elementFromPoint(r.x+r.width/2,y)));
+   })).toBe(true);
+   await p.setViewportSize({width:390,height:844});
+ });
  await check('Carousel arrows and keyboard move cards; BAC water stays outside track',async()=>{await p.goto(origin);const track=p.getByRole('region',{name:'Research products'}).getByLabel('Scrollable product cards');await p.getByRole('button',{name:'Next supplier products'}).click();await expect.poll(()=>track.evaluate(el=>el.scrollLeft)).toBeGreaterThan(100);await track.focus();await p.keyboard.press('End');await expect(p.getByRole('button',{name:'Next supplier products'})).toBeDisabled();await p.keyboard.press('Home');await expect(p.getByRole('button',{name:'Previous supplier products'})).toBeDisabled();assert.equal(await p.locator('[data-supplier-shelf] [data-bac-water-feature]').evaluate(el=>Boolean(el.closest('[aria-label="Scrollable product cards"]'))),false);});
  await check('Reference pages retain a compact directory path without repeated product cards',async()=>{for(const route of ['/tools','/peptides/bpc-157','/learn','/tools/vial-labels']){await p.goto(origin+route);await expect(p.locator('[data-supplier-shelf]')).toHaveCount(0);await expect(p.locator('[data-research-directory-link] a')).toHaveAttribute('href','/recommendations');await expect(p.locator('[data-research-directory-link]')).toContainText('commission');}});
  await check('BAC water link available on every calculator without a result or signup',async()=>{for(const route of ['bac-water','dose','supplies','reverse-bac','mg-to-mcg','syringe-units']){await p.goto(origin+'/tools/'+route);await expect(p.locator('[data-supplier-shelf]')).toHaveCount(0);await p.getByLabel('Open calculator help',{exact:true}).click();await expect(p.locator('[data-bac-water-link] a').first()).toBeVisible();}});

@@ -2,15 +2,13 @@
 import Link from "next/link";
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
-import { RESEARCH_ONLY_NOTICE, type DisplaySupplierProduct, type ProductKind } from "@/lib/partners/supplier-catalog";
+import { type DisplaySupplierProduct, type ProductKind } from "@/lib/partners/supplier-catalog";
 import { DIRECTORY_KINDS, matchDirectory } from "@/lib/partners/product-directory";
 import { ProductSearchField } from "@/components/search/product-search-field";
 import searchStyles from "@/components/search/product-search.module.css";
-import { ProductArtwork } from "./product-artwork";
-import { ProductQuickView } from "./product-quick-view";
+import { ProductCard } from "./product-card";
 import { ResearchCategoryFilter } from "@/components/partners/research-category-filter";
-import { researchCategory, type ResearchCategory } from "@/lib/partners/research-categories";
-import { ProductCardPurchase } from "./product-purchase";
+import { type ResearchCategory } from "@/lib/partners/research-categories";
 import styles from "./product-directory.module.css";
 
 const PAGE_SIZE=12;
@@ -46,8 +44,7 @@ export function ProductDirectory({products,featured}:{products:readonly DisplayS
       <div className={styles.grid}>
         {/* Avoid native hidden: the CSS reset gives it layered !important priority over the no-script fallback. */}
         {filtered.map((product,index)=><article className={styles.card} key={product.id} data-product={product.id} data-page-hidden={index<start||index>=start+PAGE_SIZE?"true":undefined} style={index<start||index>=start+PAGE_SIZE?{display:"none"}:undefined}>
-          <div className={styles.art}><ProductArtwork product={product}/></div>
-          <div className={styles.cardBody}><p className={styles.eyebrow}>{researchCategory(product.id).label} · {product.label}</p><h3><Link prefetch={false} href={`/products/${product.id}`}>{product.name}</Link></h3><p className={styles.summary}>{product.summary}</p><p className={styles.researchNote}>{RESEARCH_ONLY_NOTICE}</p><ProductQuickView product={product}/><ProductCardPurchase product={product}/></div>
+          <ProductCard product={product}/>
         </article>)}
       </div>
       {pages>1&&<nav className={styles.pagination} aria-label="Product pages"><button type="button" disabled={current===1} onClick={()=>turn(current-1)}><ArrowLeft size={18} aria-hidden="true"/>Previous</button><span>Page {current} of {pages}</span><button type="button" disabled={current===pages} onClick={()=>turn(current+1)}>Next<ArrowRight size={18} aria-hidden="true"/></button></nav>}
