@@ -9,7 +9,7 @@ export function analyticsLocation(path: string): string | null {
  const category = path.startsWith("/products/") ? "/products/guide" : path.startsWith("/calculate/") ? "/calculate" : path.startsWith("/peptides/") ? "/peptides/reference" : path.startsWith("/learn/") ? "/learn/article" : path;
  return `https://bacwater.ai${category}`;
 }
-export const USAGE_EVENTS = ["plan_saved", "plan_updated", "contact_saved", "calculation_completed", "label_printed", "tool_started", "input_corrected", "form_error", "product_details_opened", "supplier_clicked", "research_question_submitted", "result_copied", "calculator_shared", "embed_code_copied", "arrival_shared", "arrival_embed", "arrival_pinterest", "arrival_youtube", "arrival_google", "arrival_bing", "arrival_ai_search"] as const;
+export const USAGE_EVENTS = ["search_empty", "search_found", "plan_saved", "plan_updated", "contact_saved", "calculation_completed", "label_printed", "tool_started", "input_corrected", "form_error", "product_details_opened", "supplier_clicked", "research_question_submitted", "result_copied", "calculator_shared", "embed_code_copied", "arrival_shared", "arrival_embed", "arrival_pinterest", "arrival_youtube", "arrival_google", "arrival_bing", "arrival_ai_search"] as const;
 export function trackUsage(event: typeof USAGE_EVENTS[number]) {
  if (typeof window === "undefined" || !ANALYTICS_READY || !USAGE_EVENTS.includes(event)) return;
  try {

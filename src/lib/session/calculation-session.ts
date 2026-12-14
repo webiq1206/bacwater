@@ -108,6 +108,12 @@ export function resumeMassCalculation() {
   const next=remembered ? sanitizeShared(remembered) : { ...EMPTY_CALCULATION };
   emit({ ...current, shared: { ...next, kind:"single", carried:!!(next.vialInput || next.finalVolume || next.amount) } });
 }
+/** Keep one undo in component memory only. A new edit invalidates it. */
+export function snapshotForUndo(){
+  load();
+  const before=current;
+  return ()=>{emit(before)};
+}
 export function clearCalculation() {
   load();
   emit({ version: 1, shared: { ...EMPTY_CALCULATION, productId: current.shared.productId, peptideSlug: current.shared.peptideSlug, kind: current.shared.kind }, drafts: Object.fromEntries(Object.entries(current.drafts).filter(([key])=>!key.startsWith("context:")&&!key.startsWith("plan-")&&key!=="hero-measurement-open")) });

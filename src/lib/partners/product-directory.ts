@@ -10,7 +10,7 @@ export const PRODUCT_FORMATS: Record<ProductKind, string> = {
 };
 import { matchesResearchCategory, type ResearchCategory } from "./research-categories";
 function normalize(value: string): string {
-  return value.normalize("NFKC").toLowerCase().replace(/\+/g," plus ").replace(/&/g," and ").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+  return value.normalize("NFKC").replace(/bacwater/ig,"bac water").replace(/tirzepetide/ig,"tirzepatide").replace(/\bmists?\b/ig,"spray").replace(/\bvials?\b/ig,"single").toLowerCase().replace(/\+/g," plus ").replace(/&/g," and ").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
 }
 const outOfScope = /\b(?:human|people|person|animal|pet|dog|cat|veterinary|consume|consumption|take|taking|inject\w*|dos\w*|administr\w*|cycl\w*|weight|fat|sleep\w*|anxiety|pain\w*|heal\w*|recover\w*|skin|cosmetic\w*|muscle\w*|strength|libido|aging|ageing|benefit\w*|insomnia|athlet\w*|best|recommend\w*|safest|safe|effective|cancer|diabet\w*|treat\w*|cure\w*|symptom\w*|lose|loss|hormone\w*|fitness|performance|energy|focus|hair|joint\w*|wound\w*)\b/i;
 const filler = new Set("i im i'm am looking look searching search find show me a an the some all any please want need would like can could you for by named called containing with and or product products research laboratory lab compound compounds peptide peptides entry entries catalog only of".split(" "));
@@ -43,6 +43,7 @@ export function matchDirectory<T extends SupplierProduct>(products:readonly T[],
   const compact=(s:string)=>normalize(s).replace(/ /g,"");
   const matches=scoped.filter(p=>{
     if(excluded.has(p.kind)||(desired&&p.kind!==desired))return false;
+    if (/^mt i$/.test(positive) && p.id!=="melanotan-i") return false;
     const aliases=[p.name,p.id,p.mark,p.reference,...(p.aliases||[])];
     const words=normalize(aliases.join(" ")).split(" ");
     // Short aliases must match word prefixes: RT should not also match caRTalax.

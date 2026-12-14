@@ -7,49 +7,49 @@ export const PRODUCT_CATALOG_COPY: Record<string, {name:string;aliases:readonly 
       "bacteriostatic water",
       "H2O"
     ],
-    "summary": "Whether a lab sample dissolves in this water and stays unchanged."
+    "summary": "Lab supply for dissolving samples. A preservative slows bacterial growth."
   },
   "glp-1": {
     "name": "GLP-1 (SM)",
-    "aliases": [
+    "aliases": ["AMP-1",
       "Semaglutide",
       "SM",
       "glp1"
     ],
-    "summary": "How a lab-made message changes what a cell does when sugar is present."
+    "summary": "Blood sugar research. Scientists studied how long a signal can last in the body."
   },
   "glp-2": {
     "name": "GLP-2 (TR)",
-    "aliases": [
+    "aliases": ["AMP-2",
       "Tirzepatide",
       "TR",
       "glp2"
     ],
-    "summary": "How one lab-made message acts through two different proteins on cells."
+    "summary": "Blood sugar and weight. Researchers tracked how the body responds to two signals."
   },
   "glp-3": {
     "name": "GLP-3 (RT)",
-    "aliases": [
+    "aliases": ["AMP-3",
       "Retatrutide",
       "RT",
       "LY3437943",
       "glp3"
     ],
-    "summary": "How one molecule starts three different kinds of messages in cells."
+    "summary": "Weight and blood sugar. Researchers studied three signals that affect how the body uses food."
   },
   "bpc-157": {
     "name": "BPC-157",
     "aliases": [
       "bpc157"
     ],
-    "summary": "How cells grip a surface and move across it in a lab test."
+    "summary": "Tendon repair research. Scientists watched how rat tendon cells moved in a dish."
   },
   "ghk-cu": {
     "name": "GHK-Cu",
     "aliases": [
       "ghkcu"
     ],
-    "summary": "How a copper-holding chain affects the support that cells build around them."
+    "summary": "Tissue repair research. Scientists measured collagen, a support protein, in rats."
   },
   "tb-500": {
     "name": "TB-500",
@@ -57,7 +57,7 @@ export const PRODUCT_CATALOG_COPY: Record<string, {name:string;aliases:readonly 
       "tb500",
       "thymosin beta 4"
     ],
-    "summary": "How a related molecule changes the inner frame that helps a cell move."
+    "summary": "Wound repair research on a related protein. The study did not test this vial."
   },
   "tesamorlin": {
     "name": "Tesamorlin",
@@ -65,14 +65,14 @@ export const PRODUCT_CATALOG_COPY: Record<string, {name:string;aliases:readonly 
       "Tesamorelin",
       "TES"
     ],
-    "summary": "How a copied message makes a small gland release a stored hormone."
+    "summary": "Growth hormone release. Researchers measured changes in hormone levels in men."
   },
   "mots-c": {
     "name": "MOTS-C",
     "aliases": [
       "motsc"
     ],
-    "summary": "How cells change their chemical work when their fuel supply changes."
+    "summary": "How muscles use sugar for energy. Researchers studied cells and mice."
   },
   "nad-plus": {
     "name": "NAD+",
@@ -80,7 +80,7 @@ export const PRODUCT_CATALOG_COPY: Record<string, {name:string;aliases:readonly 
       "NAD",
       "nicotinamide adenine dinucleotide"
     ],
-    "summary": "How cells reuse a small chemical helper while they process fuel."
+    "summary": "Cell maintenance. Scientists tested how NAD+ helps a protein switch genes off."
   },
   "cjc-ipa-no-dac": {
     "name": "CJC-1295 / Ipamorelin (No DAC)",
@@ -88,31 +88,31 @@ export const PRODUCT_CATALOG_COPY: Record<string, {name:string;aliases:readonly 
       "CJC IPA",
       "CJC1295 Ipamorelin"
     ],
-    "summary": "How two ingredients start different messages in a hormone-releasing gland."
+    "summary": "Growth hormone release. The studies tested the ingredients separately."
   },
   "kpv": {
     "name": "KPV",
     "aliases": [],
-    "summary": "How a tiny chain enters cells and changes some of their alarm messages."
+    "summary": "Inflammation. Researchers measured signs of irritation in cells and mouse intestines."
   },
   "klow": {
     "name": "KLOW",
     "aliases": [],
-    "summary": "How four separate ingredients relate to cell movement, support and alarm messages."
+    "summary": "Inflammation and tissue repair. Only the separate ingredients were studied."
   },
   "semax": {
     "name": "SEMAX",
     "aliases": [
       "Semax"
     ],
-    "summary": "How a short chain changes messages that help nerve cells form connections."
+    "summary": "Nerve connections. Researchers measured signals in rat brain tissue."
   },
   "glutathione": {
     "name": "Glutathione",
     "aliases": [
       "GSH"
     ],
-    "summary": "How cells change certain harmful chemicals into less reactive ones."
+    "summary": "Cell protection. Scientists tested how cells break down harmful chemicals."
   },
   "melanotan-ii": {
     "name": "Melanotan II",
@@ -120,21 +120,21 @@ export const PRODUCT_CATALOG_COPY: Record<string, {name:string;aliases:readonly 
       "Melanotan 2",
       "MTII"
     ],
-    "summary": "How a ring-shaped chain starts different kinds of messages in cells."
+    "summary": "How long a signal lasts in lab-grown cells that respond to appetite signals."
   },
   "glow": {
     "name": "GLOW",
     "aliases": [
       "GLOW blend"
     ],
-    "summary": "How three separate ingredients relate to cell movement and cell support."
+    "summary": "Tissue repair. Studies looked at cell movement and collagen, not the finished blend."
   },
   "selank": {
     "name": "SELANK",
     "aliases": [
       "Selank"
     ],
-    "summary": "Whether a short chain changes how nerve-like cells respond to a stop message."
+    "summary": "Nerve signals. Researchers tested whether cells respond differently to a calming signal."
   },
   "melanotan-i": {
     "name": "Melanotan I",
@@ -142,14 +142,14 @@ export const PRODUCT_CATALOG_COPY: Record<string, {name:string;aliases:readonly 
       "Melanotan 1",
       "MTI"
     ],
-    "summary": "How a copied message starts chemical steps in pigment cells."
+    "summary": "Skin color. A human study measured changes in the pigment that gives skin its color."
   },
   "igf-1-lr3": {
     "name": "IGF-1 LR3",
     "aliases": [
       "IGF1 LR3"
     ],
-    "summary": "How a changed growth message stays free to reach cells in a lab test."
+    "summary": "Cell growth. Scientists tested what makes a growth signal reach more cells in a dish."
   },
   "5-amino-1mq": {
     "name": "5-Amino-1MQ",
@@ -157,7 +157,7 @@ export const PRODUCT_CATALOG_COPY: Record<string, {name:string;aliases:readonly 
       "1MQ",
       "5 amino 1 mq"
     ],
-    "summary": "What changes when a compound slows one chemical job inside cells."
+    "summary": "Fat storage. Researchers studied what happens when fat cells make less of one chemical."
   },
   "wolverine-stack": {
     "name": "BPC-157/TB-500 (Wolverine)",
@@ -165,7 +165,7 @@ export const PRODUCT_CATALOG_COPY: Record<string, {name:string;aliases:readonly 
       "Wolverine",
       "BPC TB blend"
     ],
-    "summary": "How two separate ingredients relate to the way cells move."
+    "summary": "Wound and tendon repair. Scientists studied separate ingredients, not this blend."
   },
   "pt-141": {
     "name": "PT-141",
@@ -173,26 +173,26 @@ export const PRODUCT_CATALOG_COPY: Record<string, {name:string;aliases:readonly 
       "Bremelanotide",
       "pt141"
     ],
-    "summary": "How a copied chemical message changes activity in linked nerve cells."
+    "summary": "Sexual response. Researchers studied nerve signals and physical responses."
   },
   "cagrilintide": {
     "name": "Cagrilintide",
     "aliases": [
       "CAG"
     ],
-    "summary": "How a chemical message fits a cell protein with added helper parts."
+    "summary": "How a signal linked to feeling full attaches to cells. This test measured binding, not appetite."
   },
   "aod-9604": {
     "name": "AOD-9604",
     "aliases": [
       "AOD"
     ],
-    "summary": "Whether a small copied part of a hormone changes fat-cell chemistry."
+    "summary": "Body fat and weight. Researchers measured changes in mice."
   },
   "dsip": {
     "name": "DSIP",
     "aliases": [],
-    "summary": "Whether a short chemical chain changes the messages released by nerve tissue."
+    "summary": "Brain signals. Scientists measured what rat nerve tissue released, not sleep quality."
   },
   "epithalon": {
     "name": "Epithalon",
@@ -200,21 +200,21 @@ export const PRODUCT_CATALOG_COPY: Record<string, {name:string;aliases:readonly 
       "Epitalon",
       "EPI"
     ],
-    "summary": "Whether a short chain changes the ends of a cell’s stored instructions."
+    "summary": "DNA protection. Scientists checked the ends of chromosomes in lab-grown cells."
   },
   "ipamorelin": {
     "name": "Ipamorelin",
     "aliases": [
       "IPA"
     ],
-    "summary": "How a short chemical message makes gland cells release a stored hormone."
+    "summary": "Growth hormone release. Researchers measured how much hormone animals released."
   },
   "snap-8": {
     "name": "SNAP-8",
     "aliases": [
       "Acetyl octapeptide 3"
     ],
-    "summary": "Whether a small copy of a protein part could change how cells release messages."
+    "summary": "How cells send messages. The study examined a protein system, not wrinkle reduction."
   },
   "thymosin-alpha-1": {
     "name": "Thymosin Alpha-1",
@@ -222,26 +222,26 @@ export const PRODUCT_CATALOG_COPY: Record<string, {name:string;aliases:readonly 
       "Thymalfasin",
       "TA1"
     ],
-    "summary": "How some cells detect a trigger and tell other cells about it."
+    "summary": "Immune response. Scientists tested how immune cells react to a fungus."
   },
   "ll-37": {
     "name": "LL-37",
     "aliases": [],
-    "summary": "How a short chain can make openings in a cell’s outer barrier."
+    "summary": "How tiny holes form in a model of a cell’s protective outer layer."
   },
   "cartalax": {
     "name": "Cartalax",
     "aliases": [
       "AED"
     ],
-    "summary": "Whether a short chain changes which built-in instructions a cell reads."
+    "summary": "Cell growth signals. Scientists measured which genes switched on in stem cells."
   },
   "sermorelin": {
     "name": "Sermorelin",
     "aliases": [
       "SERM"
     ],
-    "summary": "How a short copy of a natural message can trigger hormone release."
+    "summary": "Growth hormone research. Scientists tested how related signals could last longer."
   },
   "kisspeptin": {
     "name": "Kisspeptin",
@@ -249,100 +249,100 @@ export const PRODUCT_CATALOG_COPY: Record<string, {name:string;aliases:readonly 
       "Kisspeptin-10",
       "KP10"
     ],
-    "summary": "How one nerve-cell message starts the next message in a chain."
+    "summary": "Reproductive hormones. Researchers tracked signals in mice and sheep."
   },
   "dihexa": {
     "name": "Dihexa",
     "aliases": [
       "PNB-0408"
     ],
-    "summary": "An idea about nerve-cell connections whose key supporting paper was withdrawn."
+    "summary": "Nerve connections. A key paper was withdrawn and cannot support a benefit claim."
   },
   "vip": {
     "name": "VIP",
     "aliases": [
       "Vasoactive intestinal peptide"
     ],
-    "summary": "How one chemical message changes salt and fluid movement in certain cell tests."
+    "summary": "How cells receive signals that help control the movement of salt and water."
   },
   "ara-290": {
     "name": "ARA-290",
     "aliases": [
       "Cibinetide"
     ],
-    "summary": "Whether a small copied piece of a signal protein changes a cell’s stress response."
+    "summary": "Cell protection. Researchers measured DNA damage in kidney cells grown in a lab."
   },
   "pinealon": {
     "name": "Pinealon",
     "aliases": [
       "EDR"
     ],
-    "summary": "How cells respond when chemicals that can damage their parts build up."
+    "summary": "Cell damage. Scientists measured harmful chemicals in stressed cells."
   },
   "ahk-cu": {
     "name": "AHK-Cu",
     "aliases": [
       "ahkcu"
     ],
-    "summary": "How a copper-holding chain affects lab-grown cells from the base of a hair."
+    "summary": "Hair growth research. Scientists studied hair follicles outside the body."
   },
   "ghkcu-spray": {
     "name": "GHK-Cu SPRAY",
     "aliases": [],
-    "summary": "How a copper-holding chain affects the support that cells build around them. The prepared liquid is a separate research question."
+    "summary": "Collagen production in rats. The study tested the ingredient, not this spray."
   },
   "nad-plus-spray": {
     "name": "NAD+ SPRAY",
     "aliases": [],
-    "summary": "How cells reuse a small chemical helper while they process fuel. The prepared liquid is a separate research question."
+    "summary": "How cells switch genes off. The study tested NAD+, not this spray."
   },
   "semax-spray": {
     "name": "SEMAX SPRAY",
     "aliases": [],
-    "summary": "How a short chain changes messages that help nerve cells form connections. The prepared liquid is a separate research question."
+    "summary": "Nerve connections in rats. The research did not test this spray."
   },
   "selank-spray": {
     "name": "SELANK SPRAY",
     "aliases": [],
-    "summary": "Whether a short chain changes how nerve-like cells respond to a stop message. The prepared liquid is a separate research question."
+    "summary": "How nerve cells respond to signals. The study did not test this spray."
   },
   "pt-141-spray": {
     "name": "PT-141 SPRAY",
     "aliases": [],
-    "summary": "How a copied chemical message changes activity in linked nerve cells. The prepared liquid is a separate research question."
+    "summary": "Sexual response research on the ingredient. The evidence does not cover this spray."
   },
   "melanotan-ii-spray": {
     "name": "Melanotan II Spray",
     "aliases": [],
-    "summary": "How a ring-shaped chain starts different kinds of messages in cells. The prepared liquid is a separate research question."
+    "summary": "How long a cell signal lasts. Researchers did not test this spray."
   },
   "dsip-spray": {
     "name": "DSIP Spray",
     "aliases": [],
-    "summary": "Whether a short chemical chain changes the messages released by nerve tissue. The prepared liquid is a separate research question."
+    "summary": "Signals in rat brain tissue. The study did not test the spray or sleep quality."
   },
   "bpc-tb-spray": {
     "name": "BPC-157/TB-500 Spray (Wolverine)",
     "aliases": [],
-    "summary": "How two separate ingredients relate to the way cells move. The prepared liquid is a separate research question."
+    "summary": "Tissue repair research on separate ingredients. The spray was not tested."
   },
   "bpc-spray": {
     "name": "BPC-157 Spray",
     "aliases": [],
-    "summary": "How cells grip a surface and move across it in a lab test. The prepared liquid is a separate research question."
+    "summary": "Rat tendon cell movement. Scientists did not test this spray."
   },
   "adalank-spray": {
     "name": "Adalank Spray",
     "aliases": [
       "N acetyl Selank amidate"
     ],
-    "summary": "How changes to a Selank-like peptide might change the molecule’s behavior."
+    "summary": "Nerve signals. The study looked at a related compound, not Adalank."
   },
   "adamax-spray": {
     "name": "Adamax Spray",
     "aliases": [
       "Ac MEHFPGPAG"
     ],
-    "summary": "How changing a Semax-like peptide could affect its shape and behavior."
+    "summary": "Nerve connections. The study looked at a related compound, not Adamax."
   }
 };

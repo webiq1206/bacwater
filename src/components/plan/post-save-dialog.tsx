@@ -56,8 +56,7 @@ export function PostSaveDialog({
             <DialogTitle>Plan saved</DialogTitle>
           </div>
           <DialogDescription>
-            Your reconstitution plan is ready. Download the PDF to keep a copy
-            or print it out.
+            Your plan is saved. Download a PDF or reopen it in My Plans. Anyone with the link can read the calculation, but private notes stay hidden.
           </DialogDescription>
         </DialogHeader>
 
@@ -112,7 +111,7 @@ export function PostSaveDialog({
               Continue without an account
             </Button>
             <p className="text-xs text-muted-foreground text-center">
-              No account? Your plan stays saved on this device.
+              This browser remembers the link. Sign in to keep access across devices.
             </p>
           </div>
         )}

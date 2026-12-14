@@ -115,9 +115,16 @@ export function PlansWorkspace({ plans }: { plans: PlanSummary[] }) {
   const [picked, setPicked] = useState<string[]>([]);
   const [pending, startTransition] = useTransition();
 
+  const [filter,setFilter]=useState("");
+  const [alphabetical,setAlphabetical]=useState(false);
+  const labelKey=(p:typeof rows[number])=>(p.name||p.peptideName||"Untitled plan").trim().toLowerCase();
+  const duplicates=new Map<string,number>();
+  for(const row of rows)duplicates.set(labelKey(row),(duplicates.get(labelKey(row))||0)+1);
   const queue = useMemo(
-    () => rows.filter((r) => (tab === "archived" ? r.archived : !r.archived)),
-    [rows, tab]
+    () => {
+     const items=rows.filter(r=>(tab==="archived"?r.archived:!r.archived)&&[r.name,r.peptideName].join(" ").toLowerCase().includes(filter.trim().toLowerCase()));
+     return alphabetical?items.sort((a,b)=>labelKey(a).localeCompare(labelKey(b))):items;
+    },[rows,tab,filter,alphabetical]
   );
   const index = queue.findIndex((r) => r.publicId === selectedId);
   const current = index >= 0 ? queue[index] : null;
@@ -410,6 +417,10 @@ export function PlansWorkspace({ plans }: { plans: PlanSummary[] }) {
         </div>
       ) : null}
 
+      {rows.length>0&&!editing&&<div className="mb-3 flex flex-wrap gap-2">
+        <input type="search" aria-label="Search saved plans" placeholder="Search saved plans" className="min-h-11 min-w-0 flex-1 rounded-xl border bg-white px-3 text-base" value={filter} onChange={e=>{setFilter(e.target.value);setSelectedId(null);setPicked([])}}/>
+        <button type="button" className="min-h-11 rounded-xl border px-3 text-sm" aria-pressed={alphabetical} onClick={()=>setAlphabetical(!alphabetical)}>{alphabetical?"Show recent first":"Sort A to Z"}</button>
+      </div>}
       <WorkspaceShell
         className="h-[calc(100dvh-13rem)] min-h-[32rem]"
         hasSelection={Boolean(selectedId)}
@@ -437,7 +448,7 @@ export function PlansWorkspace({ plans }: { plans: PlanSummary[] }) {
             <PaneLabel>{tab === "archived" ? "Archived" : "Your plans"}</PaneLabel>
             {queue.length === 0 ? (
               <div className="px-4 py-10 text-center text-sm text-muted-foreground">
-                {tab === "archived" ? "Nothing archived." : "No plans yet."}
+                {filter?"No matching plans. Try a shorter name.":tab === "archived" ? "Nothing archived." : "No plans yet."}
               </div>
             ) : (
               <div className="pb-3">
@@ -450,7 +461,7 @@ export function PlansWorkspace({ plans }: { plans: PlanSummary[] }) {
                       active={selectedId === p.publicId}
                       onSelect={() => setSelectedId(p.publicId)}
                       title={p.name || p.peptideName || "Untitled plan"}
-                      meta={`${p.readout}${p.injectionsPerWeek ? ` · ${p.injectionsPerWeek}x/week` : ""}`}
+                      meta={`${(duplicates.get(labelKey(p))||0)>1?"Same name · ":""}${p.readout}${p.injectionsPerWeek ? ` · ${p.injectionsPerWeek}x/week` : ""}`}
                       selected={picked.includes(p.publicId)}
                       onToggleSelect={labelMode ? () => togglePicked(p.publicId) : undefined}
                       trailing={

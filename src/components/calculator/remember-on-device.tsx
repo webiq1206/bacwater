@@ -11,5 +11,5 @@ export function RememberOnDevice() {
   useEffect(() => { setOn(rememberEnabled()); }, []);
   // Keep the memory current while it is switched on.
   useEffect(() => { if (on) rememberNow(); }, [on, session.productId, session.peptideSlug, session.customName, session.vialInput, session.vialUnit, session.finalVolume, session.amount, session.amountUnit, session.basis, session.timesPerWeek]);
-  return <label className={styles.remember}><input type="checkbox" checked={on} onChange={e => { setOn(e.target.checked); setRememberEnabled(e.target.checked); }}/><span>Remember my numbers on this device</span></label>;
+  return <label className={styles.remember}><input type="checkbox" checked={on} onChange={e => { setOn(e.target.checked); setRememberEnabled(e.target.checked); }}/><span>Remember my numbers on this device<small className="block">Anyone using this browser could see them. Uncheck to forget them.</small></span></label>;
 }

@@ -1,0 +1,9 @@
+.panel,.fields{display:contents}
+.toggle{display:none}
+@media(max-width:600px){
+ .panel{display:block;flex:1 1 100%;min-width:0}
+ .toggle{display:flex;min-height:44px;align-items:center;color:#18382d;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+ .fields{display:flex;flex-direction:column;gap:12px}
+ .fields[data-open=false]{display:none}
+ .fields>label{flex:auto!important}
+}

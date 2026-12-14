@@ -121,7 +121,11 @@ try {
   await step('Stored role changes are enforced on the next authenticated request',async()=>{
     const id=userIds[0];await prisma.user.update({where:{id},data:{role:'admin'}});
     await page.goto(`${origin}/admin`);await expect(page).toHaveURL(/\/admin/);
+    await page.goto(origin+'/admin/health');
+    await expect(page.getByRole('heading',{name:'Website health',exact:true})).toBeVisible();
+    await expect(page.getByRole('heading',{name:/Referral links/})).toBeVisible();
     await prisma.user.update({where:{id},data:{role:'user'}});
+    await page.goto(origin+'/admin/health');await expect(page).not.toHaveURL(/\/admin\/health/);
     await page.goto(`${origin}/admin`);await expect(page).not.toHaveURL(/\/admin/);
   });
   await step('Deleted account session never reveals another account or admin records', async()=>{

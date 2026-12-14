@@ -18,7 +18,7 @@ export function ProductCard({product, calculator = false}: {product: DisplaySupp
         <h3><Link prefetch={false} href={"/products/" + id}>{name}</Link></h3>
         <p className={styles.format}>{descriptor}</p>
       </div>
-      <ProductArtwork product={product}/>
+      <ProductQuickView product={product} imageTrigger className={styles.preview}><ProductArtwork product={product}/></ProductQuickView>
     </div>
     <div className={styles.body}>
       <p className={styles.summary}>{summary}</p>

@@ -85,7 +85,7 @@ export default async function PublicPlanPage({ params }: Props) {
           </Button>
           <Button asChild variant="outline">
             <Link href={`/plan/${plan.publicId}/label`}>
-              <Printer className="h-4 w-4" /> Vial label
+              <Printer className="h-4 w-4" /> Preview label
             </Link>
           </Button>
           <Button asChild variant="outline">

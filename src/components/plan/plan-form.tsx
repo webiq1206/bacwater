@@ -3,7 +3,7 @@ import { formatDoseVolumeMl } from "@/lib/calc/format";
 import { productDisplayName } from "@/lib/partners/supplier-catalog";
 
 import Link from "next/link";
-import { useCalculationSession, useSessionDraft, readCalculation, chooseCalculationProduct, resumeMassCalculation, type SharedCalculation } from "@/lib/session/calculation-session";
+import { snapshotForUndo, useCalculationSession, useSessionDraft, readCalculation, chooseCalculationProduct, resumeMassCalculation, type SharedCalculation } from "@/lib/session/calculation-session";
 import { restoreRememberedIfEmpty, forgetRemembered } from "@/lib/session/device-memory";
 import { amountSchedule } from "@/lib/calc/amount-schedule";
 import { AmountScheduleFields, SessionValuesNotice, isCustomSchedule } from "@/components/calculator/amount-schedule";
@@ -688,7 +688,7 @@ export function PlanForm({ mode: initialMode, initial, editing, presentation = "
       vialOptions={hasPeptide ? peptide.commonVialStrengthsMg.slice(0,3) : []} vial={vialRaw} unit={vialUnit} onVial={setVialRaw} onUnit={unit => { const c = convertMassText(vialRaw, vialUnit); if (vialRaw.trim() && (c.kind !== "value" || c[unit].length > 64)) return; setVialRaw(c.kind === "value" ? c[unit] : ""); setVialUnit(unit); }}
       amount={scheduleInput} onAmount={n=>{setAmountRaw(n.amount);setDoseUnit(n.amountUnit);setAmountBasis(n.basis);setScheduleCount(n.timesPerWeek);}} volume={volumeRaw} onVolume={setVolumeRaw} date={dateMixed} onDate={setDateMixed}
       device={syringeType} onDevice={setSyringeType} name={nameValue} onName={presentation === "hero" ? setHeroName : setPlanName} onSave={handleSave} saving={saving} saveLabel={saveLabel} customSchedule={customSchedule} onCustom={setCustomSchedule}
-      onClear={()=>{if(!init){session.clear();forgetRemembered();return;}setVialRaw("");setVialUnit("mg");setAmountRaw("");setDoseUnit("mg");setAmountBasis("each");setScheduleCount("");setVolumeRaw("");setDateMixed("");setShowBlend(false);setPlanName(null);}}/>
+      onClear={()=>{if(!init){const undo=snapshotForUndo();session.clear();forgetRemembered();return undo;}setVialRaw("");setVialUnit("mg");setAmountRaw("");setDoseUnit("mg");setAmountBasis("each");setScheduleCount("");setVolumeRaw("");setDateMixed("");setShowBlend(false);setPlanName(null);}}/>
     {savedPlan && <PostSaveDialog publicId={savedPlan.publicId} ownedByUser={savedPlan.ownedByUser} open onOpenChange={open => { if (!open) setSavedPlan(null); }}/>}
   </div>;
   function editPreviewField(field: PreviewField) {

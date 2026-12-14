@@ -1,4 +1,5 @@
 "use client";
+import {useSearchCount} from "@/components/search/use-search-count";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
@@ -46,7 +47,14 @@ export function SiteSearchResults({ onNavigate, standalone = false, activeProduc
     const match = matchDirectory(products, query);
     return { ...match, products: [...match.products].sort((a, b) => a.name.localeCompare(b.name)) };
   }, [products, query]);
-  const matched = useMemo(() => searchItems(items, query, kind).filter(item => item.kind !== "product" || productMatch.scope !== "restricted"), [items, query, kind, productMatch.scope]);
+  const matched = useMemo(()=>{
+    const list=searchItems(items,query,kind).filter(i=>i.kind!=="product"||productMatch.scope!=="restricted");
+    if(kind!=="all"||!query.trim()||!productMatch.products.length)return list;
+    const ids=new Set(productMatch.products.map(p=>p.id));
+    const missing=items.filter(i=>i.kind==="product"&&ids.has(i.productId||"")&&!list.some(j=>j.id===i.id));
+    return [...list,...missing];
+  },[items,query,kind,productMatch]);
+  useSearchCount(query,kind==="product"?productMatch.products.length>0:matched.length>0,!loading&&productMatch.scope!=="restricted");
   const visible = matched.slice(0, limit);
   function search(value: string) { setQuery(value); setLimit(14); if (resultList.current) resultList.current.scrollTop = 0; }
   function navigate() { selectProduct(null); onNavigate?.(); }

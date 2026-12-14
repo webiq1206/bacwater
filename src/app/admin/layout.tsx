@@ -20,6 +20,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   const nav = [
     { href: "/admin", label: "Dashboard", icon: "dashboard" as const },
+    { href: "/admin/health", label: "Website health", icon: "dashboard" as const },
     { href: "/admin/contact", label: "Contact", icon: "contact" as const, count: openContact },
     { href: "/admin/content", label: "Content", icon: "content" as const, count: draftContent },
     { href: "/admin/publication", label: "Publishing", icon: "content" as const },

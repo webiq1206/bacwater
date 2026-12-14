@@ -74,9 +74,9 @@ for (const config of configurations) {
     await input.fill('I am looking for copper peptides, no sprays');
     await expect(directory.locator('[data-product-match]')).toHaveCount(2);
     assert.deepEqual((await directory.locator('[data-product-match]').evaluateAll(els=>els.map(el=>el.getAttribute('data-product-match')))).sort(),['ahk-cu','ghk-cu']);
-    await directory.getByLabel('Product type',{exact:true}).selectOption('spray');
+    if(await directory.getByRole('button',{name:/^Filters/}).first().isVisible())await directory.getByRole('button',{name:/^Filters/}).first().click();await directory.getByLabel('Product type',{exact:true}).selectOption('spray');
     await expect(directory.locator('[data-product-match]')).toHaveCount(0);
-    await directory.getByLabel('Product type',{exact:true}).selectOption('all');
+    if(await directory.getByRole('button',{name:/^Filters/}).first().isVisible())await directory.getByRole('button',{name:/^Filters/}).first().click();await directory.getByLabel('Product type',{exact:true}).selectOption('all');
     await expect(directory.locator('[data-product-match]')).toHaveCount(2);
     report.checks.push('Copper identities, explicit exclusions and format filters intersect');
     await input.fill('no sprays or blends');
@@ -117,7 +117,7 @@ for (const config of configurations) {
     await directory.getByRole('button', { name: 'Clear product search', exact: true }).click();
     await expect(input).toHaveValue('');
     await expect(directory.locator('[data-product]')).toHaveCount(50);
-    await directory.getByLabel('Product type', { exact: true }).selectOption('spray');
+    if(await directory.getByRole('button',{name:/^Filters/}).first().isVisible())await directory.getByRole('button',{name:/^Filters/}).first().click();await directory.getByLabel('Product type', { exact: true }).selectOption('spray');
     assert((await directory.locator('[data-product]').count()) > 0);
     await directory.getByRole('button', { name: 'Clear filters', exact: true }).click();
     await expect(directory.locator('[data-product]')).toHaveCount(50);

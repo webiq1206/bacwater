@@ -1,4 +1,5 @@
 "use client";
+import {useSearchCount} from "@/components/search/use-search-count";
 import { useId, useMemo, useRef, useState } from "react";
 import { Check, ChevronDown, Search } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -7,6 +8,7 @@ import { AFFILIATE_DISCLOSURE, RESEARCH_ONLY_NOTICE } from "@/lib/partners/suppl
 import { useSearchViewport } from "@/components/search/use-search-viewport";
 import { ProductArtwork } from "@/components/partners/product-artwork";
 import { productChoices } from "@/lib/search/public-index";
+import {matchDirectory} from "@/lib/partners/product-directory";
 import { searchScore } from "@/lib/search/matching";
 import { ResearchCategoryFilter } from "@/components/partners/research-category-filter";
 import { matchesResearchCategory, researchCategory, type ResearchCategory } from "@/lib/partners/research-categories";
@@ -18,7 +20,9 @@ export function ProductPicker({value,onChange,label="Product",referencesOnly=fal
  const [category,setCategory]=useState<ResearchCategory|"all">("all");
  const options=useMemo(()=>productChoices(referencesOnly).filter(p=>p.value!==excludeValue),[referencesOnly,excludeValue]),selected=options.find(p=>p.value===value);
  const catalog=useSupplierCatalog(),destination=catalog.find(p=>p.id===selected?.product?.id);
- const filtered=options.filter(p=>category==="all"||(p.product&&matchesResearchCategory(p.product.id,category))).map((p,i)=>({p,i,score:searchScore(query,p.name,`${p.product?.id||""} ${p.product?.reference||""} ${(p.product?.aliases||[]).join(" ")} ${p.description}`)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.i-b.i).map(x=>x.p);
+ const catalogMatch=matchDirectory(catalog,query);
+ const filtered=options.filter(p=>category==="all"||(p.product&&matchesResearchCategory(p.product.id,category))).map((p,i)=>({p,i,score: p.product&&catalogMatch.scope==="restricted"?0:p.product&&catalogMatch.products.some(item=>item.id===p.product?.id)&&query.trim()?Math.max(40,searchScore(query,p.name)):searchScore(query,p.name,`${p.product?.id||""} ${p.product?.reference||""} ${(p.product?.aliases||[]).join(" ")} ${p.description}`)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.i-b.i).map(x=>x.p);
+  useSearchCount(query,filtered.length>0,open&&catalogMatch.scope!=="restricted");
  return <><Dialog open={open} onOpenChange={v=>{setOpen(v);if(v){setQuery("");setCategory("all");}}}><DialogTrigger asChild><button type="button" role="combobox" aria-label={label} aria-haspopup="dialog" aria-expanded={open} aria-controls={`${uid}-picker`} className={`${styles.trigger} ${compact?styles.compact:""}`} data-product-picker data-selected-product={selected?.product?.id}>
   <span className={styles.thumb} aria-hidden="true">{selected?.product?<ProductArtwork product={selected.product} compact/>:<Search size={25} strokeWidth={1.5}/>}</span><span className={styles.selection}>{!compact&&<small>{selected?"SELECTED PRODUCT":"START HERE"}</small>}<strong>{selected?.name||(compact?"Search products":"Choose your product")}</strong>{!compact&&<span>{selected?"Tap to search or change it.":"Find the name on your label."}</span>}</span><ChevronDown size={19} aria-hidden="true"/>
  </button></DialogTrigger><DialogContent ref={dialogRef} id={`${uid}-picker`} className={styles.dialog} onOpenAutoFocus={e=>{e.preventDefault();if(window.matchMedia("(min-width: 781px)").matches)input.current?.focus();else dialogRef.current?.querySelector<HTMLElement>("h2")?.focus();}}><DialogTitle tabIndex={-1}>Choose your product</DialogTitle><DialogDescription className={styles.description}>Match the name on your label.</DialogDescription>
