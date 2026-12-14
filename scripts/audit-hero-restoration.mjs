@@ -11,14 +11,15 @@ const results=[],errors=[],teardownErrors=[];
 async function check(name,run){try{await run();results.push({name,status:'passed'});}catch(error){results.push({name,status:'failed',error:String(error)});process.exitCode=1;}}
 for(const [engine,driver] of [['chromium',chromium],['webkit',webkit]]){
  const browser=await driver.launch();
- async function journey(width,height,run){
+ async function journey(width,height,run,entryPath="/"){
   const c=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});
-  await c.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+  // Keep same-origin navigation and speculative requests on the browser's native path.
+  await c.route(url => url.origin !== origin, route => route.abort());
   await c.addCookies([{name:'bacwater_age_ok',value:'1',url:origin}]);
   await c.addInitScript(()=>{window.__copied='';Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.__copied=text;}},configurable:true});});
   const p=await c.newPage();let closing=false;
   p.on('pageerror',e=>(closing?teardownErrors:errors).push({engine,error:String(e)}));
-  try{await p.goto(origin,{waitUntil:'networkidle'});await run(p,c);await p.waitForLoadState('networkidle');}
+  try{await p.goto(origin+entryPath,{waitUntil:'networkidle'});await run(p,c);await p.waitForLoadState('networkidle');}
   catch(e){await p.screenshot({path:`${out}/${engine}-${width}-failure.png`,fullPage:true}).catch(()=>{});throw e;}
   finally{closing=true;await c.close();}
  }
@@ -77,7 +78,29 @@ for(const [engine,driver] of [['chromium',chromium],['webkit',webkit]]){
    const inline=p.locator('[data-hero-calculator]:has([data-hero-guided]), [data-hero-focus]'),focus=p.locator('[data-hero-focus]');await completeAuditHero(p,inline,{review:false});
    await expect(focus).toBeVisible();await expect(p.locator('[data-hero-guided]')).toHaveCount(1);await expect(focus.getByLabel('Final liquid volume',{exact:true})).toHaveValue('4');await nextQuestion(focus);await expect(focus.locator('[data-live-result]')).toContainText('0.1 mL');
    await openAuditOptional(focus,'Plan name:');await focus.getByLabel('Plan name',{exact:true}).fill('My label calculation');await expect(focus.locator('[data-selected-product-link]')).toHaveCount(0);const r=await focus.boundingBox();assert.ok(r&&r.x>=0&&r.y>=0&&r.y+r.height<=846);await p.screenshot({path:`${out}/${engine}-mobile-focus.png`});
-   await focus.getByRole('button',{name:'Return to homepage',exact:true}).click();await expect(focus).toHaveCount(0);await expect(p.getByRole('button',{name:'Open hero calculator full screen'})).toBeFocused();await openAuditOptional(inline,'Plan name:');await expect(inline.getByLabel('Plan name',{exact:true})).toHaveValue('My label calculation');await expect(inline.locator('[data-live-result]')).toContainText('0.1 mL');await p.reload({waitUntil:'networkidle'});await openAuditOptional(inline,'Plan name:');await expect(inline.getByLabel('Plan name',{exact:true})).toHaveValue('My label calculation');
+   await focus.getByRole('button',{name:'Return to homepage',exact:true}).click();
+   await expect(focus).toHaveCount(0);
+   await expect(p.getByRole('button',{name:'Open hero calculator full screen'})).toBeFocused();
+   async function verifyInlineName(){
+    // The inline result has its own scroll area. Reveal both disclosures after
+    // a dialog transition or reload, then require a real, unobstructed click.
+    for(const label of ['Details and plan options','Plan name:']){
+     const toggle=inline.locator('summary').filter({hasText:label});
+     await expect(toggle).toBeVisible();
+     if(!await toggle.evaluate(el=>el.parentElement.open)){
+      await toggle.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+      await expect(toggle).toBeInViewport();
+      await toggle.click();
+     }
+    }
+    const name=inline.getByLabel('Plan name',{exact:true});
+    await expect(name).toBeVisible();
+    await expect(name).toHaveValue('My label calculation');
+   }
+   await verifyInlineName();
+   await expect(inline.locator('[data-live-result]')).toContainText('0.1 mL');
+   await p.reload({waitUntil:'networkidle'});
+   await verifyInlineName();
    await p.getByRole('button',{name:'Open hero calculator full screen'}).click();await p.setViewportSize({width:390,height:420});await expect.poll(()=>focus.evaluate(el=>Math.round(el.getBoundingClientRect().height))).toBe(404);const back=focus.getByRole('button',{name:'Return to homepage',exact:true});await expect(back).toBeInViewport();await back.click();
   }));
   await check(`${engine}: product-first routes retain product-specific blend, solution, water and IU tools`,async()=>{
@@ -117,7 +140,6 @@ for(const [engine,driver] of [['chromium',chromium],['webkit',webkit]]){
   }));
   await check(`${engine}: priority calculators expose reference content without opening Help`,async()=>{
    for(const width of [320,390,768,1440])for(const [path,heading] of [['/tools/syringe-units','U-100 conversion examples'],['/tools/mg-to-mcg','Check the relationship'],['/tools/bac-water','How the volume changes concentration']])await journey(width,900,async p=>{
-    await p.goto(origin+path,{waitUntil:'networkidle'});
     const reference=p.locator('[data-calculator-reference]');
     await expect(reference.getByRole('heading',{name:heading,exact:true})).toBeVisible();
     assert.equal(await reference.evaluate(el=>Boolean(el.closest('details'))),false);
@@ -129,7 +151,7 @@ for(const [engine,driver] of [['chromium',chromium],['webkit',webkit]]){
     }
     await reference.getByRole('heading',{name:heading,exact:true}).scrollIntoViewIfNeeded();
     if(engine==='chromium'&&[390,1440].includes(width))await p.screenshot({path:`${out}/reference-${path.split('/').pop()}-${width}.png`});
-   });
+   },path);
   });
   if(engine==='chromium')await check('SEO metadata, visible primary heading and reflow are consistent',async()=>{
    for(const width of [320,390,1440])await journey(width,900,async p=>{
