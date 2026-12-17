@@ -68,7 +68,7 @@ export function searchSnippet(path: string): Snippet | undefined {
   if (Object.hasOwn(SEARCH_SNIPPETS, path)) return SEARCH_SNIPPETS[path];
   if (Object.hasOwn(FACET_SNIPPETS, path)) return FACET_SNIPPETS[path];
   const product = SUPPLIER_PRODUCTS.find(p => path === `/products/${p.id}`);
-  if (product) return { title: `${product.name}: Research Explained Simply`, description: `What ${product.name} is, how researchers study it, and what is still unknown. Read simple explanations, study summaries, sources and product details.` };
+  if (product) return { title: `${product.name}: Research Explained Simply`, description: product.summary };
   const peptide = PEPTIDES.find(p => path === `/peptides/${p.slug}`);
   if (peptide) {
     // Search copy keeps the compound name searchers use alongside the partner's label.
