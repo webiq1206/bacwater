@@ -20,7 +20,7 @@ export function generateStaticParams(){return SUPPLIER_PRODUCTS.map(p=>({id:p.id
 export async function generateMetadata({params}:{params:Promise<{id:string}>}):Promise<Metadata>{
  const {id}=await params,p=SUPPLIER_PRODUCTS.find(p=>p.id===id);
  if(!p)return {title:"Product not found",robots:{index:false,follow:true}};
- return withSocialMetadata({title:`${p.name}: Research Explained Simply`,description:`What ${p.name} is, how researchers study it, and what is still unknown. Read simple explanations, study summaries, sources and product details.`,alternates:{canonical:`/products/${id}`},robots:{index:true,follow:true}});
+ return withSocialMetadata({title:`${p.name}: Research Explained Simply`,description:p.summary,alternates:{canonical:`/products/${id}`},robots:{index:true,follow:true}});
 }
 export default async function ProductPage({params}:{params:Promise<{id:string}>}){
  const {id}=await params,catalog=getSupplierCatalog(),product=catalog.find(p=>p.id===id);
@@ -45,15 +45,15 @@ export default async function ProductPage({params}:{params:Promise<{id:string}>}
     <section id="overview" className={styles.section}>
      <div className={styles.sectionHeading}><span className={styles.sectionNumber}>01</span><h2>The research, at a glance</h2></div>
      <div className={styles.overview}>
-      <div><FlaskConical size={22} aria-hidden="true"/><h3>What researchers study</h3><p>{guide.study}</p><p>{detail.what}</p></div>
+      <div><FlaskConical size={22} aria-hidden="true"/><h3>What researchers study</h3><p>{detail.what}</p><p>{guide.study}</p></div>
       <div data-overview-finding><BookOpen size={22} aria-hidden="true"/><h3>What the study found</h3><p>{guide.finding}</p><p className={styles.smallNote}>{guide.model}.</p>{guide.paper?<a className={styles.textLink} href={guide.paper} target="_blank" rel="noopener noreferrer">{id==="dihexa"?"Read the retraction notice":"Read the source"}<ArrowUpRight size={16} aria-hidden="true"/><span className={styles.srOnly}> (opens a new tab)</span></a>:<p className={styles.smallNote}>Source: partner product information.</p>}</div>
-      <div><Info size={22} aria-hidden="true"/><h3>What is still unknown</h3><p>{guide.caution}</p></div>
+      <div><Info size={22} aria-hidden="true"/><h3>{guide.question}</h3><p>{guide.caution}</p></div>
      </div>
     </section>
     <section id="how-it-works" className={`${styles.section} ${styles.mechanism}`} data-product-mechanism>
      <div className={styles.sectionHeading}><span className={styles.sectionNumber}>02</span><h2>How it works, <em>in plain words.</em></h2></div>
      <p className={styles.bigIdea} data-product-plain>{guide.how}</p>
-     <div className={styles.explanation}>{guide.steps.map((paragraph,index)=><div key={index}><span aria-hidden="true">{index+1}</span><div><h3>{index===0?"The idea behind it":"Why that matters"}</h3><p data-mechanism-paragraph>{paragraph}</p></div></div>)}</div>
+     <div className={styles.explanation}>{guide.steps.map((paragraph,index)=><div key={index}><span aria-hidden="true">{index+1}</span><div><h3>{index===0?"A closer look":"Why that matters"}</h3><p data-mechanism-paragraph>{paragraph}</p></div></div>)}</div>
      <details className={styles.wordHelp}><summary>What do the science words mean?</summary><dl className={styles.words}>{SCIENCE_WORDS.map(([term,meaning])=><div key={term}><dt>{term}</dt><dd>{meaning}</dd></div>)}</dl></details>
     </section>
     <section id="research" className={styles.section}>
@@ -62,7 +62,7 @@ export default async function ProductPage({params}:{params:Promise<{id:string}>}
      <div className={styles.study} data-study-summary>
       <div className={styles.studyHeader}><BookOpen size={20} aria-hidden="true"/><div><span>Research snapshot</span><p>{guide.model}</p></div></div>
       <div className={styles.studyBody}><h3>{id==="dihexa"?"An important change to the evidence":id==="amino-h2o"?"What the partner reports":"What researchers found"}</h3><p>{guide.finding}</p>
-       <div className={styles.studyLimit}><Info size={19} aria-hidden="true"/><div><h4>What this does not show</h4><p>{guide.caution}</p></div></div>
+       <div className={styles.studyLimit}><Info size={19} aria-hidden="true"/><div><h4>What the evidence can’t tell us</h4><p>{guide.caution}</p></div></div>
        {guide.paper?<a className={styles.textLink} href={guide.paper} target="_blank" rel="noopener noreferrer">{id==="dihexa"?"Read the retraction notice":"Read the study"}<ArrowUpRight size={16} aria-hidden="true"/><span className={styles.srOnly}> (opens a new tab)</span></a>:<p className={styles.smallNote}>This overview uses the partner’s product description. It does not claim that a study tested every possible use.</p>}
        <a className={styles.textLink} href="#sources">See all sources <ArrowRight size={16} aria-hidden="true"/></a>
       </div>
