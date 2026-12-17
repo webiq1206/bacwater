@@ -362,7 +362,7 @@ const base:Record<string,ProductGuide>={
     question: "Is there reliable evidence here for better memory?",
     how: "A key paper about how Dihexa might affect nerve connections was retracted in 2025. Its explanation can’t be treated as an established mechanism.",
     steps: ["The withdrawn paper proposed that Dihexa affected a protein called HGF. That protein can send signals through a receptor called c-Met. Whether Dihexa affects this process remains uncertain.","A withdrawn paper changes how a claim must be read. The old explanation is still a hypothesis, which means an idea to test. Sound new evidence would be needed before presenting it as an established explanation."],
-    finding: "The journal withdrew the paper. The linked record documents that withdrawal and provides no new evidence of a benefit.",
+    finding: "The paper was withdrawn in 2025. The linked notice explains the retraction and provides no new evidence of a benefit.",
     model: "Retraction notice",
     paper: pubmed("40312093"),
     caution: "The withdrawn study can’t support a claim that Dihexa improves memory or learning.",
