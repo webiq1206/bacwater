@@ -1,13 +1,14 @@
 import { createHmac } from "node:crypto";
 import { prisma } from "@/lib/db";
 
-type Scope = "signin" | "signup" | "contact" | "password-request" | "password-reset";
+type Scope = "signin" | "signup" | "contact" | "password-request" | "password-reset" | "research-updates";
 const LIMITS = {
   "password-request": { global: 20, account: 3, window: 15 * 60_000 },
   "password-reset": { global: 30, account: 5, window: 15 * 60_000 },
   signin: { global: 120, account: 10, window: 15 * 60_000 },
   signup: { global: 10, account: 3, window: 60 * 60_000 },
   contact: { global: 30, account: 3, window: 5 * 60_000 },
+  "research-updates": { global: 30, account: 5, window: 15 * 60_000 },
 } as const;
 
 /** Shared across workers. No request body, raw address, IP or password is stored. */

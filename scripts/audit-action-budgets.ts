@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { prisma } from "../src/lib/db";
+import { RESEARCH_SIGNUP_IDLE } from "../src/lib/research-updates";
+import { subscribeToResearchUpdates } from "../src/lib/research-updates-action";
 import { takeActionBudget } from "../src/lib/security/action-budget";
 const connection=new URL(process.env.DATABASE_URL||"postgresql://invalid/invalid");
 assert.equal(connection.hostname,"127.0.0.1");assert.equal(connection.pathname,"/bacwater_audit");
@@ -16,8 +18,28 @@ async function main(){
  await prisma.requestBudget.deleteMany({where:{id:{startsWith:"action:"}}});
  const global=[];for(let i=0;i<12;i++)global.push(await takeActionBudget("signup",`fixture-${i}@example.test`,now));
  assert.equal(global.filter(Boolean).length,10);
+ await prisma.requestBudget.deleteMany({where:{id:{startsWith:"action:"}}});
+ const updates=await Promise.all(Array.from({length:6},()=>takeActionBudget("research-updates","Reader@EXAMPLE.test",now)));
+ assert.equal(updates.filter(Boolean).length,5);
+ assert.equal(await takeActionBudget("research-updates"," reader@example.test ",now),false);
+ const updateRows=await prisma.requestBudget.findMany({where:{id:{startsWith:"action:research-updates"}}});
+ assert.equal(JSON.stringify(updateRows).includes("example.test"),false);
+ const signupEmail=`research-updates-${now}@example.test`;
+ await prisma.researchSubscriber.deleteMany({where:{email:signupEmail}});
+ const posted=(email:string, extra:Record<string,string>={})=>{const data=new FormData();data.set("email",email);data.set("source","homepage");for(const [key,value] of Object.entries(extra))data.set(key,value);return data;};
+ assert.equal((await subscribeToResearchUpdates(RESEARCH_SIGNUP_IDLE, posted("not-an-email"))).status,"invalid");
+ assert.equal((await subscribeToResearchUpdates(RESEARCH_SIGNUP_IDLE, posted(signupEmail,{planId:"plan_secret",notes:"hidden note",compound:"semaglutide"}))).status,"unavailable");
+ assert.equal((await subscribeToResearchUpdates(RESEARCH_SIGNUP_IDLE, posted(signupEmail,{bwc_hp:"robot"}))).status,"saved");
+ assert.equal(await prisma.researchSubscriber.count({where:{email:signupEmail}}),0);
+ assert.equal((await subscribeToResearchUpdates(RESEARCH_SIGNUP_IDLE, posted(signupEmail))).status,"saved");
+ assert.equal((await subscribeToResearchUpdates(RESEARCH_SIGNUP_IDLE, posted(signupEmail.toUpperCase()))).status,"duplicate");
+ const stored=await prisma.researchSubscriber.findUnique({where:{email:signupEmail}});
+ assert.equal(stored?.source,"homepage");
+ assert.equal(JSON.stringify(stored).includes("plan_secret"),false);
+ assert.equal(JSON.stringify(stored).includes("semaglutide"),false);
+ await prisma.researchSubscriber.deleteMany({where:{email:signupEmail}});
  const secret=process.env.AUTH_SECRET;const old=process.env.NEXTAUTH_SECRET;
  try{delete process.env.AUTH_SECRET;delete process.env.NEXTAUTH_SECRET;assert.equal(await takeActionBudget("contact","fixture@example.test",now),false);}finally{process.env.AUTH_SECRET=secret;if(old!==undefined)process.env.NEXTAUTH_SECRET=old;}
- console.log("PASS action budgets: concurrent cap, normalized identity, isolation, window recovery, no raw identity, global ceiling, missing-secret failure.");
+ console.log("PASS action budgets: concurrent cap, normalized identity, isolation, window recovery, no raw identity, global ceiling, research-update cap, missing-secret failure.");
 }
-main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await prisma.requestBudget.deleteMany({where:{id:{startsWith:"action:"}}});await prisma.$disconnect();});
+main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await prisma.requestBudget.deleteMany({where:{id:{startsWith:"action:"}}});await prisma.researchSubscriber.deleteMany({where:{email:{startsWith:"research-updates-"}}}).catch(()=>{});await prisma.$disconnect();});

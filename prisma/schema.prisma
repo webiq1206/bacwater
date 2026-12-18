@@ -299,3 +299,13 @@ model RequestBudget {
   expiresAt DateTime
   @@index([expiresAt])
 }
+
+// Email addresses for research update mail. The address and a fixed page
+// label only. Calculator values, compound names, notes and plan ids are not
+// columns here and are not accepted by the signup action.
+model ResearchSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  source    String   @default("homepage")
+  createdAt DateTime @default(now())
+}

@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { productDisplayName } from "@/lib/partners/supplier-catalog";
 import { ResearchHero } from "./research-hero";
+import { ResearchUpdates } from "./research-updates";
 import styles from "./research-home.module.css";
 
 const tools = [
@@ -24,6 +25,7 @@ const references = [
 export function ResearchHome({supplier}:{supplier?:ReactNode}) {
   return <div className={styles.home}>
     <ResearchHero/>
+    <ResearchUpdates source="homepage" />
     <section id="toolkit" className={styles.row} aria-labelledby="toolkit-title">
       <div className={styles.heading}>
         <h2 id="toolkit-title">Quick <em>tools.</em></h2>
