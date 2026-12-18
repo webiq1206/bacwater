@@ -1,11 +1,12 @@
 {
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-17",
   "spend": 0,
   "sharedAccountPolicy": "Preserve WEB IQ branding and other client content. Publish only BACwater-labeled content to BACwater categories.",
   "pinterest": {
     "boardId": "1120129807261632904",
     "username": "webiqco",
     "verifiedPins": [
+      "1120129738634834968",
       "1120129738634481411",
       "1120129738634104558",
       "1120129738633724078",
@@ -24,15 +25,15 @@
       "1120129738630484240",
       "1120129738630484217"
     ],
-    "verification": "All 17 pins read back from the dedicated BACwater board, with no pagination cursor. The new guide also matched by Pin ID. Comment read support is unavailable; no comment-monitoring claim.",
-    "lastVerifiedAt": "2026-12-10",
+    "verification": "All 18 pins read back from the dedicated BACwater board, with no pagination cursor. The new guide also matched by Pin ID. Comment read support is unavailable; no comment-monitoring claim.",
+    "lastVerifiedAt": "2026-12-17",
     "latestPublication": {
-      "id": "1120129738634481411",
-      "url": "https://www.pinterest.com/pin/1120129738634481411/",
-      "publishedAt": "2026-12-11T01:03:08Z",
-      "verifiedAt": "2026-12-11T01:04:58Z",
-      "title": "Final volume controls mg/mL math",
-      "destination": "https://bacwater.ai/methodology?utm_source=pinterest&utm_medium=organic_social&utm_campaign=final_volume_input&utm_content=12mg_4ml"
+      "id": "1120129738634834968",
+      "url": "https://www.pinterest.com/pin/1120129738634834968/",
+      "publishedAt": "2026-12-18T01:00:40Z",
+      "verifiedAt": "2026-12-18T01:01:40Z",
+      "title": "mcg to mL needs concentration",
+      "destination": "https://bacwater.ai/methodology?utm_source=pinterest&utm_medium=organic_social&utm_campaign=mcg_to_ml_requires_concentration&utm_content=250mcg_5mgml"
     }
   },
   "reddit": {

@@ -130,6 +130,20 @@
       "url": "https://www.pinterest.com/pin/1120129738634481411/",
       "boardId": "1120129807261632904",
       "verification": "GET_PIN returned the matching owner, board, title, description, alt text, destination and 1000x1500 image. Complete board read-back returned 17 pins including this guide, with no pagination cursor."
+    },
+    {
+      "id": "mcg-to-ml-requires-concentration-250mcg",
+      "channel": "pinterest",
+      "status": "published_verified",
+      "title": "mcg to mL needs concentration",
+      "description": "A mass in mcg does not have one mL answer. First convert mass, then divide by the stated concentration. Neutral example: 250 mcg ÷ 1,000 = 0.25 mg, then 0.25 mg ÷ 5 mg/mL = 0.05 mL. A different concentration produces a different volume. Research arithmetic only, not medical guidance. Published by WEB IQ for BACwater.ai. The site includes disclosed affiliate links.",
+      "asset": "https://i.pinimg.com/1200x/f5/d8/af/f5d8afed1b168d1df2160db70c6d34f3.jpg",
+      "destination": "https://bacwater.ai/methodology?utm_source=pinterest&utm_medium=organic_social&utm_campaign=mcg_to_ml_requires_concentration&utm_content=250mcg_5mgml",
+      "altText": "BACwater.ai two-step unit guide. It converts 250 micrograms to 0.25 milligrams, then divides by a stated concentration of 5 milligrams per milliliter to get 0.05 milliliters. It warns that changing concentration changes the milliliter result.",
+      "publishedAt": "2026-12-18T01:00:40Z",
+      "url": "https://www.pinterest.com/pin/1120129738634834968/",
+      "boardId": "1120129807261632904",
+      "verification": "GET_PIN returned the matching owner, board, title, description, alt text, destination and 1000x1500 image. Complete board read-back returned 18 pins including this guide, with no pagination cursor."
     }
   ]
 }
