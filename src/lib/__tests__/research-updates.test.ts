@@ -77,6 +77,7 @@ test("the form does not report the address or calculator fields to analytics", (
   const reader = fs.readFileSync("src/lib/research-updates.ts", "utf8");
   const action = fs.readFileSync("src/lib/research-updates-action.ts", "utf8");
   assert.doesNotMatch(component + action, /trackUsage|gtag|dataLayer|sendBeacon|planId|peptideName|peptideSlug/);
+  assert.match(component, /href="\/privacy#research-updates" prefetch=\{false\}/);
   const reads = [...reader.matchAll(/formData\.get\("([^"]+)"\)/g)].map((match) => match[1]).sort();
   assert.deepEqual(reads, ["bwc_hp", "email", "source"]);
   assert.match(action, /email: signup\.email, source: signup\.source/);

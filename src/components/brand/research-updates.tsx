@@ -37,7 +37,7 @@ export function ResearchUpdates({ source = "homepage" }: { source?: ResearchUpda
       <div>
         <h2 id={`${reactId}-title`}>{RESEARCH_UPDATE_COPY.titleLead} <em>{RESEARCH_UPDATE_COPY.titleEm}</em></h2>
         <p className={styles.lede}>{RESEARCH_UPDATE_COPY.body}</p>
-        <Link className={styles.privacy} href="/privacy#research-updates">{RESEARCH_UPDATE_COPY.privacy}</Link>
+        <Link className={styles.privacy} href="/privacy#research-updates" prefetch={false}>{RESEARCH_UPDATE_COPY.privacy}</Link>
       </div>
       <form className={styles.form} action={submit} onSubmit={onSubmit} noValidate>
         <label className={styles.label} htmlFor={emailId}>{RESEARCH_UPDATE_COPY.label}</label>
