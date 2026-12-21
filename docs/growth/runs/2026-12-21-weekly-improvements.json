@@ -108,7 +108,6 @@
       "src/app/tools/bac-water/page.tsx",
       "src/app/tools/bac-water/calculator-client.tsx",
       "src/app/research-finder/page.tsx",
-      "src/components/calculator/calculator-workspace.tsx",
       "src/components/tools/calculation-panel.tsx",
       "scripts/test-calculator-scope.ts",
       "docs/growth/runs/2026-12-21-weekly-improvements.json"

@@ -23,8 +23,8 @@ export function WorkspaceActions({ children }: { children: ReactNode }) {
   return destination ? createPortal(controls, destination) : controls;
 }
 /** A page, not a modal: ordinary Back/Forward and deep links remain intact. */
-export function CalculatorWorkspace({ title, description, children, help, reference, lead, backHref = "/tools" }: {
-  title: string; description: ReactNode; children: ReactNode; help?: ReactNode; reference?: ReactNode; lead?: ReactNode; backHref?: string;
+export function CalculatorWorkspace({ title, description, children, help, reference, backHref = "/tools" }: {
+  title: string; description: ReactNode; children: ReactNode; help?: ReactNode; reference?: ReactNode; backHref?: string;
 }) {
   const [actionsRoot, setActionsRoot] = useState<HTMLDivElement | null>(null);
   const [helpOpen, setHelpOpen] = useState(false);
@@ -92,7 +92,6 @@ export function CalculatorWorkspace({ title, description, children, help, refere
       </header>
       <div className={styles.body} data-calculator-scroll tabIndex={0} role="region" aria-label="Calculation workspace">
         <div className={styles.content}>
-          {lead}
           <div className={styles.heading}><h1>{title}</h1>{typeof description === "string" ? <p>{description}</p> : description}<div className="flex flex-wrap items-start gap-x-5"><ExampleGuide key={pathname} kind={pathname==="/calculate/hcg"?"hcg":routeProduct?.kind || pathname?.split("/").pop()}/><UnitHelp/></div></div>
           {!hasOwnProductPicker && <CalculatorProductTools selectedId={routeProduct?.id||(session.kind==="single"?session.productId:null)}/>}
           <CalculationEvents/>{children}
