@@ -27,7 +27,10 @@ for (const path of ["src/app/tools/bac-water/calculator-client.tsx", "src/compon
   assert.match(source, /final liquid volume/i);
   assert.match(source, /not dosing or preparation advice/i);
 }
-assert.match(SEARCH_SNIPPETS["/tools/bac-water"].description, /bacteriostatic water/);
+assert.match(SEARCH_SNIPPETS["/tools/bac-water"].description, /final volume/);
+assert.match(SEARCH_SNIPPETS["/tools/bac-water"].description, /Research math only/);
+assert.equal(SEARCH_SNIPPETS["/tools/bac-water"].description.length, 151);
+assert.match(fs.readFileSync("src/app/tools/bac-water/calculator-client.tsx", "utf8"), /bacteriostatic water/);
 assert.match(BAC_WATER_FAQS.find(f => f.q.includes("always"))!.a, /^No\./);
 assert.doesNotMatch(BAC_WATER_FAQS.map(f => f.a).join(" "), /Any amount works|comfortable amount|close enough|easy line/);
 console.log("PASS calculator scope: unknown-volume gating, reproducible examples, both selection boundaries, and FAQ limits.");

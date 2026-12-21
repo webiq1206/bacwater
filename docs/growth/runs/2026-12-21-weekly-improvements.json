@@ -1,0 +1,163 @@
+{
+  "runId": "2026-12-21-weekly-improvements",
+  "routine": "BACwater weekly improvements",
+  "startedAt": "2026-12-21T15:07:00.000Z",
+  "localDate": "2026-12-21",
+  "timezone": "America/Boise",
+  "spend": 0,
+  "scope": [
+    "bacwater.ai",
+    "webiq1206/bacwater"
+  ],
+  "evidenceBefore": {
+    "searchConsole": {
+      "property": "sc-domain:bacwater.ai",
+      "period": {
+        "start": "2026-11-21",
+        "end": "2026-12-18"
+      },
+      "dataState": "final",
+      "site": {
+        "clicks": 109,
+        "impressions": 6947,
+        "ctr": 0.0157
+      },
+      "priorityPages": [
+        {
+          "url": "https://bacwater.ai/learn/bac-water-shelf-life",
+          "impressions": 1959,
+          "impressionShare": 0.282,
+          "clicks": 5,
+          "ctr": 0.0026,
+          "averagePosition": 15.5,
+          "topQueries": [
+            { "query": "how long does bac water last in fridge once opened", "impressions": 79, "clicks": 2, "averagePosition": 9.4 },
+            { "query": "bac water shelf life unopened", "impressions": 19, "averagePosition": 21 },
+            { "query": "bac water expiration", "impressions": 17, "averagePosition": 32.5 },
+            { "query": "bac water shelf life", "impressions": 14, "averagePosition": 43.8 },
+            { "query": "does bac water expire if unopened", "impressions": 7, "clicks": 1, "averagePosition": 8.1 }
+          ]
+        },
+        {
+          "url": "https://bacwater.ai/tools/dose",
+          "impressions": 1094,
+          "impressionShare": 0.157,
+          "clicks": 0,
+          "ctr": 0,
+          "averagePosition": 31.8,
+          "topQueries": [
+            "100 mcg to ml",
+            "10 mg to ml",
+            "100 mcg in ml",
+            "10 mg/ml",
+            "0.25 mg to ml",
+            "100 micrograms to ml"
+          ]
+        },
+        {
+          "url": "https://bacwater.ai/tools/bac-water",
+          "impressions": 393,
+          "clicks": 8,
+          "ctr": 0.0204,
+          "averagePosition": 10.0,
+          "note": "Second click page. Meta description was 195 characters and truncated in SERPs."
+        }
+      ],
+      "alsoNoted": [
+        {
+          "url": "https://bacwater.ai/research-finder",
+          "issue": "SEARCH_SNIPPETS title exceeded 65 characters with the | BACwater.ai suffix (67 chars)."
+        },
+        {
+          "url": "https://bacwater.ai/learn/bac-water-concentration-table",
+          "issue": "SEARCH_SNIPPETS title exceeded 65 characters with the | BACwater.ai suffix (66 chars)."
+        }
+      ]
+    },
+    "serpCompetitors": [
+      {
+        "domain": "simmsresearch.com",
+        "note": "SERP leaders front-load Shelf Life, 28-Day Rule, and Opened/Unopened/Refrigerated in titles."
+      },
+      {
+        "domain": "primepepsolutions.com",
+        "note": "SERP leaders front-load Shelf Life, 28-Day Rule, and Opened/Unopened/Refrigerated in titles."
+      },
+      {
+        "domain": "bacruo.com",
+        "note": "SERP leaders front-load Shelf Life, 28-Day Rule, and Opened/Unopened/Refrigerated in titles."
+      }
+    ],
+    "liveTitleBefore": {
+      "/learn/bac-water-shelf-life": "How Long Does BAC Water Last? Opened and Unopened | BACwater.ai",
+      "/tools/dose": "mg and mcg to mL Calculator | BACwater.ai",
+      "/tools/bac-water": "BAC Water Calculator: How Many mL to Mix | BACwater.ai",
+      "/research-finder": "Research Assistant: Products, Studies and Calculators | BACwater.ai",
+      "/learn/bac-water-concentration-table": "BAC Water for a 5, 10, 20 or 30 mg Vial: mg/mL Table | BACwater.ai"
+    }
+  },
+  "change": {
+    "type": "search-snippet alignment, dose calculator query match, breadcrumb schema",
+    "files": [
+      "src/lib/seo/search-appearance.ts",
+      "src/app/learn/bac-water-shelf-life/page.tsx",
+      "src/app/tools/dose/page.tsx",
+      "src/app/tools/dose/layout.tsx",
+      "src/app/tools/dose/calculator-client.tsx",
+      "src/app/tools/dose/faqs.ts",
+      "src/app/tools/bac-water/page.tsx",
+      "src/app/tools/bac-water/calculator-client.tsx",
+      "src/app/research-finder/page.tsx",
+      "src/components/calculator/calculator-workspace.tsx",
+      "src/components/tools/calculation-panel.tsx",
+      "scripts/test-calculator-scope.ts",
+      "docs/growth/runs/2026-12-21-weekly-improvements.json"
+    ],
+    "snippetsAfter": {
+      "/learn/bac-water-shelf-life": {
+        "title": "BAC Water Shelf Life: 28-Day Rule & Fridge",
+        "fullTitleChars": 56,
+        "description": "Unopened BAC water lasts until its printed expiry at 68 to 77°F. Opened vials follow the 28-day CDC rule. See fridge vs. room temp storage and exceptions."
+      },
+      "/tools/dose": {
+        "title": "mcg & mg to mL Calculator: Concentration Math",
+        "fullTitleChars": 59,
+        "description": "Convert mcg or mg to mL and U-100 units from a known mg/mL concentration, or find mass from volume. Worked formulas and examples. Research math only.",
+        "h1": "mg and mcg to mL calculator"
+      },
+      "/tools/bac-water": {
+        "title": "BAC Water Calculator: How Many mL to Mix",
+        "description": "Enter mass and a stated final volume (such as 2 mL) to check mg/mL concentration and U-100 syringe units. Live formulas, no signup. Research math only.",
+        "descriptionChars": 151
+      },
+      "/research-finder": {
+        "title": "Research Finder: Products, Studies & Tools",
+        "fullTitleChars": 56
+      },
+      "/learn/bac-water-concentration-table": {
+        "title": "BAC Water Concentration Table: 5 to 50 mg",
+        "fullTitleChars": 55
+      }
+    },
+    "medicalClaims": false,
+    "calculationLogicChanged": false,
+    "databaseSchemaChanged": false
+  },
+  "guardrails": [
+    "Strictly research arithmetic only",
+    "Zero dosing advice",
+    "Zero medical or human-use claims",
+    "Zero calculation logic changes",
+    "Zero database schema changes",
+    "Zero em dashes (U+2014) in edited or added files",
+    "Keep mobile layout clean and responsive at 320px, 390px and 1440px",
+    "Do not weaken or skip guardrail or safety tests",
+    "$0 spend"
+  ],
+  "limits": [
+    "$0 spend",
+    "no production DB writes",
+    "no calculation logic changes",
+    "research arithmetic only"
+  ]
+}
