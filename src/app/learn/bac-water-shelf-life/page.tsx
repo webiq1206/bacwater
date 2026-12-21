@@ -7,6 +7,7 @@ import { WebPageJsonLd } from "@/components/common/webpage-json-ld";
 import { FaqJsonLd } from "@/components/common/faq-json-ld";
 import { References } from "@/components/common/references";
 import { Button } from "@/components/ui/button";
+import { SEARCH_SNIPPETS } from "@/lib/seo/search-appearance";
 
 // Search Console (July to September 2026) shows this URL receiving almost
 // only storage questions: expiration, "in fridge", refrigerated, shelf life
@@ -18,8 +19,8 @@ const references = [
   { title: "Bacteriostatic Water for Injection, USP: product labeling", source: "Pfizer Medical", url: "https://www.pfizermedical.com/bacteriostatic-water", note: "Storage temperature for this specific product and product-specific dilution instructions." },
   { title: "Preventing Unsafe Injection Practices: multi-dose vials", source: "CDC", url: "https://www.cdc.gov/injection-safety/hcp/clinical-safety/index.html", note: "Opened-vial dating, manufacturer exceptions and contamination limitations." },
 ];
-const description = "BAC water expiry, storage and the 28-day opened-vial rule, including manufacturer exceptions. Understand why mixed products need their own instructions.";
 const PATH = "/learn/bac-water-shelf-life";
+const { title, description } = SEARCH_SNIPPETS[PATH];
 
 // The visible question sections and the FAQPage schema share these entries.
 const FAQS = [
@@ -33,15 +34,15 @@ const FAQS = [
 ];
 
 export const metadata: Metadata = withSocialMetadata({
-  title: "How Long Does BAC Water Last? Opened and Unopened", description,
+  title, description,
   alternates: { canonical: PATH },
-  openGraph: { title: "How Long Does BAC Water Last? Opened and Unopened", description, url: PATH, type: "article" },
+  openGraph: { title, description, url: PATH, type: "article" },
 });
 
 export default function ShelfLifePage() {
   const crumbs = [{ label: "Home", href: "/" }, { label: "Learning Center", href: "/learn" }, { label: "Shelf life and storage", href: PATH }];
   return <div className="mx-auto max-w-3xl px-4 sm:px-6 pt-10 sm:pt-14 pb-24">
-    <WebPageJsonLd name="How long does BAC water last? Shelf life and storage" description={description} url={PATH} citations={references} breadcrumb={crumbs.map(c => ({ name: c.label, url: c.href }))} />
+    <WebPageJsonLd name={title} description={description} url={PATH} citations={references} breadcrumb={crumbs.map(c => ({ name: c.label, url: c.href }))} />
     <FaqJsonLd items={FAQS} />
     <Breadcrumbs items={crumbs} />
     <div className="eyebrow">Storage reference</div>

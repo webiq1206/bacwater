@@ -10,6 +10,11 @@ import CalculatorClient from "./calculator-client";
 // catalog. The interactive calculator lives in ./calculator-client.
 const PATH = "/tools/bac-water";
 const { title: TITLE, description: DESCRIPTION } = SEARCH_SNIPPETS[PATH];
+const crumbs = [
+  { name: "Home", url: "/" },
+  { name: "Calculators", url: "/tools" },
+  { name: "BAC Water Calculator", url: PATH },
+];
 
 export const metadata: Metadata = withSocialMetadata({
   title: TITLE,
@@ -27,7 +32,7 @@ export const metadata: Metadata = withSocialMetadata({
 export default function Page() {
   return (
     <>
-      <WebPageJsonLd name={TITLE} description={DESCRIPTION} url={PATH} />
+      <WebPageJsonLd name={TITLE} description={DESCRIPTION} url={PATH} breadcrumb={crumbs} />
       {/* Same questions and answers as the visible "Common questions" reference section. */}
       <FaqJsonLd items={[...BAC_WATER_FAQS]} />
       <CalculatorClient />
