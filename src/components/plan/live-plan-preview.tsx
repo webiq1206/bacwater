@@ -1,4 +1,5 @@
 "use client";
+import { DownloadCalculationPdf } from "@/components/calculator/download-calculation-pdf";
 import Link from "next/link";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { ArrowRight, Check, ChevronDown, FlaskConical } from "lucide-react";
@@ -40,6 +41,7 @@ export function LivePlanPreview({ preview, result, expanded, onExpand, onEdit, c
     <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">{preview.ready ? `Calculation updated. ${reading}. ${preview.concentrationText}.` : `${preview.completed} of 4 required fields entered. ${preview.remaining.map(entry => entry.label).join(", ")} still needed.`}</p>
     {!preview.ready && <progress className={styles.progress} aria-label="Required fields entered" value={preview.completed} max={4} />}
     {preview.ready && <div className={styles.answer} data-preview-answer><span>Your entered amount equals</span><strong>{reading}</strong><p>{formatDoseVolumeMl(result.doseVolumeMl)} per measurement on the selected {scale.scale === "u100" ? "U-100" : "mL"} scale</p></div>}
+    {preview.ready && <DownloadCalculationPdf className="my-3" result={result}/>}
     <button className={styles.mobileToggle} type="button" onClick={() => onExpand(!expanded)} aria-expanded={expanded} aria-controls={`${uid}-body`}>{expanded ? "Hide calculation details" : "Show calculation details"}<ChevronDown size={17} aria-hidden="true" /></button>
     <div id={`${uid}-body`} className={styles.previewBody} data-expanded={expanded}>
       <dl className={styles.entries}>{preview.entries.slice(1).map(entry => <div key={entry.field} data-preview-field={entry.field}>

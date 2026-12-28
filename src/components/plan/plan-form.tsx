@@ -1,4 +1,5 @@
 "use client";
+import { DownloadCalculationPdf } from "@/components/calculator/download-calculation-pdf";
 import { formatDoseVolumeMl } from "@/lib/calc/format";
 import { productDisplayName } from "@/lib/partners/supplier-catalog";
 
@@ -1231,7 +1232,7 @@ export function PlanForm({ mode: initialMode, initial, editing, presentation = "
               Here are your numbers.
             </h2>
             <p className="text-muted-foreground mt-3 max-w-lg mx-auto leading-relaxed">
-              These results use only the numbers you entered. Check them against your label and instructions. Save them for a PDF or printable label.
+              These results use only the numbers you entered. Check them against your label and instructions. Download a PDF directly, or save the calculation for a link and printable label.
             </p>
           </div>
 
@@ -1243,6 +1244,7 @@ export function PlanForm({ mode: initialMode, initial, editing, presentation = "
           */}
           <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_23rem] xl:items-start xl:gap-8">
           <div className="min-w-0 space-y-5">
+            {preview.ready && <DownloadCalculationPdf result={result}/>}
             <PlanResults result={result} />
           </div>
 

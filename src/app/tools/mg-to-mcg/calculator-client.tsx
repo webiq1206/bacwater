@@ -1,4 +1,5 @@
 "use client";
+import { DownloadCalculationPdf } from "@/components/calculator/download-calculation-pdf";
 import { useSessionDraft } from "@/lib/session/calculation-session";
 import { CalculatorWorkspace } from "@/components/calculator/calculator-workspace";
 import { SupplyChecklist } from "@/components/tools/supply-checklist";
@@ -43,7 +44,7 @@ export default function MgMcgConverterPage() {
       <div id="mass-status" role="status" aria-live="polite" aria-atomic="true" className="mt-5 rounded-xl border border-border p-4 break-words [overflow-wrap:anywhere]">
         {result.kind === "value" ? <><p className="font-semibold">{result.mg} mg = {result.mcg} mcg</p><p className="mt-2 text-sm">{entry.unit === "mg" ? "Multiply mg by 1,000." : "Divide mcg by 1,000."} Same amount, different unit.</p></> : <p>{result.kind === "error" ? result.message : "Type a number in either box."}</p>}
       </div>
-      <div className="mt-5 flex flex-wrap items-center gap-3"><Button type="button" variant="outline" onClick={() => {setEntry({...entry,text:""});setDirectionError("");}}>Clear conversion</Button><Link className="inline-flex min-h-11 items-center underline" href="/tools/dose">Need the syringe line for a dose?</Link></div>
+      <div className="mt-5 flex flex-wrap items-center gap-3">{result.kind==="value"&&<DownloadCalculationPdf variant="brand" record={{title:"Mass conversion",results:[`${result.mg} mg = ${result.mcg} mcg`],notes:["1 mg = 1,000 mcg. Same mass, different unit."]}}/>}<Button type="button" variant="outline" onClick={() => {setEntry({...entry,text:""});setDirectionError("");}}>Clear conversion</Button><Link className="inline-flex min-h-11 items-center underline" href="/tools/dose">Need the syringe line for a dose?</Link></div>
     </section>
   </CalculatorWorkspace>;
 }
