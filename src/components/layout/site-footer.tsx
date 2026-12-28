@@ -71,7 +71,7 @@ export function SiteFooter() {
                   <li key={l.href}>
                     <Link
                       href={l.href}
-                      prefetch={l.href === "/disclaimer" ? false : undefined}
+                      prefetch={false}
                       className="text-muted-foreground hover:text-foreground transition-colors"
                     >
                       {l.label}

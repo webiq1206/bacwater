@@ -29,10 +29,10 @@ export function ResearchHome({supplier}:{supplier?:ReactNode}) {
     <section id="toolkit" className={styles.row} aria-labelledby="toolkit-title">
       <div className={styles.heading}>
         <h2 id="toolkit-title">Quick <em>tools.</em></h2>
-        <Link href="/tools">All calculators <ArrowUpRight size={18} aria-hidden="true"/></Link>
+        <Link prefetch={false} href="/tools">All calculators <ArrowUpRight size={18} aria-hidden="true"/></Link>
       </div>
       <div className={styles.links}>
-        {tools.map(tool=><Link key={tool.href} href={tool.href} className={styles.tool}>
+        {tools.map(tool=><Link prefetch={false} key={tool.href} href={tool.href} className={styles.tool}>
           <Image src={`/studio/${tool.art}.webp`} alt="" width={92} height={92} unoptimized/>
           <div><h3>{tool.title}</h3><p>{tool.text}</p></div>
           <ArrowUpRight size={20} aria-hidden="true"/>
@@ -43,10 +43,10 @@ export function ResearchHome({supplier}:{supplier?:ReactNode}) {
     <section className={styles.row} aria-labelledby="learn-title">
       <div className={styles.heading}>
         <h2 id="learn-title">Learning <em>center.</em></h2>
-        <Link href="/learn">All guides <ArrowUpRight size={18} aria-hidden="true"/></Link>
+        <Link prefetch={false} href="/learn">All guides <ArrowUpRight size={18} aria-hidden="true"/></Link>
       </div>
       <div className={styles.links}>
-        {guides.map(guide=><Link key={guide.href} href={guide.href} className={styles.guide}>
+        {guides.map(guide=><Link prefetch={false} key={guide.href} href={guide.href} className={styles.guide}>
           <Image src={`/studio/${guide.art}.webp`} width={620} height={620} alt="" unoptimized/>
           <div><h3>{guide.title}</h3><ArrowUpRight size={20} aria-hidden="true"/></div>
         </Link>)}
@@ -56,12 +56,12 @@ export function ResearchHome({supplier}:{supplier?:ReactNode}) {
       <div><h2 id="reference-title">Compound <em>references.</em></h2>
         <p>Look up a name and review the available sources. Listings do not imply a recommendation.</p>
         <div className={styles.index}>
-          <Link href="/peptides">All compounds</Link>
-          <Link href="/peptides/compare">Compare label context</Link>
+          <Link prefetch={false} href="/peptides">All compounds</Link>
+          <Link prefetch={false} href="/peptides/compare">Compare label context</Link>
         </div>
       </div>
       <div className={styles.names}>{references.map(([slug,label])=>
-        <Link key={slug} href={`/peptides/${slug}`}>{productDisplayName(slug,label)}<ArrowUpRight size={17} aria-hidden="true"/></Link>
+        <Link prefetch={false} key={slug} href={`/peptides/${slug}`}>{productDisplayName(slug,label)}<ArrowUpRight size={17} aria-hidden="true"/></Link>
       )}</div>
     </section>
   </div>;
