@@ -21,7 +21,7 @@ async function main() {
       child.once("error", error => { clearTimeout(timer); reject(error); });
       child.once("exit", code => { clearTimeout(timer); reject(new Error(`Test server exited: ${code}`)); });
     });
-    for (const path of ["/", "/tools/bac-water", "/tools/mg-to-mcg", "/tools/syringe-units", "/learn/bac-water-shelf-life", "/peptide-calculator", "/recommendations", "/privacy"]) {
+    for (const path of ["/", "/tools/bac-water", "/tools/mg-to-mcg", "/tools/syringe-units", "/tools/dose", "/methodology", "/about", "/compare-calculators", "/share-tools", "/learn/bac-water-shelf-life", "/peptide-calculator", "/recommendations", "/privacy"]) {
       const response = await fetch(origin + path, { signal: AbortSignal.timeout(30000) });
       assert.equal(response.status, 200, path);
       const html = await response.text();
@@ -38,6 +38,23 @@ async function main() {
         assert.ok(html.includes("data-calculator-reference"), `Reference content missing from server HTML: ${path}`);
         assert.ok(html.indexOf("data-calculator-reference") > html.indexOf("</details>"), `Reference must be outside the Help disclosure: ${path}`);
       }
+      if (["/tools/syringe-units", "/tools/dose", "/tools/mg-to-mcg", "/tools/bac-water", "/methodology", "/about", "/compare-calculators", "/share-tools", "/learn/bac-water-shelf-life"].includes(path)) {
+        assert.equal([...html.matchAll(/<h1(?:\s|>)/g)].length, 1, path);
+        assert.ok(tags.some(t => t.includes('rel="canonical"') && t.includes(`href="https://bacwater.ai${path}"`)), path);
+        assert.ok(!meta("robots").some(value => /noindex/i.test(value)), path);
+      }
+      const links: Record<string, string[]> = {
+        "/tools/syringe-units": ["/learn/ml-to-units-table", "/learn/u-100-units-explained"],
+        "/tools/mg-to-mcg": ["/share-tools#video-title", "/share-tools#embed-title"],
+        "/tools/dose": ["/learn/mg-vs-mg-per-ml", "/tools/bac-water"],
+        "/compare-calculators": ["/tools/syringe-units", "/tools/bac-water", "/tools/dose", "/tools/mg-to-mcg", "/about"],
+        "/methodology": ["/about", "/tools/dose", "/share-tools#cards-title"],
+        "/about": ["/compare-calculators", "/methodology"],
+      };
+      for (const href of links[path] || []) assert.ok(html.includes(`href="${href}"`), `${path} to ${href}`);
+      if (path === "/methodology") assert.ok(html.includes("3,000 mcg/mL"));
+      if (path === "/share-tools") for (const id of ["video-title", "cards-title", "embed-title"]) assert.ok(html.includes(`id="${id}"`));
+      if (path === "/tools/syringe-units") assert.doesNotMatch(html, /two fills|mg is powder|bigger syringe/i);
       if (path === "/tools/bac-water") {
         const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
         const faq = schemas.find(s => s["@type"] === "FAQPage");
