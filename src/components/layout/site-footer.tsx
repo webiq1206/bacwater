@@ -32,7 +32,7 @@ const FOOTER = {
   Company: [
     { href: "/about", label: "About" },
   { href: "/methodology", label: "How the math works" },
-    { href: "/preferred-source", label: "Prefer us on Google" },
+    { href: "/preferred-source", label: "About Google Favorites" },
     { href: "/sitemap", label: "Site map" },
     { href: "/contact", label: "Contact" },
     { href: "/editorial-policy", label: "How we check content" },
@@ -59,7 +59,7 @@ export function SiteFooter() {
             <PreferredSourceButton
               variant="link"
               className="mt-5"
-              label="Prefer BACwater.ai on Google"
+              label="Find BACwater.ai in Google Favorites"
               linkClassName="text-xs"
             />
           </div>

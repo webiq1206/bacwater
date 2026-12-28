@@ -146,7 +146,7 @@ export default async function GuidePage({ params }: Props) {
       <div className="mt-6 rounded-2xl border border-border p-6 sm:p-8">
         <div className="font-medium">Want more of this in your search results?</div>
         <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
-          Choose BACwater.ai as a preferred source where Google supports it.
+          Look for BACwater.ai in Google Favorites if you want to see more of our guides.
           Google controls eligibility and placement; this does not guarantee a ranking.{" "}
           <Link href="/preferred-source" className="underline hover:text-foreground">
             What this does

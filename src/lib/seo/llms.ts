@@ -23,7 +23,7 @@ const labels: Record<string, string> = {
   "/about": "About the publisher", "/contact": "Contact and corrections",
   "/editorial-policy": "Editorial and sourcing policy", "/disclaimer": "Scope and limitations",
   "/privacy": "Privacy and optional analytics", "/terms": "Terms of use",
-  "/preferred-source": "Google source preferences", "/sitemap": "Complete public site map",
+  "/preferred-source": "How to find BACwater.ai in Google Favorites", "/sitemap": "Complete public site map",
 };
 const clean = (text: string) => text.replace(/[\r\n\[\]<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 220);
 export function buildLlmsGuide(catalog: LearnEntry[]) {

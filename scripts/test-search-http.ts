@@ -21,7 +21,7 @@ async function main() {
       child.once("error", error => { clearTimeout(timer); reject(error); });
       child.once("exit", code => { clearTimeout(timer); reject(new Error(`Test server exited: ${code}`)); });
     });
-    for (const path of ["/", "/tools/bac-water", "/tools/mg-to-mcg", "/tools/syringe-units", "/tools/dose", "/methodology", "/about", "/compare-calculators", "/share-tools", "/learn/bac-water-shelf-life", "/peptide-calculator", "/recommendations", "/privacy"]) {
+    for (const path of ["/", "/tools/bac-water", "/tools/mg-to-mcg", "/tools/syringe-units", "/tools/dose", "/methodology", "/about", "/compare-calculators", "/share-tools", "/preferred-source", "/learn/bac-water-shelf-life", "/peptide-calculator", "/recommendations", "/privacy"]) {
       const response = await fetch(origin + path, { signal: AbortSignal.timeout(30000) });
       assert.equal(response.status, 200, path);
       const html = await response.text();
@@ -48,7 +48,9 @@ async function main() {
         "/tools/mg-to-mcg": ["/share-tools#video-title", "/share-tools#embed-title"],
         "/tools/dose": ["/learn/mg-vs-mg-per-ml", "/tools/bac-water"],
         "/compare-calculators": ["/tools/syringe-units", "/tools/bac-water", "/tools/dose", "/tools/mg-to-mcg", "/about"],
-        "/methodology": ["/about", "/tools/dose", "/share-tools#cards-title"],
+        "/methodology": ["/about", "/tools/dose", "/growth/BACwater-Unit-Check.pdf"],
+        "/share-tools": ["/growth/BACwater-Unit-Check.pdf"],
+        "/preferred-source": ["https://www.google.com/preferences/favorites?q=bacwater.ai"],
         "/about": ["/compare-calculators", "/methodology"],
       };
       for (const href of links[path] || []) assert.ok(html.includes(`href="${href}"`), `${path} to ${href}`);
@@ -66,6 +68,10 @@ async function main() {
       }
       results.push({ path, status: response.status, title: expected.title, imageAlt: shareImage(path).alt });
     }
+    const sheet = await fetch(origin + "/growth/BACwater-Unit-Check.pdf");
+    assert.equal(sheet.status, 200);
+    assert.match(sheet.headers.get("content-type") || "", /application\/pdf/);
+    assert.equal(Buffer.from(await sheet.arrayBuffer()).subarray(0, 5).toString(), "%PDF-");
     for (const path of ["/research-finder", "/disclaimer", "/forgot-password", "/reset-password", "/calculate/hcg", ...SUPPLIER_PRODUCTS.flatMap(p=>[`/calculate/product/${p.id}`,`/products/${p.id}`]), ...(process.env.DATABASE_URL ? Object.keys(ARTICLE_GUIDES).map(slug=>`/learn/${slug}`) : [])]) {
       const response=await fetch(origin+path,{signal:AbortSignal.timeout(30000)});
       assert.equal(response.status,200,path);

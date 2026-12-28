@@ -74,7 +74,7 @@ const LABELS: Record<string, string> = {
   "/about": "About",
   "/contact": "Contact",
   "/editorial-policy": "Editorial & Sourcing Policy",
-  "/preferred-source": "Prefer BACwater.ai on Google",
+  "/preferred-source": "How Google Favorites works",
   "/terms": "Terms",
   "/privacy": "Privacy",
   "/disclaimer": "Disclaimer",

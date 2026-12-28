@@ -65,5 +65,5 @@ export const PREFERRED_SOURCE_BUTTON_ATTR = "google-add-preferred-source-btn";
 export function preferredSourceDeeplink(
   domain: string = PREFERRED_SOURCE_DOMAIN
 ): string {
-  return `https://www.google.com/preferences/source?q=${encodeURIComponent(domain)}`;
+  return `https://www.google.com/preferences/favorites?q=${encodeURIComponent(domain)}`;
 }
