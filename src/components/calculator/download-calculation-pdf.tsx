@@ -71,7 +71,7 @@ export function DownloadCalculationPdf({ className, variant = "outline", disable
   }
 
   return <div className={className} data-calculation-pdf>
-    {fallback && !disabled && !result?.errors.length ? <Button asChild variant={variant} size="lg" className="w-full"><a href={fallback.url} download={fallback.name}><Download aria-hidden="true"/>Download PDF</a></Button> : <Button type="button" variant={variant} size="lg" className="w-full" onClick={download} disabled={disabled || busy || !!result?.errors.length}>
+    {fallback && !disabled && !result?.errors.length ? <Button asChild variant={variant} size="lg" className="w-full"><a data-pdf-download href={fallback.url} download={fallback.name}><Download aria-hidden="true"/>Download PDF</a></Button> : <Button type="button" variant={variant} size="lg" className="w-full" onClick={download} disabled={disabled || busy || !!result?.errors.length}>
       {busy ? <Loader2 className="animate-spin" aria-hidden="true"/> : <Download aria-hidden="true"/>}
       {busy ? "Creating PDF..." : "Download PDF"}
     </Button>}
