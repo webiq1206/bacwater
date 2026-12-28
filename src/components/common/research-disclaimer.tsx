@@ -18,7 +18,7 @@ export function ResearchDisclaimer({ className = "" }: { className?: string }) {
         These tools check the numbers you enter. They do not choose a dose,
         tell you how to use a product or confirm that it is safe. Check the
         label, units and result. Research products are not for people or animals.{" "}
-        <Link href="/disclaimer" className="underline hover:text-foreground">
+        <Link href="/disclaimer" prefetch={false} className="underline hover:text-foreground">
           Read the full disclaimer
         </Link>
         .

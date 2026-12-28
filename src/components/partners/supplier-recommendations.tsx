@@ -9,7 +9,7 @@ export function ResearchSupplierSection({products=getSupplierCatalog()}:{product
   return <section className={styles.section} data-supplier-shelf aria-label="Research supplier products">
     {water&&<div id="featured-water" style={{scrollMarginTop:100}}><BacWaterFeature product={water}/></div>}
     <div className={styles.intro}><div><h2>Research <em>products.</em></h2></div></div>
-    <p className={styles.policy}>{RESEARCH_ONLY_NOTICE}{products.some(p=>p.paid)?" We may earn a commission from purchases through these links.":""} <Link href="/disclaimer">Read our disclaimer</Link>.</p>
+    <p className={styles.policy}>{RESEARCH_ONLY_NOTICE}{products.some(p=>p.paid)?" We may earn a commission from purchases through these links.":""} <Link href="/disclaimer" prefetch={false}>Read our disclaimer</Link>.</p>
     <ProductSlider water={water} products={products.filter(p=>p.id!=="amino-h2o")}/>
     <div className={styles.bottom}><a href={SUPPLIER_SOURCES.coa} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer"><FileCheck2 size={17} aria-hidden="true"/>Check the supplier's lab reports</a><Link href="/recommendations">Browse all research products <ArrowUpRight size={17} aria-hidden="true"/></Link></div>
   </section>;
