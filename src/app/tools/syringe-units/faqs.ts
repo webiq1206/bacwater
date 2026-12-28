@@ -8,11 +8,11 @@
 export const SYRINGE_UNIT_FAQS = [
   {
     q: "How many units are in 1 mL on a U-100 syringe?",
-    a: "100 units. U-100 means 100 units in every mL. So 1 mL is 100 units, 0.5 mL is 50 units and 0.1 mL is 10 units. This is true for the small 0.3 mL, the 0.5 mL and the 1 mL insulin syringes. They only differ in how much they hold and how far apart the lines are.",
+    a: "On a U-100 scale, 1 mL equals 100 scale units. Half a milliliter equals 50 units, and 0.1 mL equals 10. Capacity and graduation spacing vary by device.",
   },
   {
     q: "How many units is 2 mL of BAC water?",
-    a: "2 mL × 100 = 200 units. A 1 mL insulin syringe only holds 100 units, so you cannot draw 2 mL in one go with it. To add 2 mL of BAC water to a vial, people usually use a bigger syringe or fill the insulin syringe twice.",
+    a: "On the U-100 scale, 2 mL corresponds to 200 units. That number describes volume only. It exceeds the capacity of a 1 mL device and says nothing about a product’s mass or potency.",
   },
   {
     q: "How many U-100 units are in 0.5 mL?",
@@ -20,6 +20,6 @@ export const SYRINGE_UNIT_FAQS = [
   },
   {
     q: "Can you convert mg directly to syringe units?",
-    a: "Not directly. mg is powder, units is liquid. You first need to know how many mg are in each mL of your mixed vial. Then: dose ÷ mg per mL = mL, and mL × 100 = units. For example, 0.5 mg at 2 mg per mL is 0.25 mL, which is the 25 line. The BAC water calculator does all of this from your vial amount, your dose and the water you add.",
+    a: "Milligrams measure mass. The U-100 scale represents volume. A mass alone cannot determine a volume. You also need the concentration in mg/mL. International units (IU) of biological activity are a separate quantity.",
   },
 ] as const;

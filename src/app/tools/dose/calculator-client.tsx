@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCalculationSession, useSessionDraft } from "@/lib/session/calculation-session";
 import { convertMassText } from "@/lib/calc/mass-text";
 import { eachAmountText } from "@/lib/calc/amount-schedule";
@@ -38,11 +39,12 @@ export default function DoseCalculatorPage(){
  const n=c!==null&&v!==null?(volumeMode?v/1000/c:c*v):null;
  const ready=n!==null&&Number.isFinite(n)&&n>0&&n<=1e12;
  const result={ready,text:!conc.trim()?"Enter the strength shown per mL.":c===null?"Check the strength. Enter a number greater than zero and match the unit.":!value.trim()?(volumeMode?"Enter the amount for one sample.":"Enter the measured volume.") : v===null?"Check the sample value. Use a number greater than zero.":!ready?"Check the units. The result is beyond this calculator’s range.":volumeMode?`The sample volume is ${formatNumeric(n!,8)} mL. That equals ${formatNumeric(n!*100,6)} U-100 units. The strength used was ${conc} mg/mL.`:`This sample contains ${formatNumeric(n!,8)} mg (${formatNumeric(n!*1000,6)} mcg) in ${value} mL at ${conc} mg/mL.`};
- return <CalculationPanel slug="dose" title="mg and mcg to mL calculator" description="Start with a known strength, such as mg per mL. Choose whether you want to find the liquid volume or the amount it contains." fields={[{id:"known-concentration",label:"Known concentration",massUnit:"mg",perMl:true,text:conc,set:setConc,hint:"Read the number before /mL. Check any value carried over from another tool."},{id:"known-amount",label:volumeMode?"Amount for one time":"Measured volume",massUnit:volumeMode?"mcg":undefined,scaleUnit:volumeMode?undefined:"ml",text:value,set:setValue,hint:volumeMode?"The amount in one sample from your records.":"The amount of liquid you measured."}]} result={result} onClear={()=>{setConc("");setValue("");}} controls={<div role="group" aria-label="What to calculate" className="mb-5 flex flex-wrap gap-2">{[["volume","Find volume from amount"],["mass","Find amount from volume"]].map(([m,label])=><button type="button" key={m} aria-pressed={(volumeMode?"volume":"mass")===m} className="min-h-11 rounded-xl border px-4 py-2 text-sm aria-pressed:font-bold aria-pressed:underline" onClick={()=>setMode(m)}>{label}</button>)}</div>} reference={<>
+ return <CalculationPanel slug="dose" title="mg and mcg to mL calculator" description="To convert mg to mL, divide mass by concentration in mg/mL. Enter the known concentration and either mass or volume. The calculator finds the other value." fields={[{id:"known-concentration",label:"Known concentration",massUnit:"mg",perMl:true,text:conc,set:setConc,hint:"Read the number before /mL. Check any value carried over from another tool."},{id:"known-amount",label:volumeMode?"Amount for one time":"Measured volume",massUnit:volumeMode?"mcg":undefined,scaleUnit:volumeMode?undefined:"ml",text:value,set:setValue,hint:volumeMode?"The amount in one sample from your records.":"The amount of liquid you measured."}]} result={result} onClear={()=>{setConc("");setValue("");}} controls={<div role="group" aria-label="What to calculate" className="mb-5 flex flex-wrap gap-2">{[["volume","Find volume from amount"],["mass","Find amount from volume"]].map(([m,label])=><button type="button" key={m} aria-pressed={(volumeMode?"volume":"mass")===m} className="min-h-11 rounded-xl border px-4 py-2 text-sm aria-pressed:font-bold aria-pressed:underline" onClick={()=>setMode(m)}>{label}</button>)}</div>} reference={<>
  <Breadcrumbs items={crumbs} />
  <section className="mt-9 space-y-3">
-  <h2 className="text-2xl font-serif">How this works</h2>
-  <p>The strength tells you how much material is in each mL. To find the sample volume, divide its amount in mg by the strength in mg/mL. To find the amount, multiply the sample volume by the strength.</p>
+  <h2 className="text-2xl font-serif">Why does the same mass give two different volumes?</h2>
+  <p>For a 6 mg sample at 3 mg/mL, the volume is 2 mL. At 6 mg/mL, the same mass occupies 1 mL. Doubling the concentration halves the volume.</p>
+  <p>Check the result by multiplying volume by concentration. Both examples give 6 mg. See <Link className="underline" href="/learn/mg-vs-mg-per-ml">the difference between mg and mg/mL</Link> or <Link className="underline" href="/tools/bac-water">calculate concentration from mass and final volume</Link>.</p>
   <p>A U-100 scale represents 100 units per mL. This conversion does not check device capacity or select a measurement.</p>
  </section>
  <section className="mt-9">
