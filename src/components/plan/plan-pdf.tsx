@@ -24,9 +24,10 @@ import { findPeptide, findSyringe } from "@/lib/calc";
 import {
   formatConcentration,
   formatDose,
+  formatDoseVolumeMl,
+  formatNumeric,
   formatMl,
   formatSyringeReading,
-  formatUnits,
 } from "@/lib/calc/format";
 import { formatDate } from "@/lib/utils";
 
@@ -34,7 +35,7 @@ import { formatDate } from "@/lib/utils";
 // `teal` keys are kept for naming compatibility but now carry the sage accent.
 // Bump when the guide's layout/contents change, so a printed copy can be
 // matched to the template that produced it.
-const GUIDE_VERSION = "1.2";
+const GUIDE_VERSION = "1.3";
 
 // Provenance of each printed number, mirroring the results page's chips: what
 // the user typed, what the calculator derived, and what comes from research.
@@ -51,7 +52,7 @@ const C = {
   tealSoft: "#cfd4cf", // sage hairline
   tealBg: "#eef0ec", // light sage tint
   muted: "#6a706b", // secondary text
-  faint: "#9aa09b", // mist, captions
+  faint: "#68736c", // readable muted captions
   border: "#e4e1dd", // line
   panel: "#f5f3f0", // warm panel
   warnInk: "#6f5324",
@@ -84,7 +85,7 @@ const s = StyleSheet.create({
   sectionTitle: {
     fontSize: 13,
     fontFamily: "Helvetica-Bold",
-    marginTop: 22,
+    marginTop: 16,
     marginBottom: 8,
   },
   sectionTitleFirst: {
@@ -99,8 +100,8 @@ const s = StyleSheet.create({
     borderWidth: 1,
     borderColor: C.border,
     borderRadius: 10,
-    padding: 14,
-    marginTop: 12,
+    padding: 12,
+    marginTop: 8,
   },
 
   qrCaption: { fontSize: 7.5, color: C.faint, textAlign: "center", marginTop: 3 },
@@ -110,8 +111,8 @@ const s = StyleSheet.create({
     borderWidth: 1,
     borderColor: C.tealSoft,
     borderRadius: 10,
-    padding: 16,
-    marginTop: 16,
+    padding: 14,
+    marginTop: 12,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
@@ -201,27 +202,25 @@ const s = StyleSheet.create({
 
   footer: {
     position: "absolute",
-    bottom: 26,
+    top: 742,
+    height: 22,
     left: 44,
     right: 44,
   },
   footerRule: { borderTopWidth: 1, borderTopColor: C.border, marginBottom: 5 },
   footerRow: { flexDirection: "row", justifyContent: "space-between" },
-  footerText: { fontSize: 7.5, color: C.faint },
+  footerText: { fontSize: 8, color: C.muted, lineHeight: 1.2 },
 });
 
-function Footer() {
+function Footer({ section }: { section: string }) {
   return (
     <View style={s.footer} fixed>
       <View style={s.footerRule} />
       <View style={s.footerRow}>
-        <Text style={s.footerText}>
+        <Text style={[s.footerText, { flex: 1 }]}>
           BACwater.ai · For laboratory research use only, not for human or veterinary use.
         </Text>
-        <Text
-          style={s.footerText}
-          render={({ pageNumber, totalPages }) => `Page ${pageNumber} of ${totalPages}`}
-        />
+        <Text style={[s.footerText, { textAlign: "right", width: 80 }]}>{section}</Text>
       </View>
     </View>
   );
@@ -238,7 +237,9 @@ function SyringeGraphic({
   fillPercent,
   scale,
   maxValue,
+  compact = false,
 }: {
+  compact?: boolean;
   fillPercent: number;
   scale: "u100" | "ml";
   /** Numeric capacity in the syringe's own scale (100 units, or 1 mL). */
@@ -270,7 +271,7 @@ function SyringeGraphic({
   const tickTop = barrelY + barrelH + 3;
 
   return (
-    <Svg width={468} height={126} viewBox="0 0 520 140">
+    <Svg width={compact ? 342 : 425} height={compact ? 92.1 : 114.4} viewBox="0 0 520 140">
       {/* needle hub + tapered shaft (left) */}
       <Rect x={needleBaseX - 12} y={cY - 10} width={16} height={20} rx={2} fill={ink} opacity={0.2} />
       <Path
@@ -323,16 +324,17 @@ function SyringeGraphic({
 
 interface PlanPdfProps {
   plan: {
-    publicId: string;
+    publicId?: string;
     createdAt: Date;
     notes: string | null;
   };
   result: CalcResult;
-  qrDataUrl: string;
+  qrDataUrl?: string;
 }
 
 export function PlanPdfDocument({ plan, result, qrDataUrl }: PlanPdfProps) {
   const peptideName = result.input.peptideName || "Reconstitution plan";
+  const longHeading = peptideName.length > 60;
   const peptideRef = result.input.peptideSlug ? findPeptide(result.input.peptideSlug) : null;
   const syringe = findSyringe(result.input.syringeType as never);
   const conc = result.finalConcentrationMgPerMl; // mg/mL
@@ -350,8 +352,8 @@ export function PlanPdfDocument({ plan, result, qrDataUrl }: PlanPdfProps) {
       rows.push({
         draw: `${u} units`,
         volume: `${ml.toFixed(2)} mL`,
-        amount: formatDose(Math.round(mcg)),
-        highlight: Math.abs(u - chosenUnits) < step / 2,
+        amount: formatDose(mcg),
+        highlight: Math.abs(u - (result.syringeReadout.exactValue ?? chosenUnits)) < 1e-9,
       });
     }
   } else {
@@ -362,8 +364,8 @@ export function PlanPdfDocument({ plan, result, qrDataUrl }: PlanPdfProps) {
       rows.push({
         draw: `${v.toFixed(2)} mL`,
         volume: `${v.toFixed(2)} mL`,
-        amount: formatDose(Math.round(mcg)),
-        highlight: Math.abs(v - result.doseVolumeMl) < step / 2,
+        amount: formatDose(mcg),
+        highlight: Math.abs(v - result.doseVolumeMl) < 1e-9,
       });
     }
   }
@@ -380,7 +382,7 @@ export function PlanPdfDocument({ plan, result, qrDataUrl }: PlanPdfProps) {
     { label: "TOTAL LIQUID VOLUME", value: `${formatMl(result.usedBacMl)} mL`, src: bacSource },
     {
       label: "CONCENTRATION",
-      value: `${formatConcentration(conc)} mg/mL`,
+      value: `${formatNumeric(conc, 4)} mg/mL`,
       sub: `${result.finalConcentrationMcgPerMl.toLocaleString()} mcg/mL`,
       src: "calculated",
     },
@@ -393,7 +395,7 @@ export function PlanPdfDocument({ plan, result, qrDataUrl }: PlanPdfProps) {
           : undefined,
       src: "user",
     },
-    { label: "VOLUME TO MEASURE", value: `${result.doseVolumeMl.toFixed(3)} mL`, src: "calculated" },
+    { label: "VOLUME EQUIVALENT", value: `${formatDoseVolumeMl(result.doseVolumeMl)}`, src: "calculated" },
     { label: "MEASUREMENTS PER VIAL", value: `${result.dosesPerVial}`, src: "calculated" },
   ];
 
@@ -404,43 +406,44 @@ export function PlanPdfDocument({ plan, result, qrDataUrl }: PlanPdfProps) {
     >
       {/* ---------------- PAGE 1, Summary ---------------- */}
       <Page size="LETTER" style={s.page}>
+        <Footer section="Summary" />
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" }}>
           <View style={{ flex: 1 }}>
             <Text style={s.eyebrow}>RECONSTITUTION REFERENCE GUIDE</Text>
-            <Text style={s.h1}>{peptideName}</Text>
-            <Text style={s.subtitle}>
+            <Text style={[s.h1, longHeading ? { fontSize: 17, lineHeight: 1.2 } : {}]}>{peptideName}</Text>
+            <Text style={[s.subtitle, longHeading ? { marginTop: 2 } : {}]}>
               {peptideRef?.category
                 ? `${peptideRef.category[0].toUpperCase()}${peptideRef.category.slice(1)} research peptide`
                 : "Research compound"}
             </Text>
             <Text style={s.metaLine}>
-              Plan {plan.publicId} · Generated {formatDate(plan.createdAt)} · Guide v{GUIDE_VERSION}
+              {plan.publicId ? `Plan ${plan.publicId} · ` : "Unsaved calculation · "}Generated {formatDate(plan.createdAt)} · Guide v{GUIDE_VERSION}
             </Text>
           </View>
-          <View style={{ alignItems: "center", marginLeft: 12 }}>
+          {qrDataUrl ? <View style={{ alignItems: "center", marginLeft: 12 }}>
             <Image src={qrDataUrl} style={{ width: 74, height: 74 }} />
             <Text style={s.qrCaption}>Scan to open online</Text>
-          </View>
+          </View> : <Text style={[s.eyebrow, { marginLeft: 12 }]}>BACwater.ai</Text>}
         </View>
 
         <View style={s.divider} />
 
         {/* Hero */}
         <View style={s.heroWrap}>
-          <View>
-            <Text style={s.heroLabel}>MEASURE THIS MUCH EACH TIME</Text>
+          <View style={{ flex: 1, minWidth: 0, marginRight: 12 }}>
+            <Text style={s.heroLabel}>CALCULATED SCALE EQUIVALENT</Text>
             <Text style={s.heroNumber}>{formatSyringeReading(result.syringeReadout)}</Text>
             <Text style={s.heroSub}>
-              {`= ${result.doseVolumeMl.toFixed(3)} mL  ·  ${formatDose(result.schedule?.dosePerInjectionMcg ?? result.input.doseMcg)}${
+              {`= ${formatDoseVolumeMl(result.doseVolumeMl)}  ·  ${formatDose(result.schedule?.dosePerInjectionMcg ?? result.input.doseMcg)}${
                 result.schedule && result.schedule.injectionsPerWeek > 1
                   ? `  ·  ${result.schedule.injectionsPerWeek}x per week`
                   : ""
               }`}
             </Text>
           </View>
-          <View style={{ maxWidth: 150 }}>
+          <View style={{ width: 102 }}>
             <Text style={{ fontSize: 8.5, color: C.muted }}>
-              on your {syringe.label}
+              {result.syringeReadout.exceedsSyringe ? "Exceeds selected scale capacity" : `On the selected ${syringe.label} scale`}
             </Text>
           </View>
         </View>
@@ -467,14 +470,14 @@ export function PlanPdfDocument({ plan, result, qrDataUrl }: PlanPdfProps) {
           ))}
         </View>
 
-        {/* Syringe graphic, mirrors the results page exactly */}
-        <View wrap={false}>
-          <Text style={s.sectionTitle}>Where to measure on the syringe</Text>
-          <View style={[s.card, { paddingVertical: 16 }]}>
+        {/* Never depict an impossible reading as a mark on the selected scale. */}
+        {result.syringeReadout.exceedsSyringe ? <View style={s.calloutWarn}><Text style={s.calloutTitle}>Selected scale capacity exceeded</Text><Text style={s.calloutItem}>The equivalent volume is larger than the selected device. This is arithmetic only, not a readable mark on that scale.</Text></View> : <View wrap={false}>
+          <Text style={s.sectionTitle}>Selected scale illustration</Text>
+          <View style={[s.card, { paddingVertical: 10 }]}>
             <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 8 }}>
               <View>
                 <Text style={{ fontSize: 8, letterSpacing: 1, color: C.teal, fontFamily: "Helvetica-Bold" }}>
-                  MEASURE TO HERE
+                  CALCULATED EQUIVALENT
                 </Text>
                 <Text style={{ fontSize: 12, fontFamily: "Helvetica-Bold", marginTop: 1 }}>
                   {result.syringeReadout.displayLabel}
@@ -486,6 +489,7 @@ export function PlanPdfDocument({ plan, result, qrDataUrl }: PlanPdfProps) {
             </View>
             <View style={{ alignItems: "center" }}>
               <SyringeGraphic
+                compact={longHeading || !!result.secondary}
                 fillPercent={result.syringeReadout.fillPercent}
                 scale={isU100 ? "u100" : "ml"}
                 maxValue={isU100 ? maxUnits : syringe.maxVolumeMl}
@@ -495,7 +499,7 @@ export function PlanPdfDocument({ plan, result, qrDataUrl }: PlanPdfProps) {
               {isU100 ? "UNITS" : "ML"}
             </Text>
           </View>
-        </View>
+        </View>}
 
         {/* Blend companion */}
         {result.secondary ? (
@@ -509,20 +513,11 @@ export function PlanPdfDocument({ plan, result, qrDataUrl }: PlanPdfProps) {
           </View>
         ) : null}
 
-        {/* Research disclaimer strip */}
-        <View style={[s.panel, { marginTop: 14 }]}>
-          <Text style={{ fontSize: 8.5, color: C.muted }}>
-            This guide provides general reconstitution math for laboratory research and
-            educational use only. It is not medical advice. Always verify every value against
-            the label on your vial.
-          </Text>
-        </View>
-
-        <Footer />
       </Page>
 
       {/* ---------------- PAGE 2, Preparation ---------------- */}
       <Page size="LETTER" style={s.page}>
+        <Footer section="Calculation checks" />
         <Text style={s.sectionTitleFirst}>Check your calculation</Text>
         <Text style={{ fontSize: 9.5, color: C.muted, marginBottom: 6 }}>
           Compare the entered numbers with your product label and instructions. This is a calculation record, not a preparation method.
@@ -569,6 +564,24 @@ export function PlanPdfDocument({ plan, result, qrDataUrl }: PlanPdfProps) {
           </View>
         </View>
 
+        {/* Full legal disclaimer */}
+        <View style={s.disclaimerBox} wrap={false}>
+          <Text style={{ fontSize: 9, fontFamily: "Helvetica-Bold", marginBottom: 4 }}>
+            Important: research use only
+          </Text>
+          <Text style={s.disclaimerText}>
+            BACwater.ai calculates concentration and measurement values from the numbers you
+            enter. It does not sell products or choose a treatment. All information and calculations
+            are provided strictly for laboratory research and educational purposes. Nothing here
+            is intended for human or veterinary use, for diagnosis or treatment of any condition,
+            or as a substitute for professional medical advice. The calculations in this guide
+            are general reconstitution math based on the values you entered. Always verify every
+            number against your vial&apos;s own label and documentation before use. Handle all
+            materials according to accepted laboratory safety practices and dispose of sharps in
+            an approved sharps container.
+          </Text>
+        </View>
+
         {plan.notes ? (
           <>
             <Text style={s.sectionTitle}>Your notes</Text>
@@ -578,22 +591,22 @@ export function PlanPdfDocument({ plan, result, qrDataUrl }: PlanPdfProps) {
           </>
         ) : null}
 
-        <Footer />
       </Page>
 
       {/* ---------------- PAGE 3, Reference & storage ---------------- */}
       <Page size="LETTER" style={s.page}>
+        <Footer section="Reference table" />
         <View wrap={false}>
-          <Text style={s.sectionTitleFirst}>Dosage reference table</Text>
+          <Text style={s.sectionTitleFirst}>Concentration reference table</Text>
           <Text style={{ fontSize: 9.5, color: C.muted, marginBottom: 8 }}>
-            At {formatConcentration(conc)} mg/mL, here is how much peptide each amount delivers.
-            Your plan&apos;s amount is highlighted.
+            At {formatNumeric(conc, 4)} mg/mL, these are mathematical mass equivalents.
+            An exact matching row, if present, is highlighted.
           </Text>
           <View>
             <View style={s.tHead}>
-              <Text style={s.tHeadCell}>Measure on syringe</Text>
+              <Text style={s.tHeadCell}>Scale equivalent</Text>
               <Text style={s.tHeadCell}>Volume</Text>
-              <Text style={s.tHeadCell}>Peptide delivered</Text>
+              <Text style={s.tHeadCell}>Calculated mass</Text>
             </View>
             {rows.map((r, i) => (
               <View
@@ -644,8 +657,12 @@ export function PlanPdfDocument({ plan, result, qrDataUrl }: PlanPdfProps) {
           </View>
         </View>
 
+      </Page>
+
+      <Page size="LETTER" style={s.page}>
+        <Footer section="Reference notes" />
         <View wrap={false}>
-          <Text style={s.sectionTitle}>Supplies for this plan</Text>
+          <Text style={s.sectionTitleFirst}>Supplies for this plan</Text>
           <View style={s.card}>
             {result.supplies.map((sup) => (
               <View key={sup.sku} style={s.step}>
@@ -686,26 +703,58 @@ export function PlanPdfDocument({ plan, result, qrDataUrl }: PlanPdfProps) {
           </View>
         </View>
 
-        {/* Full legal disclaimer */}
-        <View style={s.disclaimerBox} wrap={false}>
-          <Text style={{ fontSize: 9, fontFamily: "Helvetica-Bold", marginBottom: 4 }}>
-            Important: research use only
-          </Text>
-          <Text style={s.disclaimerText}>
-            BACwater.ai calculates concentration and measurement values from the numbers you
-            enter. It does not sell products or choose a treatment. All information and calculations
-            are provided strictly for laboratory research and educational purposes. Nothing here
-            is intended for human or veterinary use, for diagnosis or treatment of any condition,
-            or as a substitute for professional medical advice. The calculations in this guide
-            are general reconstitution math based on the values you entered. Always verify every
-            number against your vial&apos;s own label and documentation before use. Handle all
-            materials according to accepted laboratory safety practices and dispose of sharps in
-            an approved sharps container.
-          </Text>
-        </View>
-
-        <Footer />
       </Page>
     </Document>
   );
+}
+
+/** A shorter companion to the full guide; reflects only inputs and outputs
+ * available in the current tool. No fictitious saved plan or device selection. */
+export interface CalculationPdfRecord {
+  title: string;
+  results: readonly string[];
+  inputs?: readonly { label: string; value: string }[];
+  notes?: readonly string[];
+}
+
+export function CalculationPdfDocument({ record, generated }: {
+  record: CalculationPdfRecord;
+  generated: Date;
+}) {
+  return <Document title={`BACwater.ai, ${record.title}`} author="BACwater.ai">
+    <Page size="LETTER" style={s.page}>
+        <Footer section="Calculation record" />
+      <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" }}>
+        <View style={{ flex: 1 }}>
+          <Text style={s.eyebrow}>CALCULATION REFERENCE</Text>
+          <Text style={s.h1}>{record.title}</Text>
+          <Text style={s.subtitle}>Research arithmetic record</Text>
+          <Text style={s.metaLine}>Generated {formatDate(generated)} · Guide v{GUIDE_VERSION}</Text>
+        </View>
+        <Text style={[s.eyebrow, { marginLeft: 12 }]}>BACwater.ai</Text>
+      </View>
+      <View style={s.divider}/>
+      <View style={[s.heroWrap, { flexDirection: "column", alignItems: "stretch" }]}>
+        <Text style={s.heroLabel}>YOUR CALCULATED RESULT</Text>
+        {record.results.map((line, i) => <Text key={i} style={{ fontFamily: i === 0 ? "Helvetica-Bold" : "Helvetica", fontSize: i === 0 ? 19 : 11, lineHeight: 1.4, marginTop: i === 0 ? 6 : 8 }}>{line}</Text>)}
+      </View>
+      {!!record.inputs?.length && <>
+        <Text style={s.sectionTitle}>Values used in calculation</Text>
+        <View style={s.card}>
+          {record.inputs.map((row, i) => <View key={i} wrap={false} style={{ borderBottomWidth: i === record.inputs!.length - 1 ? 0 : 1, borderBottomColor: C.border, paddingVertical: 6, flexDirection: "row", alignItems: "flex-start" }}>
+            <Text style={{ width: "42%", fontSize: 10, color: C.muted, marginRight: 12 }}>{row.label}</Text>
+            <Text style={{ flex: 1, fontSize: 11, fontFamily: "Helvetica-Bold" }}>{row.value}</Text>
+          </View>)}
+        </View>
+      </>}
+      {!!record.notes?.length && <View wrap={false}>
+        <Text style={s.sectionTitle}>Calculation notes</Text>
+        <View style={s.panel}>{record.notes.map((note, i) => <Text key={i} style={{ marginBottom: i === record.notes!.length - 1 ? 0 : 6 }}>{note}</Text>)}</View>
+      </View>}
+      <View style={s.disclaimerBox} wrap={false}>
+        <Text style={{ fontSize: 9, fontFamily: "Helvetica-Bold", marginBottom: 4 }}>Research use only</Text>
+        <Text style={s.disclaimerText}>This record reproduces the arithmetic from the values entered in the calculator. It does not determine a dose, preparation method, storage life or suitability for any human or veterinary use. Verify the numbers and units against the original label and documentation.</Text>
+      </View>
+    </Page>
+  </Document>;
 }

@@ -1,4 +1,5 @@
 "use client";
+import { DownloadCalculationPdf } from "@/components/calculator/download-calculation-pdf";
 import { BAC_WATER_FAQS } from "./faqs";
 import { CalculationOutcome } from "@/components/calculator/calculation-events";
 import { MassProductGate } from "@/components/calculator/mass-product-selection";
@@ -134,6 +135,7 @@ export default function BacWaterCalculatorPage() {
               {valid && <li className="flex gap-3"><span className="mt-0.5 inline-grid h-7 w-7 shrink-0 place-items-center rounded-full bg-background text-sm font-semibold text-foreground">3</span><div><p className="text-sm text-muted-foreground">Equivalent on a U-100 scale</p><p className="mt-1 break-words text-3xl font-semibold">{display(units)} U-100 scale units</p><p className="mt-1 break-words text-sm">That is {display(measurementMl)} mL for the entered {display(measurementMg)} mg. The total mass contains {dosesPerVial} whole equal portions, ignoring losses.</p></div></li>}
             </ol> : <p className="rounded-lg border border-border p-4 text-sm">{error || "Enter the total in the vial and the final volume in mL. The amount for one sample is optional."}</p>}
           </div>
+          {canShowResult && <DownloadCalculationPdf className="mt-4" variant="brand" record={{title:"BAC water concentration calculator",results:[`${precise(concentration)} mg/mL`,...(valid?[`${precise(measurementMl)} mL = ${precise(units)} U-100 scale units`,`${dosesPerVial} whole equal portions, ignoring losses`]:[])],inputs:[{label:"Vial mass",value:`${precise(vialMg)} mg`},{label:"Final liquid volume",value:`${precise(volume)} mL`},...(valid?[{label:"Amount in one sample",value:`${precise(measurementMg)} mg`}]:[])],notes:["The final liquid volume is not necessarily the amount of water added.",...(valid&&measurementMl>1?["The calculated volume exceeds the 1 mL U-100 scale capacity."]:[])]}}/>}
           {canShowResult && <CopyButton className="mt-3" value={`${precise(vialMg)} mg ÷ ${precise(volume)} mL = ${precise(concentration)} mg/mL`} label="Copy the strength" />}
           {canShowResult && valid && <>
             <CopyButton className="mt-3" value={`${precise(vialMg)} mg in ${precise(volume)} mL final volume = ${precise(concentration)} mg/mL. Entered mass ${precise(measurementMg)} mg = ${precise(measurementMl)} mL = ${precise(units)} U-100 scale units. ${dosesPerVial} whole equal portions, ignoring losses. Research math only; not dosing or preparation advice. Not for human use.`} label="Copy calculation" />

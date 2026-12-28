@@ -47,7 +47,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
       "Cache-Control": "private, no-store",
       "X-Robots-Tag": "noindex, nofollow, noarchive",
       "Referrer-Policy": "no-referrer",
-      "Content-Disposition": `inline; filename="bacwater-plan-${plan.publicId}.pdf"`,
+      "Content-Disposition": `attachment; filename="bacwater-plan-${plan.publicId}.pdf"`,
     },
   });
 }
