@@ -10,6 +10,18 @@ export const BRAND_ICON = "/icon";
 export const BRAND_IMAGE_ALT = "BACwater.ai droplet logo beside a BAC water concentration calculator worksheet";
 type Snippet = { title: string; description: string };
 
+const BRAND_SUFFIX = " | BACwater.ai";
+const PRODUCT_TITLE_TEMPLATE_SUFFIX = ": Research Explained Simply";
+
+/** Keep product SERP titles unique and within 60 characters including the brand suffix. */
+export function productSearchTitle(name: string): string {
+  const templated = `${name}${PRODUCT_TITLE_TEMPLATE_SUFFIX}`;
+  if (`${templated}${BRAND_SUFFIX}`.length <= 60) return templated;
+  const shorter = `${name} Research`;
+  if (`${shorter}${BRAND_SUFFIX}`.length <= 60) return shorter;
+  return name;
+}
+
 /** Editorial copy, not inferred keyword volume or a promise of search placement. */
 export const SEARCH_SNIPPETS: Record<string, Snippet> = {
   "/share-tools": { title: "Free Calculator Embed and Unit Reference Cards", description: "Add a free mg to mcg converter to your website, or share original unit reference cards. No account, API key or paid plan required." },
@@ -68,7 +80,7 @@ export function searchSnippet(path: string): Snippet | undefined {
   if (Object.hasOwn(SEARCH_SNIPPETS, path)) return SEARCH_SNIPPETS[path];
   if (Object.hasOwn(FACET_SNIPPETS, path)) return FACET_SNIPPETS[path];
   const product = SUPPLIER_PRODUCTS.find(p => path === `/products/${p.id}`);
-  if (product) return { title: `${product.name}: Research Explained Simply`, description: product.summary };
+  if (product) return { title: productSearchTitle(product.name), description: product.summary };
   const peptide = PEPTIDES.find(p => path === `/peptides/${p.slug}`);
   if (peptide) {
     // Search copy keeps the compound name searchers use alongside the partner's label.

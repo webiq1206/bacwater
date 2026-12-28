@@ -1,0 +1,173 @@
+{
+  "runId": "2026-12-28-weekly-improvements",
+  "routine": "BACwater weekly improvements",
+  "startedAt": "2026-12-28T15:19:00.000Z",
+  "localDate": "2026-12-28",
+  "timezone": "America/Boise",
+  "spend": 0,
+  "scope": [
+    "bacwater.ai",
+    "webiq1206/bacwater"
+  ],
+  "evidenceBefore": {
+    "liveAudit": {
+      "method": "curl of all 143 sitemap URLs on https://bacwater.ai",
+      "date": "2026-12-28",
+      "http200": 143,
+      "singleH1": true,
+      "validJsonLd": true,
+      "correctCanonicals": true
+    },
+    "mainHead": "dd6c8585aff9e1599f97a5bbf2df39a56c94d8b9",
+    "remainingDefects": [
+      {
+        "url": "https://bacwater.ai/learn/vs/acetic-acid",
+        "issues": [
+          "14 user-facing U+2014 characters in visible copy, metadata and RSC payload",
+          "Meta description was 205 characters and truncated in SERPs",
+          "Full title was 65 characters"
+        ],
+        "examples": [
+          "usually need a label check, not a universal solvent rule",
+          "Acetic acid water vs BAC water: what differs on the label",
+          "from a compound name, including peptide names"
+        ]
+      },
+      {
+        "url": "https://bacwater.ai/learn/vs/reconstitution-solution",
+        "issue": "Full title exceeded 65 characters with the | BACwater.ai suffix (66 chars)."
+      },
+      {
+        "url": "https://bacwater.ai/products/cjc-ipa-no-dac",
+        "issue": "Full title exceeded 65 characters with the | BACwater.ai suffix (71 chars)."
+      },
+      {
+        "url": "https://bacwater.ai/products/wolverine-stack",
+        "issue": "Full title exceeded 65 characters with the | BACwater.ai suffix (67 chars)."
+      },
+      {
+        "url": "https://bacwater.ai/products/bpc-tb-spray",
+        "issue": "Full title exceeded 65 characters with the | BACwater.ai suffix (73 chars)."
+      }
+    ],
+    "liveTitleBefore": {
+      "/learn/vs/acetic-acid": "Acetic Acid vs BAC Water for Peptides: Label Checks | BACwater.ai",
+      "/learn/vs/reconstitution-solution": "BAC Water vs Reconstitution Solution: Read the Label | BACwater.ai",
+      "/learn/vs/saline": "BAC Water vs Saline: Salt and Preservative Differ | BACwater.ai",
+      "/learn/vs/distilled-water": "BAC Water vs Distilled Water: Not the Same Grade | BACwater.ai",
+      "/learn/vs/benzyl-alcohol": "BAC Water vs Benzyl Alcohol: Ingredient vs Product | BACwater.ai",
+      "/products/cjc-ipa-no-dac": "CJC-1295 / Ipamorelin (No DAC): Research Explained Simply | BACwater.ai",
+      "/products/wolverine-stack": "BPC-157/TB-500 (Wolverine): Research Explained Simply | BACwater.ai",
+      "/products/bpc-tb-spray": "BPC-157/TB-500 Spray (Wolverine): Research Explained Simply | BACwater.ai"
+    },
+    "liveDescriptionBefore": {
+      "/learn/vs/acetic-acid": "Acetic acid water vs bac water for peptides: a solution labeled with acetic acid is not automatically equivalent to bacteriostatic water. Compare ingredients, concentrations, and intended use on the label."
+    },
+    "sourceVerification": {
+      "aceticAcidCopy": [
+        "src/lib/comparisons/content.ts",
+        "src/app/learn/vs/[topic]/page.tsx"
+      ],
+      "userFacingEmDash": [
+        "src/lib/comparisons/content.ts",
+        "src/app/learn/vs/[topic]/page.tsx",
+        "src/lib/embed/widget-math.ts"
+      ],
+      "notUserFacing": [
+        "src/components/plan/plan-results.tsx comment only"
+      ],
+      "alreadyClear": [
+        "src/lib/content/references.ts",
+        "src/lib/clarity.ts"
+      ],
+      "productTitleTemplate": "src/lib/seo/search-appearance.ts and src/app/products/[id]/page.tsx"
+    }
+  },
+  "change": {
+    "type": "comparison and product snippet cleanup",
+    "files": [
+      "src/lib/comparisons/content.ts",
+      "src/app/learn/vs/[topic]/page.tsx",
+      "src/lib/seo/search-appearance.ts",
+      "src/app/products/[id]/page.tsx",
+      "src/lib/embed/widget-math.ts",
+      "scripts/test-embed.ts",
+      "scripts/test-search-appearance.ts",
+      "docs/growth/runs/2026-12-28-weekly-improvements.json"
+    ],
+    "snippetsAfter": {
+      "/learn/vs/acetic-acid": {
+        "title": "Acetic Acid vs BAC Water: Label Checks",
+        "fullTitle": "Acetic Acid vs BAC Water: Label Checks | BACwater.ai",
+        "fullTitleChars": 52,
+        "description": "A solution labeled acetic acid is not automatically BAC water. Compare the ingredients, concentrations, and intended use printed on each product label.",
+        "descriptionChars": 151
+      },
+      "/learn/vs/reconstitution-solution": {
+        "title": "BAC Water vs Reconstitution Solution",
+        "fullTitle": "BAC Water vs Reconstitution Solution | BACwater.ai",
+        "fullTitleChars": 50
+      },
+      "/learn/vs/saline": {
+        "title": "BAC Water vs Saline: Salt vs Preservative",
+        "fullTitle": "BAC Water vs Saline: Salt vs Preservative | BACwater.ai",
+        "fullTitleChars": 55
+      },
+      "/learn/vs/distilled-water": {
+        "title": "BAC Water vs Distilled Water: Grade Differs",
+        "fullTitle": "BAC Water vs Distilled Water: Grade Differs | BACwater.ai",
+        "fullTitleChars": 57
+      },
+      "/learn/vs/benzyl-alcohol": {
+        "title": "BAC Water vs Benzyl Alcohol: Labels Differ",
+        "fullTitle": "BAC Water vs Benzyl Alcohol: Labels Differ | BACwater.ai",
+        "fullTitleChars": 56
+      },
+      "/products/cjc-ipa-no-dac": {
+        "title": "CJC-1295 / Ipamorelin (No DAC) Research",
+        "fullTitle": "CJC-1295 / Ipamorelin (No DAC) Research | BACwater.ai",
+        "fullTitleChars": 53
+      },
+      "/products/wolverine-stack": {
+        "title": "BPC-157/TB-500 (Wolverine) Research",
+        "fullTitle": "BPC-157/TB-500 (Wolverine) Research | BACwater.ai",
+        "fullTitleChars": 49
+      },
+      "/products/bpc-tb-spray": {
+        "title": "BPC-157/TB-500 Spray (Wolverine) Research",
+        "fullTitle": "BPC-157/TB-500 Spray (Wolverine) Research | BACwater.ai",
+        "fullTitleChars": 55
+      }
+    },
+    "medicalClaims": false,
+    "calculationLogicChanged": false,
+    "databaseSchemaChanged": false
+  },
+  "guardrails": [
+    "Strictly research arithmetic and label-reading content only",
+    "Zero dosing advice",
+    "Zero medical or human-use claims",
+    "Zero calculation logic changes",
+    "Zero database schema changes",
+    "Zero em dashes (U+2014) in edited or added files",
+    "Do not weaken or skip guardrail or safety tests",
+    "Do not touch calculator PDF download code",
+    "$0 spend"
+  ],
+  "automatedGuard": {
+    "suite": "scripts/test-search-appearance.ts",
+    "ci": "npm run test:search-appearance",
+    "failsIf": [
+      "any public comparison page or product page has a full title > 65 chars",
+      "any public comparison page or product page has a meta description > 160 chars",
+      "comparison content, comparison page source, or comparison/product metadata contains user-facing U+2014"
+    ]
+  },
+  "limits": [
+    "$0 spend",
+    "no production DB writes",
+    "no calculation logic changes",
+    "research arithmetic and label-reading content only",
+    "no deploy in this run"
+  ]
+}

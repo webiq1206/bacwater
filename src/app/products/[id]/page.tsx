@@ -14,13 +14,14 @@ import { Breadcrumbs } from "@/components/common/breadcrumbs";
 import { WebPageJsonLd } from "@/components/common/webpage-json-ld";
 import { ReviewedBy } from "@/components/common/reviewed-by";
 import { withSocialMetadata } from "@/lib/seo/social-metadata";
+import { productSearchTitle } from "@/lib/seo/search-appearance";
 import styles from "./product-page.module.css";
 
 export function generateStaticParams(){return SUPPLIER_PRODUCTS.map(p=>({id:p.id}));}
 export async function generateMetadata({params}:{params:Promise<{id:string}>}):Promise<Metadata>{
  const {id}=await params,p=SUPPLIER_PRODUCTS.find(p=>p.id===id);
  if(!p)return {title:"Product not found",robots:{index:false,follow:true}};
- return withSocialMetadata({title:`${p.name}: Research Explained Simply`,description:p.summary,alternates:{canonical:`/products/${id}`},robots:{index:true,follow:true}});
+ return withSocialMetadata({title:productSearchTitle(p.name),description:p.summary,alternates:{canonical:`/products/${id}`},robots:{index:true,follow:true}});
 }
 export default async function ProductPage({params}:{params:Promise<{id:string}>}){
  const {id}=await params,catalog=getSupplierCatalog(),product=catalog.find(p=>p.id===id);
@@ -29,7 +30,7 @@ export default async function ProductPage({params}:{params:Promise<{id:string}>}
  const papers=detail.sources.filter(s=>s.type!=="product");
  const related=catalog.filter(p=>p.id!==id&&researchCategory(p.id).id===category.id).slice(0,3);
  return <article className={styles.page} data-full-product={id}>
-  <WebPageJsonLd name={`${product.name}: Research Explained Simply`} description={detail.what} url={`/products/${id}`} citationUrls={detail.sources.map(source=>source.url)}/>
+  <WebPageJsonLd name={productSearchTitle(product.name)} description={detail.what} url={`/products/${id}`} citationUrls={detail.sources.map(source=>source.url)}/>
   <Breadcrumbs items={[{label:"Home",href:"/"},{label:"Products",href:"/recommendations"},{label:product.name,href:`/products/${id}`}]}/>
   <div className={styles.layout}>
    <div className={styles.content}>

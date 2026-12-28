@@ -21,6 +21,11 @@ async function main() {
     titles.add(snippet.title);
     const m = withSocialMetadata({ title: "Previous title", description: "Previous description", alternates: { canonical: path } });
     const title = (m.title as { absolute: string }).absolute;
+    if (path.startsWith("/learn/vs/") || path.startsWith("/products/")) {
+      assert.ok(title.length <= 65, `${path} full title is ${title.length} chars: ${title}`);
+      assert.ok(snippet.description.length <= 160, `${path} meta description is ${snippet.description.length} chars`);
+      assert.equal(title.includes("\u2014") || snippet.title.includes("\u2014") || snippet.description.includes("\u2014"), false, `${path} metadata contains U+2014`);
+    }
     assert.equal(title.match(/BACwater\.ai/g)?.length, 1, path);
     assert.equal(m.openGraph?.title, title);
     assert.equal(m.twitter?.title, title);
@@ -53,6 +58,10 @@ async function main() {
   assert.equal(icon.readUInt32BE(16), 192);
   assert.equal(icon.readUInt32BE(20), 192);
   fs.writeFileSync("audit-evidence/search-appearance/brand-icon.png", icon);
+  const comparisonCopy = JSON.stringify(COMPARISONS);
+  assert.equal(comparisonCopy.includes("\u2014"), false, "comparison content contains U+2014");
+  const comparisonPage = fs.readFileSync("src/app/learn/vs/[topic]/page.tsx", "utf8");
+  assert.equal(comparisonPage.includes("\u2014"), false, "comparison page source contains U+2014");
   console.log(`PASS: ${paths.length} page-specific metadata/image pairs, PNG dimensions, brand icon, private/unknown exclusion, CMS fallback and single-brand titles.`);
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
