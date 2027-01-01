@@ -118,6 +118,6 @@ export function HeroPlanSteps(p: Props) {
     </>},
   ];
   return <QuestionSteps questions={questions} current={p.step} onStep={p.onStep} onClear={()=>{const undo=p.onClear();p.onCustom(false);setNotice("");return undo;}} finalAction={<button type="button" className={styles.stepPrimary} disabled={!ready||p.saving} onClick={p.onSave}>{p.saving?<Loader2 size={17} className="animate-spin" aria-hidden="true"/>:<Save size={17} aria-hidden="true"/>}{p.saving?"Saving...":p.saveLabel}</button>}>
-    <p className={styles.stepNotice} role="status">{notice}</p><p className={styles.stepSafety}>Research arithmetic only. No dosing or preparation advice. <Link href="/disclaimer">Not for human use.</Link></p>
+    <p className={styles.stepNotice} role="status">{notice}</p><p className={styles.stepSafety}>Research arithmetic only. No dosing or preparation advice. <Link href="/disclaimer" prefetch={false}>Not for human use.</Link></p>
   </QuestionSteps>;
 }

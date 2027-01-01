@@ -32,7 +32,7 @@ const FOOTER = {
   Company: [
     { href: "/about", label: "About" },
   { href: "/methodology", label: "How the math works" },
-    { href: "/preferred-source", label: "Prefer us on Google" },
+    { href: "/preferred-source", label: "About Google Favorites" },
     { href: "/sitemap", label: "Site map" },
     { href: "/contact", label: "Contact" },
     { href: "/editorial-policy", label: "How we check content" },
@@ -59,7 +59,7 @@ export function SiteFooter() {
             <PreferredSourceButton
               variant="link"
               className="mt-5"
-              label="Prefer BACwater.ai on Google"
+              label="Find BACwater.ai in Google Favorites"
               linkClassName="text-xs"
             />
           </div>
@@ -71,6 +71,7 @@ export function SiteFooter() {
                   <li key={l.href}>
                     <Link
                       href={l.href}
+                      prefetch={false}
                       className="text-muted-foreground hover:text-foreground transition-colors"
                     >
                       {l.label}
@@ -85,7 +86,7 @@ export function SiteFooter() {
         <aside aria-labelledby="footer-research-notice" className="mt-10 rounded-2xl border border-white/20 border-l-4 border-l-[var(--color-accent-guide)] bg-white/5 p-5 sm:p-6">
           <h2 id="footer-research-notice" className="flex items-center gap-2 text-base font-semibold"><Info size={19} aria-hidden="true"/> Research, FDA & affiliate notice</h2>
           <div className="mt-3 grid gap-3 text-sm leading-relaxed text-white/85 lg:grid-cols-3"><p>{RESEARCH_DISCLAIMER}</p><p>{FDA_DISCLAIMER}</p><p>{AFFILIATE_DISCLAIMER}</p></div>
-          <Link href="/disclaimer" className="mt-4 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">Read the full disclaimer</Link>
+          <Link href="/disclaimer" prefetch={false} className="mt-4 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">Read the full disclaimer</Link>
         </aside>
         <div className="mt-12 border-t border-border pt-6 text-xs text-muted-foreground flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
           <div>
@@ -93,7 +94,7 @@ export function SiteFooter() {
           </div>
           <div className="max-w-2xl md:text-right">
             {POSITIONING_STATEMENT}{" "}
-            <Link href="/disclaimer" className="underline hover:text-foreground">
+            <Link href="/disclaimer" prefetch={false} className="underline hover:text-foreground">
               Full disclaimer
             </Link>
             .

@@ -74,7 +74,7 @@ export default function BacWaterCalculatorPage() {
   }
 
   return (
-    <CalculatorWorkspace title="BAC water calculator: mL and concentration" description={<><p>Use this <strong>BAC water calculator</strong> (bacteriostatic water) when you need to check <strong>how many mL</strong> relate to concentration for peptide research math. Enter the total mass from the vial label and an <em>independently specified</em> final liquid volume, for example <strong>2 mL</strong>, to see mg/mL and optional U-100 scale equivalents.</p><p>This tool does concentration and volume arithmetic only. It does <strong>not</strong> select a diluent, dose, or preparation volume, and it is not for human or veterinary use. Follow the product instructions that specify the final volume.</p></>} help={<SupplyChecklist volumeMl={valid?volume:undefined} measurementMl={valid?measurementMl:undefined}/>} reference={<>
+    <CalculatorWorkspace title="BAC water calculator: mL and concentration" description={<><p>The <strong>BAC water calculator</strong> divides mass by final liquid volume to find concentration in mg/mL. For example, 12 mg in a final volume of 4 mL equals 3 mg/mL.</p><p>This tool does concentration and volume arithmetic only. It does <strong>not</strong> select a diluent, dose, or preparation volume, and it is not for human or veterinary use. Follow the product instructions that specify the final volume.</p></>} help={<SupplyChecklist volumeMl={valid?volume:undefined} measurementMl={valid?measurementMl:undefined}/>} reference={<>
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Calculators", href: "/tools" }, { label: "BAC Water Calculator", href: "/tools/bac-water" }]} />
       <section className="mt-10 max-w-3xl space-y-3">
         <h2 className="text-2xl font-serif">How the volume changes concentration</h2>
@@ -82,7 +82,7 @@ export default function BacWaterCalculatorPage() {
         <p>Worked arithmetic example: 10 mg in a final volume of 2 mL is 5 mg/mL. An entered amount of 0.4 mg corresponds to 0.08 mL, or 8 U-100 scale units. At a final volume of 4 mL, the concentration is 2.5 mg/mL and the same entered mass corresponds to 0.16 mL, or 16 U-100 scale units.</p>
         <p>These examples compare numbers; they do not recommend a volume, dose or preparation method. Read <Link href="/learn/what-you-cannot-know" className="underline">what a calculator cannot check</Link>.</p>
       </section>
-      <p className="mt-4"><Link href="/methodology#checks" className="underline">Formulas and reproducible checks</Link> · <Link href="/learn/bac-water-concentration-table" className="underline">Compare concentration examples</Link></p>
+      <p className="mt-4"><Link href="/methodology#checks" className="underline">Formulas and reproducible checks</Link> · <Link href="/learn/bac-water-concentration-table" className="underline">Compare concentration examples</Link> · <Link href="/share-tools#cards-title" className="underline">Download the concentration card</Link></p>
       <section className="mt-9 max-w-3xl space-y-3">
         <h2 className="text-2xl font-serif">Does BAC water establish a shelf life?</h2>
         <p>No. This calculator does the math only. It cannot tell you how long a mixed vial stays good. Follow the storage and discard instructions that came with your product.</p>

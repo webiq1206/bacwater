@@ -1,6 +1,9 @@
 import { STATIC_PAGES, SITE_URL } from "./sitemap";
+import { SEARCH_SNIPPETS } from "./search-appearance";
 import type { LearnEntry } from "@/lib/learn/catalog";
 const labels: Record<string, string> = {
+  "/share-tools": "Free mass converter, reference cards and captioned video",
+  "/embed": "Calculator embed for publishers",
   "/research-finder": "Conversational research finder with linked studies and evidence limits",
   "/": "BACwater.ai: concentration and measurement tools",
   "/peptide-calculator": "Peptide concentration calculator",
@@ -20,7 +23,7 @@ const labels: Record<string, string> = {
   "/about": "About the publisher", "/contact": "Contact and corrections",
   "/editorial-policy": "Editorial and sourcing policy", "/disclaimer": "Scope and limitations",
   "/privacy": "Privacy and optional analytics", "/terms": "Terms of use",
-  "/preferred-source": "Google source preferences", "/sitemap": "Complete public site map",
+  "/preferred-source": "How to find BACwater.ai in Google Favorites", "/sitemap": "Complete public site map",
 };
 const clean = (text: string) => text.replace(/[\r\n\[\]<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 220);
 export function buildLlmsGuide(catalog: LearnEntry[]) {
@@ -34,7 +37,9 @@ export function buildLlmsGuide(catalog: LearnEntry[]) {
     const section = path.startsWith("/learn") || path.startsWith("/peptides") || path === "/faq" ? "Reference guides and comparisons"
       : ["/privacy", "/terms", "/preferred-source", "/sitemap"].includes(path) ? "Optional"
       : path === "/" || path.startsWith("/tools") || path.startsWith("/plan") || path === "/peptide-calculator" || path === "/methodology" || path === "/compare-calculators" ? "Calculation tools" : "Publisher and product context";
-    sections.get(section)!.push(`- [${clean(labels[path] || entry.title)}](${SITE_URL}${path})${entry.description ? `: ${clean(entry.description)}` : ""}`);
+    const summary = ["/about", "/methodology", "/tools/bac-water", "/tools/syringe-units", "/tools/dose", "/tools/mg-to-mcg", "/compare-calculators", "/share-tools", "/learn/bac-water-shelf-life"].includes(path) ? SEARCH_SNIPPETS[path]?.description : undefined;
+    const description = summary || entry.description;
+    sections.get(section)!.push(`- [${clean(labels[path] || entry.title)}](${SITE_URL}${path})${description ? `: ${clean(description)}` : ""}`);
   }
   return "# BACwater.ai\n\n> Free concentration and measurement tools using deterministic arithmetic, with product-label references and an independent research-supply affiliate directory.\n\nThe site does not sell products or select a dose. It cannot establish identity, compatibility, sterility or a safe storage period. Enter verified amounts and final volumes from the applicable instructions. Research examples are not instructions for human use. Affiliate commissions do not constitute independent testing.\n\nLinks below lead to public HTML. Private accounts, saved-plan identifiers, notes, drafts and administrative records are excluded. This optional discovery guide does not control crawler access or guarantee indexing, rankings or AI citations.\n\n" + [...sections].filter(([, links]) => links.length).map(([heading, links]) => `## ${heading}\n\n${links.join("\n")}`).join("\n\n") + "\n";
 }

@@ -70,7 +70,7 @@ export function PreferredSourceButton({
   variant = "button",
   theme = "light",
   lang = "en",
-  label = `Add ${PREFERRED_SOURCE_PUBLICATION} as a preferred source`,
+  label = `Find ${PREFERRED_SOURCE_PUBLICATION} in Google Favorites`,
   className,
   linkClassName,
 }: PreferredSourceButtonProps) {
