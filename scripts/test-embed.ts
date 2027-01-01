@@ -38,7 +38,7 @@ for (const bad of ["","  ","0","-1","abc","1e3","Infinity","NaN","1,5","1.2.3","
   assert.equal(positiveInput(bad as string | null), null, `positiveInput accepted ${JSON.stringify(bad)}`);
 for (const [raw, expected] of [["5",5],[" 2.5 ",2.5],["0.001",0.001],["1000",1000]] as const)
   assert.equal(positiveInput(raw), expected);
-assert.equal(displayNumber(Number.NaN), "—");
+assert.equal(displayNumber(Number.NaN), "-");
 assert.equal(displayNumber(2.5), "2.5");
 
 // 3. The snippet is the whole point of the feature, so its shape is pinned.

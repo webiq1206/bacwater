@@ -39,7 +39,7 @@ export function positiveInput(raw: string | null | undefined): number | null {
 
 /** Enough significant digits to be checkable, without exponent noise. */
 export function displayNumber(value: number): string {
-  if (!Number.isFinite(value)) return "—";
+  if (!Number.isFinite(value)) return "-";
   if (value !== 0 && (Math.abs(value) < 0.000001 || Math.abs(value) >= 1e9)) return value.toExponential(6);
   return new Intl.NumberFormat("en-US", { maximumSignificantDigits: 10, useGrouping: false }).format(value);
 }

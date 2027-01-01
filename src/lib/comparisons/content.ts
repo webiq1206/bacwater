@@ -104,7 +104,7 @@ export const COMPARISONS: ComparisonTopic[] = [
     "slug": "saline",
     "otherName": "Saline",
     "title": "BAC Water vs Saline: Salt and Preservative Are Different",
-    "metaTitle": "BAC Water vs Saline: Salt and Preservative Differ",
+    "metaTitle": "BAC Water vs Saline: Salt vs Preservative",
     "metaDescription": "Saline is not one universal product. Compare sodium chloride content, preservative labeling and intended use before considering a substitution.",
     "verdict": "Saline and BAC water are different descriptions. Saline identifies a salt solution, while bacteriostatic describes inhibition of bacterial growth. The words alone do not establish a complete formulation or a suitable substitute.",
     "table": [
@@ -194,7 +194,7 @@ export const COMPARISONS: ComparisonTopic[] = [
     "slug": "distilled-water",
     "otherName": "Distilled water",
     "title": "BAC Water vs Distilled Water: Process Is Not Product Grade",
-    "metaTitle": "BAC Water vs Distilled Water: Not the Same Grade",
+    "metaTitle": "BAC Water vs Distilled Water: Grade Differs",
     "metaDescription": "Distilled describes a purification process. It does not by itself establish sterility, pharmaceutical grade, preservatives or suitability as a diluent.",
     "verdict": "Distilled is not a complete product specification. A purification description alone does not establish a sterile pharmaceutical product, an intended administration route or compatibility with another substance.",
     "table": [
@@ -238,7 +238,7 @@ export const COMPARISONS: ComparisonTopic[] = [
     "slug": "benzyl-alcohol",
     "otherName": "Benzyl alcohol",
     "title": "BAC Water vs Benzyl Alcohol: Ingredient vs Finished Product",
-    "metaTitle": "BAC Water vs Benzyl Alcohol: Ingredient vs Product",
+    "metaTitle": "BAC Water vs Benzyl Alcohol: Labels Differ",
     "metaDescription": "Benzyl alcohol is an ingredient, not another name for bacteriostatic water. Product concentration, intended use and manufacturing controls still matter.",
     "verdict": "Benzyl alcohol and BAC water are not synonyms. One is a chemical ingredient; the other is a finished water product whose label states its preservative content and intended uses.",
     "table": [
@@ -284,12 +284,12 @@ export const COMPARISONS: ComparisonTopic[] = [
     "otherName": "Acetic acid solution",
     "title": "Acetic Acid vs BAC Water for Peptides",
     "listingTitle": "BAC Water vs Acetic Acid Solution: Check the Formulation",
-    "metaTitle": "Acetic Acid vs BAC Water for Peptides: Label Checks",
-    "metaDescription": "Acetic acid water vs bac water for peptides: a solution labeled with acetic acid is not automatically equivalent to bacteriostatic water. Compare ingredients, concentrations, and intended use on the label.",
-    "verdict": "Searches for acetic acid peptides, acetic acid water vs bac water, or acetic acid peptide usually need a label check — not a universal solvent rule. A solution labeled with acetic acid is not automatically equivalent to BAC water (bacteriostatic water). Acid concentration, other ingredients, grade, and intended use must be identified before compatibility can be considered.",
+    "metaTitle": "Acetic Acid vs BAC Water: Label Checks",
+    "metaDescription": "A solution labeled acetic acid is not automatically BAC water. Compare the ingredients, concentrations, and intended use printed on each product label.",
+    "verdict": "Searches for acetic acid peptides, acetic acid water vs bac water, or acetic acid peptide usually need a label check, not a universal solvent rule. A solution labeled with acetic acid is not automatically equivalent to BAC water (bacteriostatic water). Acid concentration, other ingredients, grade, and intended use must be identified before compatibility can be considered.",
     "follow": "Published by BACwater.ai. General reference, not a medical review. Consult the cited product-specific sources. This page does not select a solvent from a compound name.",
     "tableLead": {
-      "h2": "Acetic acid water vs BAC water — what differs on the label",
+      "h2": "Acetic acid water vs BAC water: what differs on the label",
       "p": "BAC water (bacteriostatic water) is typically discussed as water with a named preservative system on the finished-product label. An acetic acid solution is identified by its acetic acid concentration and whatever else that specific product lists. Shared words on a search query do not make the products interchangeable."
     },
     "table": [
@@ -317,7 +317,7 @@ export const COMPARISONS: ComparisonTopic[] = [
     "body": [
       {
         "h2": "Avoid a universal solvent rule.",
-        "p": "This site does not select a solvent from a compound name — including peptide names. The product or validated laboratory method must specify the vehicle and conditions. An acidity description is not a substitute for that information."
+        "p": "This site does not select a solvent from a compound name, including peptide names. The product or validated laboratory method must specify the vehicle and conditions. An acidity description is not a substitute for that information."
       },
       {
         "h2": "Keep consumer and product instructions separate.",
@@ -338,7 +338,7 @@ export const COMPARISONS: ComparisonTopic[] = [
     "slug": "reconstitution-solution",
     "otherName": "Reconstitution solution",
     "title": "BAC Water vs Reconstitution Solution: What the Label Must Say",
-    "metaTitle": "BAC Water vs Reconstitution Solution: Read the Label",
+    "metaTitle": "BAC Water vs Reconstitution Solution",
     "metaDescription": "Reconstitution solution is a purpose description, not a complete ingredient list. Check the named vehicle, concentration, additives and product instructions.",
     "verdict": "Reconstitution solution describes a purpose, not one universal formula. It may not identify the same contents as a product labeled Bacteriostatic Water for Injection.",
     "table": [

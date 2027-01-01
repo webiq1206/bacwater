@@ -121,7 +121,7 @@ export default async function ComparisonPage({
 
       {/* Direct verdict. Acetic acid uses the proof-safe paste, including emphasis. */}
       {c.slug === "acetic-acid" ? <>
-        <p className="mt-5 text-lg leading-relaxed text-foreground/90">Searches for <strong>acetic acid peptides</strong>, <strong>acetic acid water vs bac water</strong>, or <strong>acetic acid peptide</strong> usually need a label check — not a universal solvent rule. A solution labeled with acetic acid is <em>not</em> automatically equivalent to BAC water (bacteriostatic water). Acid concentration, other ingredients, grade, and intended use must be identified before compatibility can be considered.</p>
+        <p className="mt-5 text-lg leading-relaxed text-foreground/90">Searches for <strong>acetic acid peptides</strong>, <strong>acetic acid water vs bac water</strong>, or <strong>acetic acid peptide</strong> usually need a label check, not a universal solvent rule. A solution labeled with acetic acid is <em>not</em> automatically equivalent to BAC water (bacteriostatic water). Acid concentration, other ingredients, grade, and intended use must be identified before compatibility can be considered.</p>
         <p className="mt-4 text-lg leading-relaxed text-foreground/90">Published by <Link href="/editorial-policy" className="underline">BACwater.ai</Link>. General reference, not a medical review. Consult the cited product-specific sources. This page does not select a solvent from a compound name.</p>
       </> : <p className="mt-5 text-lg leading-relaxed text-foreground/90">{c.verdict}</p>}
       {c.slug !== "acetic-acid" && c.follow && <p className="mt-4 text-lg leading-relaxed text-foreground/90">{c.follow}</p>}
